@@ -15,7 +15,7 @@ const HERO_META = [
   { k: '핵심 가치', v: '위생·미관·방수', small: '3대 효과' },
   { k: '권장 주기', v: '5년+', small: '시멘트 줄눈 기준' },
   { k: '시공 시간', v: '1일', small: '평형별 상이' },
-  { k: 'A/S', v: '2년', small: '무상' },
+  { k: 'A/S', v: '5년', small: '무상' },
 ];
 
 interface Reason {

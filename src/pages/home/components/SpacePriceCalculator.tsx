@@ -642,7 +642,7 @@ export default function SpacePriceCalculator() {
 
               <div className="spc-policy">
                 <span className="spc-policy-chip">📷 원격 견적</span>
-                <span className="spc-policy-chip">💡 2년 A/S · 케라폭시</span>
+                <span className="spc-policy-chip">💡 5년 A/S · 케라폭시</span>
                 <span className="spc-policy-chip">✓ VAT 별도</span>
               </div>
 

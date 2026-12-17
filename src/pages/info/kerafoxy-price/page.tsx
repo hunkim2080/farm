@@ -16,7 +16,7 @@ import heroBgMobile from '../../../assets/images/info/kerafoxy-price/bg_m.webp';
 const HERO_META = [
   { k: '기준 연도', v: '2026', small: 'VAT 별도' },
   { k: '단위', v: '만원', small: '1ea / 1줄' },
-  { k: 'A/S', v: '2년', small: '무상' },
+  { k: 'A/S', v: '5년', small: '무상' },
   { k: '결제', v: '현금 / 카드', small: '분할 OK' },
 ];
 
@@ -488,7 +488,7 @@ export default function KerafoxyPricePage() {
           </ul>
 
           <div className="kp-pt-foot">
-            <div>* 모든 가격은 VAT 별도 · 자재비·인건비·출장비 포함 · 2년 무상 A/S (에폭시 계열)</div>
+            <div>* 모든 가격은 VAT 별도 · 자재비·인건비·출장비 포함 · 5년 무상 A/S (에폭시 계열)</div>
             <div>* 평형 30평 초과 또는 특수 상황은 별도 협의</div>
           </div>
         </div>

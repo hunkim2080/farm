@@ -13,7 +13,7 @@ const COPY = {
   captionTag: 'KERAPOXY',
   captionMeta: '프리미엄 줄눈 시공',
   signatureMeta: '모든 주거공간, 상업공간 시공 가능',
-  footerItems: ['2,000세대 이상 시공 경력', '하루 한집 시공', '2년 무상 AS'],
+  footerItems: ['2,000세대 이상 시공 경력', '하루 한집 시공', '5년 무상 AS'],
   scrollLabel: 'SCROLL',
   // SEO-only — visually hidden, indexed by crawlers
   srHeading: '서울·경기·인천 줄눈시공 전문 디테일라인 — 화장실·욕실·베란다·현관 케라폭시·폴리우레아 줄눈시공',
