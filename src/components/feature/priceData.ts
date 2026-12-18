@@ -21,11 +21,11 @@ export const PRICE_DATA: Record<string, SpaceData> = {
     prices: {
       '양변기 화장실': {
         '바닥만': { kera: { 신축: 40, 구축: 45 }, poly: { 신축: 30, 구축: 35 } },
-        '전체(바닥+벽)': { kera: { 신축: 90, 구축: 100 }, poly: { 신축: 65, 구축: 75 } },
+        '전체(바닥+벽)': { kera: { 신축: 110, 구축: 115 }, poly: { 신축: 65, 구축: 75 } },
       },
       '샤워부스 화장실': {
         '바닥만': { kera: { 신축: 45, 구축: 50 }, poly: { 신축: 35, 구축: 40 } },
-        '전체(바닥+벽)': { kera: { 신축: 95, 구축: 105 }, poly: { 신축: 70, 구축: 80 } },
+        '전체(바닥+벽)': { kera: { 신축: 115, 구축: 120 }, poly: { 신축: 70, 구축: 80 } },
       },
     } as any,
     rec: 'kera',
@@ -57,7 +57,7 @@ export const PRICE_DATA: Record<string, SpaceData> = {
     rec: 'poly',
     set: {
       title: '💡 화장실과 함께 시공하면 더 저렴해요',
-      desc: '절약 위주 세트: 화장실 바닥 2개 + 현관 + 베란다 → 100만원 → 95만원',
+      desc: '절약 위주 세트: 화장실 바닥 2개 + 현관 + 베란다 → 105만원 → 100만원',
     },
   },
   베란다: {
@@ -102,9 +102,9 @@ export interface TableRow {
 
 export const TABLE_ROWS: TableRow[] = [
   { space: '화장실', range: '양변기 · 바닥만',          kera: { 신축: 40, 구축: 45 },   poly: { 신축: 30, 구축: 35 },   recMat: 'kera' },
-  { space: '화장실', range: '양변기 · 전체(바닥+벽)',    kera: { 신축: 90, 구축: 100 },  poly: { 신축: 65, 구축: 75 },   recMat: 'kera' },
+  { space: '화장실', range: '양변기 · 전체(바닥+벽)',    kera: { 신축: 110, 구축: 115 },  poly: { 신축: 65, 구축: 75 },   recMat: 'kera' },
   { space: '화장실', range: '샤워부스 · 바닥만',        kera: { 신축: 45, 구축: 50 },   poly: { 신축: 35, 구축: 40 },   recMat: 'kera' },
-  { space: '화장실', range: '샤워부스 · 전체(바닥+벽)',  kera: { 신축: 95, 구축: 105 },  poly: { 신축: 70, 구축: 80 },   recMat: 'kera' },
+  { space: '화장실', range: '샤워부스 · 전체(바닥+벽)',  kera: { 신축: 115, 구축: 120 },  poly: { 신축: 70, 구축: 80 },   recMat: 'kera' },
   { space: '거실',   range: '바닥 · 20평대',           kera: { 신축: 150, 구축: 150 }, poly: { 신축: 100, 구축: 100 }, recMat: 'kera' },
   { space: '거실',   range: '바닥 · 30평대+',          kera: null,                     poly: null,                     recMat: 'kera' },
   { space: '현관',   range: '바닥',                    kera: { 신축: 15, 구축: 20 },   poly: { 신축: 5, 구축: 10 },    recMat: 'poly' },
@@ -118,12 +118,12 @@ export const SET_CARDS = [
     name: '화장실 2개 + 현관 + 베란다',
     spaces: ['화장실', '현관', '베란다'],
     items: [
-      { name: '화장실 바닥 2개', price: 80 },
+      { name: '화장실 바닥 2개', price: 85 },
       { name: '현관', price: 5 },
       { name: '베란다', price: 15 },
     ],
-    original: 100,
-    final: 95,
+    original: 105,
+    final: 100,
     save: 5,
   },
   {
@@ -131,12 +131,12 @@ export const SET_CARDS = [
     name: '화장실 전체 + 현관 + 외부화장실',
     spaces: ['화장실', '현관', '외부화장실'],
     items: [
-      { name: '화장실 전체 1개', price: 100 },
+      { name: '화장실 전체 1개', price: 115 },
       { name: '현관', price: 10 },
       { name: '외부화장실', price: 25 },
     ],
-    original: 135,
-    final: 125,
+    original: 150,
+    final: 140,
     save: 10,
   },
   {
@@ -144,12 +144,12 @@ export const SET_CARDS = [
     name: '화장실 2개 + 거실 + 현관 + 베란다 + 외부화장실',
     spaces: ['화장실', '거실', '현관', '베란다', '외부화장실'],
     items: [
-      { name: '화장실 전체 2개', price: 190 },
+      { name: '화장실 전체 2개', price: 235 },
       { name: '거실', price: 150 },
-      { name: '현관·베란다·외부화장실', price: 45 },
+      { name: '현관·베란다·외부화장실', price: 50 },
     ],
-    original: 385,
-    final: 360,
+    original: 435,
+    final: 410,
     save: 25,
   },
 ];
