@@ -10,6 +10,9 @@ export default function PortfolioCard({ item }: { item: PortfolioItem }) {
   const [beforeErrored, setBeforeErrored] = useState(false);
   const isTouchRef = useRef(false);
 
+  // 단컷 갤러리(hasDetail === false)는 상세 페이지가 없으므로 클릭 불가 카드로 렌더
+  const clickable = item.hasDetail !== false;
+
   useEffect(() => {
     isTouchRef.current = window.matchMedia('(hover: none)').matches;
   }, []);
@@ -24,14 +27,8 @@ export default function PortfolioCard({ item }: { item: PortfolioItem }) {
     }
   };
 
-  return (
-    <Link
-      to={`/portfolio/${item.slug}`}
-      onMouseEnter={enter}
-      onMouseLeave={leave}
-      onClick={handleTouchClick}
-      className="block group transition-[transform,box-shadow] duration-300 ease-out hover:-translate-y-1 hover:shadow-[0_18px_36px_-20px_rgba(28,25,22,0.22)]"
-    >
+  const cardBody = (
+    <>
       {/* 4:3 이미지 영역 */}
       <div className="relative aspect-[4/3] overflow-hidden border border-[var(--line)] bg-[var(--bg-2)]">
         {/* After (대표) */}
@@ -96,16 +93,35 @@ export default function PortfolioCard({ item }: { item: PortfolioItem }) {
           {getRegionLabel(item)}
         </span>
         <h3
-          className="text-[17px] text-[var(--ink)] leading-[1.35] tracking-[-0.005em] group-hover:text-[var(--accent)] transition-colors break-keep"
+          className={`text-[17px] text-[var(--ink)] leading-[1.35] tracking-[-0.005em] break-keep ${
+            clickable ? 'group-hover:text-[var(--accent)] transition-colors' : ''
+          }`}
           style={{ fontFamily: "'Noto Serif KR', serif", fontWeight: 500 }}
         >
-          {item.apartment}{item.area ? ` ${item.area}평` : ''}
+          {item.apartment}{item.area > 0 ? ` ${item.area}평` : ''}
         </h3>
         <p className="text-[13px] text-[var(--muted)] mt-3">
-          {item.space} · {item.material}
+          {item.space}{item.spaceDetail ? ` ${item.spaceDetail}` : ''} · {item.material}
           {item.materialDetail ? ` ${item.materialDetail}` : ''}
         </p>
       </div>
+    </>
+  );
+
+  // 단컷 갤러리 — 상세 페이지 없음, 클릭/이동 없음 (커서·호버 리프트 없음)
+  if (!clickable) {
+    return <div className="block">{cardBody}</div>;
+  }
+
+  return (
+    <Link
+      to={`/portfolio/${item.slug}`}
+      onMouseEnter={enter}
+      onMouseLeave={leave}
+      onClick={handleTouchClick}
+      className="block group transition-[transform,box-shadow] duration-300 ease-out hover:-translate-y-1 hover:shadow-[0_18px_36px_-20px_rgba(28,25,22,0.22)]"
+    >
+      {cardBody}
     </Link>
   );
 }

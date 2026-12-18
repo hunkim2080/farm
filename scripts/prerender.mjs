@@ -29,9 +29,15 @@ function collectRoutes() {
     '/info/comparison', '/info/why-grout', '/info/polyurea',
   ];
   const dataTs = readFileSync(join(ROOT, 'src/data/portfolio.ts'), 'utf8');
-  for (const m of dataTs.matchAll(/slug:\s*["']([a-z0-9-]+)["']/g)) {
+  const matches = [...dataTs.matchAll(/slug:\s*["']([a-z0-9-]+)["']/g)];
+  matches.forEach((m, i) => {
+    const start = m.index ?? 0;
+    const end = i + 1 < matches.length ? (matches[i + 1].index ?? dataTs.length) : dataTs.length;
+    const block = dataTs.slice(start, end);
+    // 단컷 갤러리(hasDetail: false)는 상세 페이지가 없으므로 프리렌더 대상에서 제외
+    if (/hasDetail\s*:\s*false/.test(block)) return;
     routes.push(`/portfolio/${m[1]}`);
-  }
+  });
   return [...new Set(routes)];
 }
 

@@ -13,8 +13,8 @@ import {
 } from '../../lib/structuredData';
 import {
   getPortfolioBySlug,
+  type PortfolioDetailItem,
   type PortfolioImage,
-  type PortfolioItem,
   type SpaceMaterial,
 } from '../../data/portfolio';
 import Lightbox from './Lightbox';
@@ -22,7 +22,9 @@ import ImagePlaceholder from './ImagePlaceholder';
 
 export default function PortfolioDetailPage() {
   const { slug } = useParams<{ slug: string }>();
-  const item = slug ? getPortfolioBySlug(slug) : undefined;
+  const rawItem = slug ? getPortfolioBySlug(slug) : undefined;
+  // 단컷 갤러리(hasDetail: false)는 상세 페이지/라우트 없음 → 찾을 수 없음 처리(noindex)
+  const item = rawItem && rawItem.hasDetail !== false ? rawItem : undefined;
 
   useSeo(
     item
@@ -268,7 +270,7 @@ function PortfolioPDP({
   onMainClick,
   shareKakao,
 }: {
-  item: PortfolioItem;
+  item: PortfolioDetailItem;
   onMainClick: (img: PortfolioImage) => void;
   shareKakao: () => void;
 }) {

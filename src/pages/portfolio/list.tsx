@@ -15,7 +15,8 @@ import {
 } from '../../data/portfolio';
 import PortfolioCard from './PortfolioCard';
 
-const PAGE_SIZE = 9;
+// 상세 6건 + 단컷 갤러리 18건이 첫 화면에서 바로 보이도록 24건 단위로 페이징
+const PAGE_SIZE = 24;
 
 export default function PortfolioListPage() {
   useSeo();

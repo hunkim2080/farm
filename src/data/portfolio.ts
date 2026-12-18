@@ -44,13 +44,14 @@ export type SpaceMaterial = {
   materialDetail?: string;
 };
 
-export type PortfolioItem = {
+// 공통 메타 — 상세 사례(detail)와 단컷 갤러리(gallery) 모두 사용
+export type PortfolioItemBase = {
   // ── 메타 (사람 직접 입력) ──
   slug: string;
   apartment: string;
   region: Region;
   district: string;        // v2: 자유 입력. 예: '강남구', '성남시 분당구'
-  area: number;            // 평
+  area: number;            // 평 (미상이면 0 — 카드에서 숨김)
   areaSqm?: number;        // m² (선택)
   // 주력 공간·자재 (필터·카드·title·슬러그 SEO 키워드 기준 단일)
   space: Space;
@@ -60,14 +61,23 @@ export type PortfolioItem = {
   // 추가 공간·자재 (PDP rows에서 주력과 함께 한 줄씩 노출).
   // 기본 비움. 한 사례에서 화장실+거실 등 여러 공간 시공 시 push.
   extraSpaces?: SpaceMaterial[];
-  duration: string;
-  date: string;            // YYYY-MM-DD
   asPeriod: string;        // '5년' (케라폭시) | '1년' (폴리우레아) | '케라폭시 5년 · 폴리우레아 1년' (혼합)
+  // false = 전·후 상세 세트가 없는 단컷 갤러리(카드 클릭 불가, 상세 페이지 없음). 생략 시 true.
+  hasDetail?: boolean;
 
   // ── 사진 ──
   images: PortfolioImage[];
 
-  // ── 콘텐츠 (AI 자동 생성, 사람 검수) ──
+  // ── 자동 ──
+  createdAt: string;
+  featured?: boolean;
+};
+
+// 상세 사례 — Before/After 세트 + 상세 페이지(PDP) 콘텐츠 보유
+export type PortfolioDetailItem = PortfolioItemBase & {
+  hasDetail?: true;
+  duration: string;
+  date: string;            // YYYY-MM-DD
   title: string;
   description: string;
   excerpt: string;
@@ -75,14 +85,18 @@ export type PortfolioItem = {
     beforeText: string;
     afterText: string;
   };
-
   // 시공 이야기 (선택) — 문단은 빈 줄(\n\n)로 구분
   story?: StorySection[];
-
-  // ── 자동 ──
-  createdAt: string;
-  featured?: boolean;
 };
+
+// 단컷 갤러리 — After 대표 사진 1장만 있는 카드. 상세 페이지/라우트 없음(hasDetail: false)
+export type PortfolioGalleryItem = PortfolioItemBase & {
+  hasDetail: false;
+  date?: string;           // 정렬용 시공일자 (미상이면 생략 → 목록 뒤쪽 배치)
+  duration?: string;
+};
+
+export type PortfolioItem = PortfolioDetailItem | PortfolioGalleryItem;
 
 // 사례 카탈로그 — 신규 사례는 배열 끝에 push
 export const PORTFOLIO_ITEMS: PortfolioItem[] = [
@@ -310,6 +324,296 @@ export const PORTFOLIO_ITEMS: PortfolioItem[] = [
     ],
     createdAt: "2026-06-19T00:00:00.000Z",
   },
+  // ─── 단컷 갤러리 (S급 시공 후 사진 · Before/After 상세 세트 없음 → 상세 페이지 없는 단컷 갤러리) ───
+  // area: 0은 평형 미상(카드에서 평수 표시 생략). alt에는 지역·단지·공간·자재를 모두 넣는다.
+  {
+    slug: 'seoul-seocho-banpo-xi-bathroom',
+    apartment: '반포자이',
+    region: '서울',
+    district: '서초구',
+    area: 0,
+    space: '화장실',
+    spaceDetail: '바닥',
+    material: '케라폭시',
+    asPeriod: '5년',
+    hasDetail: false,
+    images: [
+      { src: '/portfolio/seoul-seocho-banpo-xi-bathroom/after-1.webp', alt: '서울 서초구 반포자이 화장실 바닥 케라폭시 줄눈시공 완료', type: 'after-main' },
+    ],
+    createdAt: '2026-12-18T00:00:00.000Z',
+  },
+  {
+    slug: 'seoul-gangnam-yeoksam-raemian-bathroom',
+    apartment: '역삼래미안',
+    region: '서울',
+    district: '강남구',
+    area: 0,
+    space: '화장실',
+    spaceDetail: '바닥',
+    material: '케라폭시',
+    asPeriod: '5년',
+    hasDetail: false,
+    images: [
+      { src: '/portfolio/seoul-gangnam-yeoksam-raemian-bathroom/after-1.webp', alt: '서울 강남구 역삼래미안 화장실 바닥 케라폭시 줄눈시공 완료', type: 'after-main' },
+    ],
+    createdAt: '2026-12-18T00:00:00.000Z',
+  },
+  {
+    slug: 'seoul-seongdong-oksu-raemian-rivergen-bathroom',
+    apartment: '래미안 옥수 리버젠',
+    region: '서울',
+    district: '성동구',
+    area: 0,
+    space: '화장실',
+    spaceDetail: '바닥',
+    material: '케라폭시',
+    asPeriod: '5년',
+    hasDetail: false,
+    images: [
+      { src: '/portfolio/seoul-seongdong-oksu-raemian-rivergen-bathroom/after-1.webp', alt: '서울 성동구 래미안 옥수 리버젠 화장실 바닥 케라폭시 줄눈시공 완료', type: 'after-main' },
+    ],
+    createdAt: '2026-12-18T00:00:00.000Z',
+  },
+  {
+    slug: 'seoul-seongdong-haengdang-hanjin-town-living',
+    apartment: '행당 한진타운',
+    region: '서울',
+    district: '성동구',
+    area: 0,
+    space: '거실',
+    spaceDetail: '바닥',
+    material: '폴리우레아',
+    asPeriod: '1년',
+    hasDetail: false,
+    images: [
+      { src: '/portfolio/seoul-seongdong-haengdang-hanjin-town-living/after-1.webp', alt: '서울 성동구 행당 한진타운 거실 바닥 폴리우레아 줄눈시공 완료', type: 'after-main' },
+    ],
+    createdAt: '2026-12-18T00:00:00.000Z',
+  },
+  {
+    slug: 'seoul-jungnang-sinnae-udiam-1-bathroom',
+    apartment: '신내우디안1단지',
+    region: '서울',
+    district: '중랑구',
+    area: 0,
+    space: '화장실',
+    spaceDetail: '바닥',
+    material: '케라폭시',
+    asPeriod: '5년',
+    hasDetail: false,
+    images: [
+      { src: '/portfolio/seoul-jungnang-sinnae-udiam-1-bathroom/after-1.webp', alt: '서울 중랑구 신내우디안1단지 화장실 바닥 케라폭시 줄눈시공 완료', type: 'after-main' },
+    ],
+    createdAt: '2026-12-18T00:00:00.000Z',
+  },
+  {
+    slug: 'seoul-seodaemun-dmc-central-ipark-bathroom',
+    apartment: 'DMC센트럴아이파크',
+    region: '서울',
+    district: '서대문구',
+    area: 0,
+    space: '화장실',
+    spaceDetail: '바닥',
+    material: '케라폭시',
+    asPeriod: '5년',
+    hasDetail: false,
+    images: [
+      { src: '/portfolio/seoul-seodaemun-dmc-central-ipark-bathroom/after-1.webp', alt: '서울 서대문구 DMC센트럴아이파크 화장실 바닥 케라폭시 줄눈시공 완료', type: 'after-main' },
+    ],
+    createdAt: '2026-12-18T00:00:00.000Z',
+  },
+  {
+    slug: 'seoul-seongbuk-lotte-castle-classia-bathroom',
+    apartment: '롯데캐슬 클라시아',
+    region: '서울',
+    district: '성북구',
+    area: 0,
+    space: '화장실',
+    spaceDetail: '바닥',
+    material: '케라폭시',
+    asPeriod: '5년',
+    hasDetail: false,
+    images: [
+      { src: '/portfolio/seoul-seongbuk-lotte-castle-classia-bathroom/after-1.webp', alt: '서울 성북구 롯데캐슬 클라시아 화장실 바닥 케라폭시 줄눈시공 완료', type: 'after-main' },
+    ],
+    createdAt: '2026-12-18T00:00:00.000Z',
+  },
+  {
+    slug: 'seoul-dongdaemun-raemian-crecity-bathroom',
+    apartment: '래미안 크레시티',
+    region: '서울',
+    district: '동대문구',
+    area: 0,
+    space: '화장실',
+    spaceDetail: '바닥',
+    material: '케라폭시',
+    asPeriod: '5년',
+    hasDetail: false,
+    images: [
+      { src: '/portfolio/seoul-dongdaemun-raemian-crecity-bathroom/after-1.webp', alt: '서울 동대문구 래미안 크레시티 화장실 바닥 케라폭시 줄눈시공 완료', type: 'after-main' },
+    ],
+    createdAt: '2026-12-18T00:00:00.000Z',
+  },
+  {
+    slug: 'gyeonggi-hwaseong-byeongjeom-central-hub-city-bathroom',
+    apartment: '병점역 센트럴허브시티',
+    region: '경기',
+    district: '화성시',
+    area: 0,
+    space: '화장실',
+    spaceDetail: '바닥',
+    material: '케라폭시',
+    asPeriod: '5년',
+    hasDetail: false,
+    images: [
+      { src: '/portfolio/gyeonggi-hwaseong-byeongjeom-central-hub-city-bathroom/after-1.webp', alt: '경기 화성시 병점역 센트럴허브시티 화장실 바닥 케라폭시 줄눈시공 완료', type: 'after-main' },
+    ],
+    createdAt: '2026-12-18T00:00:00.000Z',
+  },
+  {
+    slug: 'gyeonggi-hwaseong-bibong-lh4-bathroom-wall',
+    apartment: '화성비봉 LH 4단지 아파트',
+    region: '경기',
+    district: '화성시',
+    area: 0,
+    space: '화장실',
+    spaceDetail: '벽',
+    material: '케라폭시',
+    asPeriod: '5년',
+    hasDetail: false,
+    images: [
+      { src: '/portfolio/gyeonggi-hwaseong-bibong-lh4-bathroom-wall/after-1.webp', alt: '경기 화성시 화성비봉 LH 4단지 아파트 화장실 벽 케라폭시 줄눈시공 완료', type: 'after-main' },
+    ],
+    createdAt: '2026-12-18T00:00:00.000Z',
+  },
+  {
+    slug: 'gyeonggi-yongin-suji-dongcheon-central-xi-living',
+    apartment: '동천센트럴자이',
+    region: '경기',
+    district: '용인시 수지구',
+    area: 0,
+    space: '거실',
+    spaceDetail: '바닥',
+    material: '폴리우레아',
+    asPeriod: '1년',
+    hasDetail: false,
+    images: [
+      { src: '/portfolio/gyeonggi-yongin-suji-dongcheon-central-xi-living/after-1.webp', alt: '경기 용인시 수지구 동천센트럴자이 거실 바닥 폴리우레아 줄눈시공 완료', type: 'after-main' },
+    ],
+    createdAt: '2026-12-18T00:00:00.000Z',
+  },
+  {
+    slug: 'gyeonggi-yongin-suji-sinjeong-maeul-7-shower-booth',
+    apartment: '신정마을7단지아파트',
+    region: '경기',
+    district: '용인시 수지구',
+    area: 0,
+    space: '욕실',
+    spaceDetail: '샤워부스',
+    material: '케라폭시',
+    asPeriod: '5년',
+    hasDetail: false,
+    images: [
+      { src: '/portfolio/gyeonggi-yongin-suji-sinjeong-maeul-7-shower-booth/after-1.webp', alt: '경기 용인시 수지구 신정마을7단지아파트 욕실 샤워부스 케라폭시 줄눈시공 완료', type: 'after-main' },
+    ],
+    createdAt: '2026-12-18T00:00:00.000Z',
+  },
+  {
+    slug: 'gyeonggi-seongnam-sujeong-wirye-sarang-eubuyeong-55-shower-booth',
+    apartment: '위례사랑으로부영55단지',
+    region: '경기',
+    district: '성남시 수정구',
+    area: 0,
+    space: '욕실',
+    spaceDetail: '샤워부스',
+    material: '케라폭시',
+    asPeriod: '5년',
+    hasDetail: false,
+    images: [
+      { src: '/portfolio/gyeonggi-seongnam-sujeong-wirye-sarang-eubuyeong-55-shower-booth/after-1.webp', alt: '경기 성남시 수정구 위례사랑으로부영55단지 욕실 샤워부스 케라폭시 줄눈시공 완료', type: 'after-main' },
+    ],
+    createdAt: '2026-12-18T00:00:00.000Z',
+  },
+  {
+    slug: 'gyeonggi-seongnam-bundang-botdeul-maeul-bathroom',
+    apartment: '봇들마을',
+    region: '경기',
+    district: '성남시 분당구',
+    area: 0,
+    space: '화장실',
+    spaceDetail: '바닥',
+    material: '케라폭시',
+    asPeriod: '5년',
+    hasDetail: false,
+    images: [
+      { src: '/portfolio/gyeonggi-seongnam-bundang-botdeul-maeul-bathroom/after-1.webp', alt: '경기 성남시 분당구 봇들마을 화장실 바닥 케라폭시 줄눈시공 완료', type: 'after-main' },
+    ],
+    createdAt: '2026-12-18T00:00:00.000Z',
+  },
+  {
+    slug: 'gyeonggi-bucheon-seorak-complex-bathroom',
+    apartment: '설악단지',
+    region: '경기',
+    district: '부천시 원미구',
+    area: 0,
+    space: '화장실',
+    spaceDetail: '바닥',
+    material: '케라폭시',
+    asPeriod: '5년',
+    hasDetail: false,
+    images: [
+      { src: '/portfolio/gyeonggi-bucheon-seorak-complex-bathroom/after-1.webp', alt: '경기 부천시 원미구 설악단지 화장실 바닥 케라폭시 줄눈시공 완료', type: 'after-main' },
+    ],
+    createdAt: '2026-12-18T00:00:00.000Z',
+  },
+  {
+    slug: 'gyeonggi-anyang-manan-cl-foret-xi-bathroom',
+    apartment: '안양씨엘포레자이',
+    region: '경기',
+    district: '안양시 만안구',
+    area: 0,
+    space: '화장실',
+    spaceDetail: '바닥',
+    material: '케라폭시',
+    asPeriod: '5년',
+    hasDetail: false,
+    images: [
+      { src: '/portfolio/gyeonggi-anyang-manan-cl-foret-xi-bathroom/after-1.webp', alt: '경기 안양시 만안구 안양씨엘포레자이 화장실 바닥 케라폭시 줄눈시공 완료', type: 'after-main' },
+    ],
+    createdAt: '2026-12-18T00:00:00.000Z',
+  },
+  {
+    slug: 'gyeonggi-osan-daeu-apartment-bathroom',
+    apartment: '오산대우아파트',
+    region: '경기',
+    district: '오산시',
+    area: 0,
+    space: '화장실',
+    spaceDetail: '바닥',
+    material: '케라폭시',
+    asPeriod: '5년',
+    hasDetail: false,
+    images: [
+      { src: '/portfolio/gyeonggi-osan-daeu-apartment-bathroom/after-1.webp', alt: '경기 오산시 오산대우아파트 화장실 바닥 케라폭시 줄눈시공 완료', type: 'after-main' },
+    ],
+    createdAt: '2026-12-18T00:00:00.000Z',
+  },
+  {
+    slug: 'gyeonggi-pyeongtaek-sosabeol-bando-ubora-ivypark-bathroom',
+    apartment: '평택소사벌 반도유보라 아이비파크',
+    region: '경기',
+    district: '평택시',
+    area: 0,
+    space: '화장실',
+    spaceDetail: '바닥',
+    material: '케라폭시',
+    asPeriod: '5년',
+    hasDetail: false,
+    images: [
+      { src: '/portfolio/gyeonggi-pyeongtaek-sosabeol-bando-ubora-ivypark-bathroom/after-1.webp', alt: '경기 평택시 평택소사벌 반도유보라 아이비파크 화장실 바닥 케라폭시 줄눈시공 완료', type: 'after-main' },
+    ],
+    createdAt: '2026-12-18T00:00:00.000Z',
+  },
   // ⤵ dl-bot:insert — 새 사례는 이 줄 바로 위에 자동 삽입됨 (이 주석 수정·이동 금지)
 ];
 
@@ -351,13 +655,18 @@ export function filterPortfolio(filters: {
       }
       return true;
     })
-    .sort((a, b) => b.date.localeCompare(a.date));
+    .sort((a, b) => (b.date ?? '').localeCompare(a.date ?? ''));
 }
 
-/** 관련 사례 — 지역(4) > 공간(2) > 자재(1) 가중 + 최신순 */
+/** 상세 페이지가 있는 사례인지 (단컷 갤러리 hasDetail: false 제외) */
+export function hasDetailPage(p: PortfolioItem): p is PortfolioDetailItem {
+  return p.hasDetail !== false;
+}
+
+/** 관련 사례 — 지역(4) > 공간(2) > 자재(1) 가중 + 최신순 (상세 페이지가 있는 사례만) */
 export function getRelatedItems(current: PortfolioItem, count = 3): PortfolioItem[] {
   return PORTFOLIO_ITEMS
-    .filter((p) => p.slug !== current.slug)
+    .filter((p) => p.slug !== current.slug && p.hasDetail !== false)
     .map((p) => ({
       item: p,
       score:
@@ -367,7 +676,7 @@ export function getRelatedItems(current: PortfolioItem, count = 3): PortfolioIte
     }))
     .sort((a, b) => {
       if (a.score !== b.score) return b.score - a.score;
-      return b.item.date.localeCompare(a.item.date);
+      return (b.item.date ?? '').localeCompare(a.item.date ?? '');
     })
     .slice(0, count)
     .map(({ item }) => item);
