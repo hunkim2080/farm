@@ -24,10 +24,10 @@ export default function PortfolioAndReviews() {
   const [activeCategory, setActiveCategory] = useState<Category>('전체');
   const [selectedItem, setSelectedItem] = useState<PortfolioItem | null>(null);
 
-  // PORTFOLIO_ITEMS → 홈 카드 view-model
+  // PORTFOLIO_ITEMS → 홈 카드 view-model (홈은 Before/After 비교가 있는 상세 사례만 노출)
   const portfolioItems: PortfolioItem[] = useMemo(
     () =>
-      PORTFOLIO_ITEMS.map((p) => {
+      PORTFOLIO_ITEMS.filter((p) => p.hasDetail !== false).map((p) => {
         const afterMain =
           p.images.find((i) => i.type === 'after-main') ??
           p.images.find((i) => i.type === 'after');
@@ -41,7 +41,7 @@ export default function PortfolioAndReviews() {
           slug: p.slug,
           category: p.space === '욕실' ? '화장실' : p.space,
           allCategories,
-          title: `${p.apartment} ${p.area}평 ${p.space}`,
+          title: `${p.apartment}${p.area > 0 ? ` ${p.area}평` : ''} ${p.space}`,
           location: p.district ? `${p.region} ${p.district}` : p.region,
           image: afterMain?.src ?? '',
           before: firstBefore?.src,
