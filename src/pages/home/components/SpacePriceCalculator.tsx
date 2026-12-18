@@ -60,10 +60,10 @@ const PRICE_DATA: Record<string, SpaceDef> = {
     typeAxis:  { lbl: '타입', options: ['욕조형', '샤워부스형'] },
     scopeAxis: { lbl: '범위', options: ['바닥만', '전체(바닥+벽)'] },
     variants: [
-      { id: 'bt-floor', label: '욕조형 · 바닥만',         type: '욕조형',   scope: '바닥만',        kera: { 신축: 40, 구축: 50  }, poly: null },
-      { id: 'bt-full',  label: '욕조형 · 전체 (바닥+벽)', type: '욕조형',   scope: '전체(바닥+벽)', kera: { 신축: 90, 구축: 100 }, poly: null },
-      { id: 'sh-floor', label: '샤워부스형 · 바닥만',       type: '샤워부스형', scope: '바닥만',        kera: { 신축: 45, 구축: 55  }, poly: null },
-      { id: 'sh-full',  label: '샤워부스형 · 전체 (바닥+벽)', type: '샤워부스형', scope: '전체(바닥+벽)', kera: { 신축: 95, 구축: 105 }, poly: null },
+      { id: 'bt-floor', label: '욕조형 · 바닥만',         type: '욕조형',   scope: '바닥만',        kera: { 신축: 40, 구축: 45  }, poly: null },
+      { id: 'bt-full',  label: '욕조형 · 전체 (바닥+벽)', type: '욕조형',   scope: '전체(바닥+벽)', kera: { 신축: 110, 구축: 115 }, poly: null },
+      { id: 'sh-floor', label: '샤워부스형 · 바닥만',       type: '샤워부스형', scope: '바닥만',        kera: { 신축: 45, 구축: 50  }, poly: null },
+      { id: 'sh-full',  label: '샤워부스형 · 전체 (바닥+벽)', type: '샤워부스형', scope: '전체(바닥+벽)', kera: { 신축: 115, 구축: 120 }, poly: null },
     ],
   },
   '거실 바닥': {
@@ -89,7 +89,7 @@ const PRICE_DATA: Record<string, SpaceDef> = {
   '다용도/실외기실': {
     label: '다용도/실외기실', en: 'UTILITY', icon: '🪟',
     rec: 'poly', materialLocked: false,
-    variants: [{ id: 'utl', label: '바닥', kera: { 신축: 20, 구축: 20 }, poly: { 신축: 10, 구축: 10 } }],
+    variants: [{ id: 'utl', label: '바닥', kera: { 신축: 20, 구축: 20 }, poly: { 신축: 15, 구축: 15 } }],
   },
 };
 
@@ -99,7 +99,7 @@ const SETS: Record<string, SetDef> = {
   '1': {
     name: '세트 1', sub: '기본',
     desc: '화장실 바닥 ×2 + 현관',
-    prices: { 신축: 100, 구축: 120 },
+    prices: { 신축: 80, 구축: 95 },
     components: [
       { space: '화장실', variantId: 'bt-floor', material: 'kera' },
       { space: '화장실', variantId: 'sh-floor', material: 'kera' },
@@ -110,7 +110,7 @@ const SETS: Record<string, SetDef> = {
   '2': {
     name: '세트 2', sub: '표준',
     desc: '세트 1 + 양조벽 or 샤워벽 3면 ×1곳',
-    prices: { 신축: 125, 구축: 145 },
+    prices: { 신축: 150, 구축: 165 },
     components: [
       { space: '화장실', variantId: 'bt-full',  material: 'kera' },
       { space: '화장실', variantId: 'sh-floor', material: 'kera' },
@@ -121,7 +121,7 @@ const SETS: Record<string, SetDef> = {
   '3': {
     name: '세트 3', sub: '완성',
     desc: '화장실 바닥 ×2 + 전체벽 ×2 + 현관',
-    prices: { 신축: 220, 구축: 240 },
+    prices: { 신축: 220, 구축: 235 },
     components: [
       { space: '화장실', variantId: 'bt-full', material: 'kera' },
       { space: '화장실', variantId: 'sh-full', material: 'kera' },
@@ -132,7 +132,7 @@ const SETS: Record<string, SetDef> = {
   '4': {
     name: '세트 4', sub: '확장',
     desc: '세트 2 + 세탁실',
-    prices: { 신축: 140, 구축: 160 },
+    prices: { 신축: 165, 구축: 180 },
     components: [
       { space: '화장실', variantId: 'bt-full',  material: 'kera' },
       { space: '화장실', variantId: 'sh-floor', material: 'kera' },
@@ -334,7 +334,7 @@ export default function SpacePriceCalculator() {
       lines.push(`세트 적용: -${calc.savings}만원`);
     }
     lines.push(
-      `예상 견적가: ${calc.finalTotal}만원${calc.hasNull ? ' +α' : ''} (VAT 별도, 34평·300타일 기준)`,
+      `예상 견적가: ${calc.finalTotal}만원${calc.hasNull ? ' +α' : ''} (VAT 별도, 34평·300각 타일 기준)`,
     );
     lines.push('※정확한 금액은 유선상담 진행 후 안내드립니다.');
 
@@ -389,7 +389,7 @@ export default function SpacePriceCalculator() {
           <p className="text-stone-500 mt-1 sm:mt-3 text-base max-w-[56ch]">필요한 공간만 골라 실시간 견적을 확인하세요</p>
           <div className="spc-info-chips mt-5">
             <span className="spc-info-chip">34평 이하 기준</span>
-            <span className="spc-info-chip">300개 타일 기준</span>
+            <span className="spc-info-chip">300각 타일 기준</span>
             <span className="spc-info-chip">VAT 별도</span>
           </div>
         </div>
@@ -478,7 +478,7 @@ export default function SpacePriceCalculator() {
                     ))}
                   </div>
                   <p className="spc-set-note">
-                    ※ 세트 가격은 컴포넌트 개별 합산과 동일하지 않습니다. 추가 서비스 포함 구성이며, 4개 세트는 시각적으로 동등하게 노출됩니다.
+                    ※ 세트 가격은 개별 선택 합산가에서 세트 할인 10만원이 적용된 금액입니다.
                   </p>
                 </div>
               )}
@@ -642,12 +642,12 @@ export default function SpacePriceCalculator() {
 
               <div className="spc-policy">
                 <span className="spc-policy-chip">📷 원격 견적</span>
-                <span className="spc-policy-chip">💡 2년 A/S · 케라폭시</span>
+                <span className="spc-policy-chip">💡 5년 A/S · 케라폭시</span>
                 <span className="spc-policy-chip">✓ VAT 별도</span>
               </div>
 
               <p className="spc-fineprint">
-                ※ 34평 이하 · 300개 타일 기준 예상가. 정확한 금액은 사진·정보 확인 후 서면 견적서로 안내드립니다.
+                ※ 34평 이하 · 300각 타일 기준 예상가. 정확한 금액은 사진·정보 확인 후 서면 견적서로 안내드립니다.
               </p>
             </div>
           </aside>

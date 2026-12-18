@@ -16,7 +16,7 @@ import heroBgMobile from '../../../assets/images/info/kerafoxy-price/bg_m.webp';
 const HERO_META = [
   { k: '기준 연도', v: '2026', small: 'VAT 별도' },
   { k: '단위', v: '만원', small: '1ea / 1줄' },
-  { k: 'A/S', v: '2년', small: '무상' },
+  { k: 'A/S', v: '5년', small: '무상' },
   { k: '결제', v: '현금 / 카드', small: '분할 OK' },
 ];
 
@@ -41,34 +41,34 @@ const PRICING: PriceGroup[] = [
     label: '화장실',
     group: 'bath',
     rows: [
-      { scope: '욕조형 · 바닥만', new: [40, 30], old: [30, 25] },
-      { scope: '욕조형 · 전체 (바닥+벽)', new: [90, 65], old: [75, 55] },
-      { scope: '샤워부스형 · 바닥만', new: [45, 35], old: [38, 30] },
-      { scope: '샤워부스형 · 전체 (바닥+벽)', new: [95, 70], old: [80, 60] },
+      { scope: '욕조형 · 바닥만', new: [40, 30], old: [45, 35] },
+      { scope: '욕조형 · 전체 (바닥+벽)', new: [110, 65], old: [115, 75] },
+      { scope: '샤워부스형 · 바닥만', new: [45, 35], old: [50, 40] },
+      { scope: '샤워부스형 · 전체 (바닥+벽)', new: [115, 70], old: [120, 80] },
     ],
   },
   {
     label: '거실',
     group: 'living',
     rows: [
-      { scope: '바닥 · 20평대', new: [150, 100], old: [130, 90] },
+      { scope: '바닥 · 20평대', new: [150, 100], old: [150, 100] },
       { scope: '바닥 · 30평대+', new: [null, null], old: [null, null], note: '별도 협의' },
     ],
   },
   {
     label: '현관',
     group: 'etc',
-    rows: [{ scope: '바닥', new: [15, 5], old: [12, 4] }],
+    rows: [{ scope: '바닥', new: [15, 5], old: [20, 10] }],
   },
   {
     label: '베란다',
     group: 'etc',
-    rows: [{ scope: '바닥', new: [20, 15], old: [18, 13] }],
+    rows: [{ scope: '바닥', new: [20, 15], old: [25, 15] }],
   },
   {
     label: '외부 화장실',
     group: 'etc',
-    rows: [{ scope: '바닥', new: [30, 25], old: [28, 23] }],
+    rows: [{ scope: '바닥', new: [30, 25], old: [35, 25] }],
   },
 ];
 
@@ -93,8 +93,8 @@ const SETS: SetPackage[] = [
     name: '세트 1',
     sub: '· 기본',
     desc: '화장실 바닥 ×2 + 현관',
-    newPrice: 100,
-    oldPrice: 120,
+    newPrice: 80,
+    oldPrice: 95,
     services: [],
     emptyLabel: '기본 시공 패키지',
   },
@@ -103,8 +103,8 @@ const SETS: SetPackage[] = [
     name: '세트 2',
     sub: '· 표준',
     desc: '세트 1 + 양조벽 or 샤워벽 3면 ×1곳',
-    newPrice: 135,
-    oldPrice: 155,
+    newPrice: 150,
+    oldPrice: 165,
     services: [],
   },
   {
@@ -112,8 +112,8 @@ const SETS: SetPackage[] = [
     name: '세트 3',
     sub: '· 완성',
     desc: '화장실 바닥 ×2 + 전체벽 ×2 + 현관',
-    newPrice: 240,
-    oldPrice: 260,
+    newPrice: 220,
+    oldPrice: 235,
     services: [],
   },
   {
@@ -121,8 +121,8 @@ const SETS: SetPackage[] = [
     name: '세트 4',
     sub: '· 확장',
     desc: '세트 2 + 세탁실',
-    newPrice: 150,
-    oldPrice: 170,
+    newPrice: 165,
+    oldPrice: 180,
     services: [],
   },
 ];
@@ -488,7 +488,7 @@ export default function KerafoxyPricePage() {
           </ul>
 
           <div className="kp-pt-foot">
-            <div>* 모든 가격은 VAT 별도 · 자재비·인건비·출장비 포함 · 2년 무상 A/S (에폭시 계열)</div>
+            <div>* 모든 가격은 VAT 별도 · 자재비·인건비·출장비 포함 · 5년 무상 A/S (에폭시 계열)</div>
             <div>* 평형 30평 초과 또는 특수 상황은 별도 협의</div>
           </div>
         </div>
@@ -507,7 +507,7 @@ export default function KerafoxyPricePage() {
                 한 번에 <em>합리적으로</em>.
               </>
             }
-            lede="화장실·현관·벽 등 주요 공간을 묶어 시공하면 세트 할인가가 적용됩니다. VAT 별도 · 34평 이하 · 300개 타일 기준."
+            lede="화장실·현관·벽 등 주요 공간을 묶어 시공하면 세트 할인가가 적용됩니다. VAT 별도 · 34평 이하 · 300각 타일 기준."
           />
 
           <div className="kp-sets">
@@ -548,7 +548,7 @@ export default function KerafoxyPricePage() {
           </div>
 
           <p className="kp-set-foot">
-            ※ 가격은 <b>VAT 별도 · 34평 이하 · 300개 타일</b> 기준. 세트 외 추가 옵션은 상담 후 별도 산정됩니다.<br />
+            ※ 가격은 <b>VAT 별도 · 34평 이하 · 300각 타일</b> 기준. 세트 외 추가 옵션은 상담 후 별도 산정됩니다.<br />
             ※ 세트 실리콘은 기존 실리콘 양호 기준이며, 제거 후 재시공 시 추가 비용이 발생합니다. 기존 줄눈 시공 이력이 있는 경우 <b>공간당 +10만원</b>이 추가됩니다.
           </p>
         </div>

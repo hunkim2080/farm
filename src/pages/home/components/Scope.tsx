@@ -19,7 +19,7 @@ const items: ScopeItem[] = [
     n: '01',
     t: '욕실 · 화장실',
     en: 'Bathroom',
-    d: '에폭시 계열 전용. 물이 닿는 환경엔 폴리우레아 시공 불가 → 2년 무상 A/S 대상.',
+    d: '에폭시 계열 전용. 물이 닿는 환경엔 폴리우레아 시공 불가 → 5년 무상 A/S 대상.',
     tag: '에폭시 계열',
     photo: bathroomImg,
   },

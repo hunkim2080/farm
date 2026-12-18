@@ -21,7 +21,7 @@ const HERO_META = [
   { k: '라인업', v: '4종', small: '에폭시 계열' },
   { k: '컬러', v: '20+', small: '표준 색상' },
   { k: '친환경', v: 'EC1+', small: 'GEV 인증' },
-  { k: 'A/S', v: '2년', small: '무상' },
+  { k: 'A/S', v: '5년', small: '무상' },
 ];
 
 type ColorGroup = 'white' | 'earth' | 'gray' | 'dark';
