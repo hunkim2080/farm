@@ -83,10 +83,9 @@ export default function PortfolioListPage() {
         url,
         items: filterPortfolio({}).map((item) => {
           const { main } = getCardImages(item);
-          const hasDetail = item.hasDetail !== false;
           return {
             name: `${item.apartment}${item.area > 0 ? ` ${item.area}평` : ''} ${item.space} ${item.material} 줄눈시공`,
-            url: hasDetail ? `${url}/${item.slug}` : undefined,
+            url: `${url}/${item.slug}`,
             image: main ? `${SITE_URL}${main.src}` : undefined,
             region: item.region,
             district: item.district || undefined,

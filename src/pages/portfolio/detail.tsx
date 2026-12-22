@@ -13,38 +13,73 @@ import {
 } from '../../lib/structuredData';
 import {
   getPortfolioBySlug,
+  getRelatedPortfolioItems,
   type PortfolioDetailItem,
+  type PortfolioGalleryItem,
   type PortfolioImage,
   type SpaceMaterial,
 } from '../../data/portfolio';
 import Lightbox from './Lightbox';
 import ImagePlaceholder from './ImagePlaceholder';
+import PortfolioCard from './PortfolioCard';
 
 export default function PortfolioDetailPage() {
   const { slug } = useParams<{ slug: string }>();
   const rawItem = slug ? getPortfolioBySlug(slug) : undefined;
-  // 단컷 갤러리(hasDetail: false)는 상세 페이지/라우트 없음 → 찾을 수 없음 처리(noindex)
-  const item = rawItem && rawItem.hasDetail !== false ? rawItem : undefined;
 
-  useSeo(
-    item
-      ? {
-          title: item.title,
-          description: item.description,
-          ogImage: item.images[0]?.src
-            ? `${SITE_URL}${item.images[0].src}`
-            : OG_IMAGE,
-        }
-      : { noindex: true }
-  );
+  if (!rawItem) return <PortfolioNotFound />;
+  // 단컷 갤러리(hasDetail: false)도 개별 단지 페이지로 승격 → 전용 사례 뷰 렌더
+  if (rawItem.hasDetail === false) return <GalleryCasePage key={rawItem.slug} item={rawItem} />;
+  return <DetailCasePage key={rawItem.slug} item={rawItem} />;
+}
+
+// 찾을 수 없는 슬러그 — noindex 404
+function PortfolioNotFound() {
+  useSeo({ noindex: true });
 
   useEffect(() => {
     window.scrollTo(0, 0);
-  }, [slug]);
+  }, []);
+
+  return (
+    <div className="min-h-screen bg-[var(--bg)]">
+      <Navbar />
+      <main className="pt-32 pb-24 px-6 text-center">
+        <h1
+          className="text-3xl text-[var(--ink)]"
+          style={{ fontFamily: "'Noto Serif KR', serif", fontWeight: 500 }}
+        >
+          사례를 찾을 수 없습니다
+        </h1>
+        <p className="mt-4 text-[var(--muted)]">URL을 다시 확인해주세요.</p>
+        <Link
+          to="/portfolio"
+          className="inline-block mt-7 px-6 py-2.5 border border-[var(--line-strong)] rounded-[2px] text-sm cursor-pointer hover:bg-[var(--ink)] hover:text-[var(--paper)] hover:border-[var(--ink)] transition-colors"
+        >
+          전체 시공사례 보기
+        </Link>
+      </main>
+      <Footer />
+    </div>
+  );
+}
+
+// 상세 사례(6건) — 기존 Before/After PDP·에세이 뷰 그대로 유지
+function DetailCasePage({ item }: { item: PortfolioDetailItem }) {
+  useSeo({
+    title: item.title,
+    description: item.description,
+    ogImage: item.images[0]?.src
+      ? `${SITE_URL}${item.images[0].src}`
+      : OG_IMAGE,
+  });
+
+  useEffect(() => {
+    window.scrollTo(0, 0);
+  }, []);
 
   // 구조화 데이터 주입
   useEffect(() => {
-    if (!item) return;
     const url = `${SITE_URL}/portfolio/${item.slug}`;
     const mainImage = item.images.find((i) => i.type === 'after-main') ?? item.images[0];
 
@@ -80,30 +115,6 @@ export default function PortfolioDetailPage() {
   }, [item]);
 
   const [lightboxIndex, setLightboxIndex] = useState<number | null>(null);
-
-  if (!item) {
-    return (
-      <div className="min-h-screen bg-[var(--bg)]">
-        <Navbar />
-        <main className="pt-32 pb-24 px-6 text-center">
-          <h1
-            className="text-3xl text-[var(--ink)]"
-            style={{ fontFamily: "'Noto Serif KR', serif", fontWeight: 500 }}
-          >
-            사례를 찾을 수 없습니다
-          </h1>
-          <p className="mt-4 text-[var(--muted)]">URL을 다시 확인해주세요.</p>
-          <Link
-            to="/portfolio"
-            className="inline-block mt-7 px-6 py-2.5 border border-[var(--line-strong)] rounded-[2px] text-sm cursor-pointer hover:bg-[var(--ink)] hover:text-[var(--paper)] hover:border-[var(--ink)] transition-colors"
-          >
-            전체 시공사례 보기
-          </Link>
-        </main>
-        <Footer />
-      </div>
-    );
-  }
 
   const beforeImages = item.images.filter((i) => i.type === 'before');
   const afterImages = item.images.filter((i) => i.type === 'after-main' || i.type === 'after');
@@ -214,37 +225,7 @@ export default function PortfolioDetailPage() {
 
       </main>
 
-      {/* CTA Band — info/kerafoxy-price의 .kp-cta-band 패턴과 동일 */}
-      <section className="bg-[var(--bg-2)] border-t border-[var(--line)] py-14 max-[720px]:py-[56px] md:py-[72px]">
-        <div className="px-6 md:px-12 lg:px-20 max-w-[1360px] mx-auto flex flex-wrap items-center justify-between gap-8">
-          <div className="flex flex-col gap-2 flex-[1_1_380px]">
-            <h3
-              className="text-[clamp(26px,3vw,38px)] tracking-[-0.015em] leading-[1.35] break-keep m-0 text-[var(--ink)]"
-              style={{ fontFamily: "'Noto Serif KR', serif", fontWeight: 400 }}
-            >
-              내 집 줄눈도 이렇게 <em className="not-italic text-[var(--accent)]">새것처럼</em> 만들 수 있을까요?
-            </h3>
-            <p className="text-sm text-[var(--muted)] m-0">
-              평형 · 공간 · 색상을 알려주시면 24시간 내에 회신드립니다. 서울·경기 줄눈시공 무료 견적 상담.
-            </p>
-          </div>
-          <div className="flex flex-wrap gap-3 justify-end max-[820px]:flex-nowrap max-[820px]:justify-start max-[820px]:gap-2 max-[820px]:w-full">
-            <Link
-              to="/#calc"
-              className="inline-flex items-center gap-2.5 px-[22px] py-4 rounded-[2px] text-sm font-medium bg-[var(--ink)] text-[var(--paper)] hover:bg-[var(--accent-deep)] transition-colors cursor-pointer max-[820px]:flex-1 max-[820px]:min-w-0 max-[820px]:px-3 max-[820px]:py-3.5 max-[820px]:text-[13px] max-[820px]:whitespace-nowrap max-[820px]:justify-center"
-            >
-              무료 견적 받기 <span>→</span>
-            </Link>
-            <a
-              href={`tel:${SITE_PHONE}`}
-              onClick={() => Events.phoneClick('info_cta')}
-              className="inline-flex items-center gap-2.5 px-[22px] py-4 rounded-[2px] text-sm font-medium border border-[var(--line-strong)] text-[var(--ink)] bg-transparent hover:bg-[var(--ink)] hover:text-[var(--paper)] hover:border-[var(--ink)] transition-colors cursor-pointer max-[820px]:flex-1 max-[820px]:min-w-0 max-[820px]:px-3 max-[820px]:py-3.5 max-[820px]:text-[13px] max-[820px]:whitespace-nowrap max-[820px]:justify-center"
-            >
-              전화 상담 {SITE_PHONE}
-            </a>
-          </div>
-        </div>
-      </section>
+      <PortfolioCtaBand />
 
       <FloatingCTA />
       <Footer />
@@ -261,6 +242,252 @@ export default function PortfolioDetailPage() {
 }
 
 // ─── Sub-components ───
+
+// 단컷 시공 사례(단컷 갤러리 38건) — 데이터에 있는 메타데이터와 현장 사진만으로 구성.
+// 시공 기간·시공일·에세이·Before 설명처럼 데이터에 없는 정보는 지어내지 않는다.
+function GalleryCasePage({ item }: { item: PortfolioGalleryItem }) {
+  const spaceText = `${item.space}${item.spaceDetail ? ` ${item.spaceDetail}` : ''}`;
+  const materialText = `${item.material}${item.materialDetail ? ` ${item.materialDetail}` : ''}`;
+  const materialShort = `${item.material}${item.materialDetail ? `(${item.materialDetail})` : ''}`;
+  const heading = `${item.apartment} ${item.space}${item.spaceDetail ? ` (${item.spaceDetail})` : ''} ${item.material} 줄눈 시공 사례`;
+  const pageTitle = `${item.region} ${item.district} ${item.apartment} ${item.space} ${item.material} 줄눈 시공 | 디테일라인`.replace(/\s+/g, ' ').trim();
+  const pageDescription = `${item.region} ${item.district} ${item.apartment} ${spaceText}에 ${materialShort}로 시공한 실제 사례 사진과 자재·A/S 정보.`.replace(/\s+/g, ' ').trim();
+  const locationLabel = item.district ? `${item.region} ${item.district}` : item.region;
+  const mainImage = item.images.find((i) => i.type === 'after-main') ?? item.images[0];
+  const asIsYears = /^\d+년$/.test(item.asPeriod);
+  const asLabel = asIsYears ? `시공 후 ${item.asPeriod} 무상 A/S` : item.asPeriod;
+  const asSentence = asIsYears
+    ? `디테일라인은 시공 후 ${item.asPeriod} 무상 A/S를 제공합니다.`
+    : `A/S 보증 조건은 ${item.asPeriod === '별도 안내' ? '별도로 안내합니다' : `${item.asPeriod}입니다`}.`;
+  const registeredAt = item.createdAt ? item.createdAt.slice(0, 10).replace(/-/g, '.') : '';
+  const related = getRelatedPortfolioItems(item, 6);
+
+  useSeo({
+    title: pageTitle,
+    description: pageDescription,
+    ogImage: item.images[0]?.src ? `${SITE_URL}${item.images[0].src}` : OG_IMAGE,
+  });
+
+  useEffect(() => {
+    window.scrollTo(0, 0);
+  }, []);
+
+  // 구조화 데이터 — 없는 시공일을 지어내지 않고 등록일(createdAt)만 사용
+  useEffect(() => {
+    const url = `${SITE_URL}/portfolio/${item.slug}`;
+    const image = item.images.find((i) => i.type === 'after-main') ?? item.images[0];
+
+    const cleanupArticle = injectJsonLd(
+      'portfolio-article-jsonld',
+      articleJsonLd({
+        title: heading,
+        description: pageDescription,
+        url,
+        image: image ? `${SITE_URL}${image.src}` : undefined,
+        datePublished: item.createdAt || undefined,
+        dateModified: item.createdAt || undefined,
+      })
+    );
+
+    const cleanupCrumb = injectJsonLd(
+      'portfolio-breadcrumb-jsonld',
+      breadcrumbJsonLd([
+        { name: '홈', url: SITE_URL },
+        { name: '시공사례', url: `${SITE_URL}/portfolio` },
+        { name: item.region, url: `${SITE_URL}/portfolio` },
+        ...(item.district ? [{ name: item.district, url: `${SITE_URL}/portfolio` }] : []),
+        { name: item.apartment, url },
+      ])
+    );
+
+    return () => {
+      cleanupArticle();
+      cleanupCrumb();
+    };
+  }, [item, heading, pageDescription]);
+
+  const [lightboxIndex, setLightboxIndex] = useState<number | null>(null);
+
+  return (
+    <div className="min-h-screen bg-[var(--bg)]">
+      <Navbar />
+
+      {/* navbar 보정 spacer — 상세 사례 뷰와 동일 */}
+      <div className="h-12 md:h-20" aria-hidden="true" />
+
+      <nav className="crumb" aria-label="현재 위치">
+        <div className="container crumb-inner">
+          <Link to="/" className="crumb-item">홈</Link>
+          <span className="crumb-sep">/</span>
+          <Link to="/portfolio" className="crumb-item">시공사례</Link>
+          <span className="crumb-sep">/</span>
+          <span className="crumb-item">{item.region}</span>
+          {item.district && (
+            <>
+              <span className="crumb-sep">/</span>
+              <span className="crumb-item">{item.district}</span>
+            </>
+          )}
+          <span className="crumb-sep">/</span>
+          <span className="crumb-here">{item.apartment}</span>
+        </div>
+      </nav>
+
+      <main className="pb-24">
+        <article className="px-6 md:px-12 lg:px-20 max-w-[1360px] mx-auto pt-8 md:pt-12">
+          <header className="max-w-[900px]">
+            <p className="eyebrow m-0">
+              {locationLabel} · {item.space} 줄눈 시공 사례
+            </p>
+            <h1
+              className="mt-3 mb-0 text-[clamp(26px,3.2vw,40px)] leading-[1.3] tracking-[-0.015em] text-[var(--ink)] break-keep"
+              style={{ fontFamily: "'Noto Serif KR', serif", fontWeight: 500 }}
+            >
+              {heading}
+            </h1>
+          </header>
+
+          <div className="mt-8 md:mt-10 grid grid-cols-1 lg:grid-cols-[minmax(0,1.25fr)_minmax(0,.75fr)] gap-8 lg:gap-14 items-start">
+            {/* 대표 사진 — 클릭하면 라이트박스로 확대 */}
+            <figure className="m-0">
+              {mainImage && (
+                <button
+                  type="button"
+                  onClick={() => setLightboxIndex(0)}
+                  className="block w-full aspect-[4/3] overflow-hidden border border-[var(--line)] bg-[var(--bg-2)] cursor-zoom-in group"
+                  aria-label={`${mainImage.alt} 확대 보기`}
+                >
+                  <img
+                    src={mainImage.src}
+                    alt={mainImage.alt}
+                    className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
+                    loading="eager"
+                  />
+                </button>
+              )}
+              <figcaption className="mt-2.5 flex flex-wrap justify-between gap-x-4 gap-y-1 text-[12px] text-[var(--muted-2)]">
+                <span>{mainImage?.alt}</span>
+                <span className="shrink-0">현장 사진 {item.images.length}컷 · 클릭하여 확대</span>
+              </figcaption>
+            </figure>
+
+            {/* 시공 요약 — 실제 메타데이터만 표시 */}
+            <aside>
+              <h2
+                className="text-[20px] md:text-[22px] tracking-[-0.01em] leading-[1.4] mb-4 text-[var(--ink)]"
+                style={{ fontFamily: "'Noto Serif KR', serif", fontWeight: 500 }}
+              >
+                시공 요약
+              </h2>
+              <table className="w-full border-collapse border border-[var(--line)] text-[13.5px]">
+                <caption className="sr-only">시공 요약</caption>
+                <tbody>
+                  <SpecRow label="단지명" value={item.apartment} />
+                  <SpecRow label="지역" value={locationLabel} />
+                  <SpecRow label="공간" value={`${item.space}${item.spaceDetail ? ` (${item.spaceDetail})` : ''}`} />
+                  <SpecRow label="자재" value={materialText} />
+                  {item.area > 0 && (
+                    <SpecRow label="평형" value={`${item.area}평${item.areaSqm ? ` / ${item.areaSqm}㎡` : ''}`} />
+                  )}
+                  <SpecRow label="A/S 보증" value={asLabel} />
+                  {registeredAt && <SpecRow label="등록일" value={registeredAt} />}
+                </tbody>
+              </table>
+
+              <p className="mt-5 text-[var(--ink-2)] leading-[1.85] text-[15px] break-keep">
+                {item.region} {item.district} {item.apartment} {spaceText}에 {materialShort} 자재로 시공한 실제 사례입니다. {asSentence}
+              </p>
+            </aside>
+          </div>
+
+          {/* 같은 지역·같은 자재의 다른 시공 사례 — 내부 링크 클러스터 */}
+          {related.length > 0 && (
+            <section className="mt-16 md:mt-20 pt-12 md:pt-14 border-t border-[var(--line)]">
+              <SectionHeader eyebrow="More Cases" title="같은 지역·같은 자재의 다른 시공 사례" />
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8">
+                {related.map((r) => (
+                  <PortfolioCard key={r.slug} item={r} />
+                ))}
+              </div>
+              <div className="mt-8">
+                <Link
+                  to="/portfolio"
+                  className="inline-flex items-center gap-2 px-5 py-2.5 border border-[var(--line-strong)] rounded-[2px] text-sm text-[var(--ink)] hover:bg-[var(--ink)] hover:text-[var(--paper)] hover:border-[var(--ink)] transition-colors"
+                >
+                  전체 시공사례 보기 <span aria-hidden="true">→</span>
+                </Link>
+              </div>
+            </section>
+          )}
+        </article>
+      </main>
+
+      <PortfolioCtaBand />
+
+      <FloatingCTA />
+      <Footer />
+
+      {lightboxIndex !== null && (
+        <Lightbox
+          images={item.images}
+          startIndex={lightboxIndex}
+          onClose={() => setLightboxIndex(null)}
+        />
+      )}
+    </div>
+  );
+}
+
+// 시공 요약 사양표 행
+function SpecRow({ label, value }: { label: string; value: string }) {
+  return (
+    <tr className="border-t border-[var(--line)] first:border-t-0">
+      <th
+        scope="row"
+        className="w-[92px] sm:w-[104px] align-top text-left px-4 py-3 text-[12px] font-normal tracking-[0.02em] text-[var(--muted-2)] bg-[var(--bg-2)] border-r border-[var(--line)] whitespace-nowrap"
+      >
+        {label}
+      </th>
+      <td className="px-4 py-3 text-[var(--ink-2)] leading-[1.5]">{value}</td>
+    </tr>
+  );
+}
+
+// 하단 견적 문의 CTA — info/kerafoxy-price의 .kp-cta-band 패턴과 동일 (상세·단컷 사례 공통)
+function PortfolioCtaBand() {
+  return (
+    <section className="bg-[var(--bg-2)] border-t border-[var(--line)] py-14 max-[720px]:py-[56px] md:py-[72px]">
+      <div className="px-6 md:px-12 lg:px-20 max-w-[1360px] mx-auto flex flex-wrap items-center justify-between gap-8">
+        <div className="flex flex-col gap-2 flex-[1_1_380px]">
+          <h3
+            className="text-[clamp(26px,3vw,38px)] tracking-[-0.015em] leading-[1.35] break-keep m-0 text-[var(--ink)]"
+            style={{ fontFamily: "'Noto Serif KR', serif", fontWeight: 400 }}
+          >
+            내 집 줄눈도 이렇게 <em className="not-italic text-[var(--accent)]">새것처럼</em> 만들 수 있을까요?
+          </h3>
+          <p className="text-sm text-[var(--muted)] m-0">
+            평형 · 공간 · 색상을 알려주시면 24시간 내에 회신드립니다. 서울·경기 줄눈시공 무료 견적 상담.
+          </p>
+        </div>
+        <div className="flex flex-wrap gap-3 justify-end max-[820px]:flex-nowrap max-[820px]:justify-start max-[820px]:gap-2 max-[820px]:w-full">
+          <Link
+            to="/#calc"
+            className="inline-flex items-center gap-2.5 px-[22px] py-4 rounded-[2px] text-sm font-medium bg-[var(--ink)] text-[var(--paper)] hover:bg-[var(--accent-deep)] transition-colors cursor-pointer max-[820px]:flex-1 max-[820px]:min-w-0 max-[820px]:px-3 max-[820px]:py-3.5 max-[820px]:text-[13px] max-[820px]:whitespace-nowrap max-[820px]:justify-center"
+          >
+            무료 견적 받기 <span>→</span>
+          </Link>
+          <a
+            href={`tel:${SITE_PHONE}`}
+            onClick={() => Events.phoneClick('info_cta')}
+            className="inline-flex items-center gap-2.5 px-[22px] py-4 rounded-[2px] text-sm font-medium border border-[var(--line-strong)] text-[var(--ink)] bg-transparent hover:bg-[var(--ink)] hover:text-[var(--paper)] hover:border-[var(--ink)] transition-colors cursor-pointer max-[820px]:flex-1 max-[820px]:min-w-0 max-[820px]:px-3 max-[820px]:py-3.5 max-[820px]:text-[13px] max-[820px]:whitespace-nowrap max-[820px]:justify-center"
+          >
+            전화 상담 {SITE_PHONE}
+          </a>
+        </div>
+      </div>
+    </section>
+  );
+}
 
 // portfolio-detail.html PDP 패턴을 React로 이식
 // 좌: sticky 썸네일 컬럼 + 메인 스테이지(BEFORE 페이드 오버레이)
