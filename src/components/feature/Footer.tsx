@@ -4,6 +4,7 @@ import logoDark from '../../assets/logo_d.png';
 import { Events } from '../../lib/analytics';
 const NAV_LINKS = [
   { label: '포트폴리오', href: '/portfolio' },
+  { label: '색상 도감', href: '/colors' },
   { label: '시공범위', href: '/#scope' },
   { label: 'FAQ', href: '/#faq' },
   { label: '견적문의', href: '/#quote' },

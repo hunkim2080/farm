@@ -9,6 +9,7 @@ import WhyGroutPage from "../pages/info/why-grout/page";
 import PolyureaPage from "../pages/info/polyurea/page";
 import PortfolioListPage from "../pages/portfolio/list";
 import PortfolioDetailPage from "../pages/portfolio/detail";
+import ColorsPage from "../pages/colors/page";
 import PrivacyPage from "../pages/privacy/page";
 
 const routes: RouteObject[] = [
@@ -51,6 +52,10 @@ const routes: RouteObject[] = [
   {
     path: "/portfolio/:slug",
     element: <PortfolioDetailPage />,
+  },
+  {
+    path: "/colors",
+    element: <ColorsPage />,
   },
   {
     path: "*",

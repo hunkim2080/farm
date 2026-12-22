@@ -509,6 +509,15 @@ export default function EpoxyProductsPage() {
               );
             })}
           </ul>
+          <p className="ep-prod-note">
+            실제 시공 완료 사진으로 색상번호별 발색을 비교해 보시려면{' '}
+            <Link
+              to="/colors"
+              className="text-[var(--ink)] underline decoration-[var(--line-strong)] underline-offset-4 hover:text-[var(--accent)] transition-colors"
+            >
+              케라폭시 줄눈 색상번호 실사 도감 →
+            </Link>
+          </p>
         </div>
       </section>
 
