@@ -124,7 +124,7 @@ interface RelatedItem {
 
 const RELATED: RelatedItem[] = [
   {
-    idx: 'No. 01 · Kerafoxy',
+    idx: 'No. 01 · Kerapoxy',
     href: '/info/kerafoxy',
     title: '케라폭시 줄눈이란?',
     desc: '에폭시 계열 고성능 줄눈 소재 케라폭시의 5가지 핵심 장점을 정리했습니다.',

@@ -109,7 +109,7 @@ const SETS: Record<string, SetDef> = {
   },
   '2': {
     name: '세트 2', sub: '표준',
-    desc: '세트 1 + 양조벽 or 샤워벽 3면 ×1곳',
+    desc: '세트 1 + 욕조벽 or 샤워벽 3면 ×1곳',
     prices: { 신축: 150, 구축: 165 },
     components: [
       { space: '화장실', variantId: 'bt-full',  material: 'kera' },

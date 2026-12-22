@@ -28,6 +28,7 @@ interface PriceRow {
   new: [number | null, number | null];
   old: [number | null, number | null];
   note?: string;
+  polyNote?: string;
 }
 
 interface PriceGroup {
@@ -41,10 +42,10 @@ const PRICING: PriceGroup[] = [
     label: '화장실',
     group: 'bath',
     rows: [
-      { scope: '욕조형 · 바닥만', new: [40, 30], old: [45, 35] },
-      { scope: '욕조형 · 전체 (바닥+벽)', new: [110, 65], old: [115, 75] },
-      { scope: '샤워부스형 · 바닥만', new: [45, 35], old: [50, 40] },
-      { scope: '샤워부스형 · 전체 (바닥+벽)', new: [115, 70], old: [120, 80] },
+      { scope: '욕조형 · 바닥만', new: [40, 30], old: [45, 35], polyNote: '케라폭시 전용' },
+      { scope: '욕조형 · 전체 (바닥+벽)', new: [110, 65], old: [115, 75], polyNote: '케라폭시 전용' },
+      { scope: '샤워부스형 · 바닥만', new: [45, 35], old: [50, 40], polyNote: '케라폭시 전용' },
+      { scope: '샤워부스형 · 전체 (바닥+벽)', new: [115, 70], old: [120, 80], polyNote: '케라폭시 전용' },
     ],
   },
   {
@@ -102,7 +103,7 @@ const SETS: SetPackage[] = [
     num: '02',
     name: '세트 2',
     sub: '· 표준',
-    desc: '세트 1 + 양조벽 or 샤워벽 3면 ×1곳',
+    desc: '세트 1 + 욕조벽 or 샤워벽 3면 ×1곳',
     newPrice: 150,
     oldPrice: 165,
     services: [],
@@ -369,7 +370,7 @@ export default function KerafoxyPricePage() {
                 <em>그대로 공개</em>합니다.
               </>
             }
-            lede="케라폭시·폴리우레아 두 소재의 표준 단가입니다. 현장 상황에 따라 ±10% 조정될 수 있습니다."
+            lede="케라폭시·폴리우레아 두 소재의 표준 단가입니다. 단, 실내 화장실은 위생·항균을 위해 폴리우레아를 시공하지 않고 케라폭시로만 시공합니다. 현장 상황에 따라 ±10% 조정될 수 있습니다."
           />
 
           <div className="kp-pt-controls">
@@ -434,6 +435,8 @@ export default function KerafoxyPricePage() {
                         <td className="right">
                           {r.note ? (
                             <span className="kp-price note">{r.note}</span>
+                          ) : r.polyNote ? (
+                            <span className="kp-price note">{r.polyNote}</span>
                           ) : (
                             <span className="kp-price">
                               {p}<small>만원</small>
@@ -474,6 +477,8 @@ export default function KerafoxyPricePage() {
                         <span className="kp-pcard-pr-lbl">폴리우레아</span>
                         {r.note ? (
                           <span className="kp-pcard-pr-note">{r.note}</span>
+                        ) : r.polyNote ? (
+                          <span className="kp-pcard-pr-note">{r.polyNote}</span>
                         ) : (
                           <span className="kp-pcard-pr-val">
                             {p}<small>만원</small>
@@ -488,7 +493,8 @@ export default function KerafoxyPricePage() {
           </ul>
 
           <div className="kp-pt-foot">
-            <div>* 모든 가격은 VAT 별도 · 자재비·인건비·출장비 포함 · 5년 무상 A/S (에폭시 계열)</div>
+            <div>* 모든 가격은 VAT 별도 · 자재비·인건비·출장비 포함 · 케라폭시 5년 · 폴리우레아 1년 무상 A/S</div>
+            <div>* 실내 화장실은 위생·항균을 위해 폴리우레아 시공을 권장하지 않으며, 케라폭시로만 시공합니다.</div>
             <div>* 평형 30평 초과 또는 특수 상황은 별도 협의</div>
           </div>
         </div>
