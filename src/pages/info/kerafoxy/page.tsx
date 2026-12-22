@@ -190,7 +190,7 @@ const RELATED: RelatedItem[] = [
     idx: 'No. 03 · Product',
     href: '/info/kerafoxy-product',
     title: '케라폭시 계열 제품 소개',
-    desc: '케라폭시·인터라컬러 등 주요 제품 라인업과 색상 가이드.',
+    desc: '케라폭시·케라폭시 이지디자인·스타라이크 에보 등 주요 제품 라인업과 색상 가이드.',
   },
   {
     idx: 'No. 04 · Compare',
