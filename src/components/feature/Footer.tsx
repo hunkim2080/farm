@@ -160,7 +160,7 @@ export default function Footer() {
         <div className="border-t border-stone-700 pt-6">
           <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-3">
             <p className="text-stone-500 text-xs">
-              © 2026 줄눈시공 전문. All rights reserved.
+              © 2026 디테일라인 줄눈시공 전문. All rights reserved.
             </p>
             <div className="flex items-center gap-4">
               <Link to="/privacy" className="text-stone-500 text-xs hover:text-white transition-colors cursor-pointer">

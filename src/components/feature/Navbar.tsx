@@ -6,9 +6,9 @@ import { Events } from '../../lib/analytics';
 
 const NAV_LINKS = [
   { label: '포트폴리오', href: '/portfolio' },
-  { label: '시공범위', href: '#scope' },
-  { label: 'FAQ', href: '#faq' },
-  { label: '견적문의', href: '#quote' },
+  { label: '시공범위', href: '/#scope' },
+  { label: 'FAQ', href: '/#faq' },
+  { label: '견적문의', href: '/#quote' },
 ];
 
 const INFO_LINKS = [
@@ -85,27 +85,34 @@ export default function Navbar() {
     };
   }, [menuOpen]);
 
-  const handleNavClick = (href: string) => {
+  const handleNavClick = (e: React.MouseEvent<HTMLAnchorElement>, href: string) => {
+    // 새 탭·수정 키 클릭은 브라우저 기본 동작(새 탭 열기 등)을 그대로 둔다.
+    if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
+    e.preventDefault();
     skipScrollRestoreRef.current = true;
     setMenuOpen(false);
 
-    // 절대 경로는 페이지 이동
-    if (href.startsWith('/')) {
-      navigate(href);
+    const hashIndex = href.indexOf('#');
+    const hash = hashIndex >= 0 ? href.slice(hashIndex) : null;
+    const path = hashIndex >= 0 ? href.slice(0, hashIndex) || '/' : href;
+
+    // 해시 없는 절대 경로는 페이지 이동
+    if (!hash) {
+      navigate(path);
       return;
     }
 
-    if (isHome) {
+    if (isHome && path === '/') {
       // Defer so the body unlock (in cleanup) runs first;
       // otherwise scrollIntoView fights the position:fixed lock.
       setTimeout(() => {
-        const el = document.querySelector(href);
+        const el = document.querySelector(hash);
         if (el) el.scrollIntoView({ behavior: 'smooth' });
       }, 0);
     } else {
-      navigate('/');
+      navigate(path);
       setTimeout(() => {
-        const el = document.querySelector(href);
+        const el = document.querySelector(hash);
         if (el) el.scrollIntoView({ behavior: 'smooth' });
       }, 300);
     }
@@ -140,12 +147,13 @@ export default function Navbar() {
           <ul className="flex items-center gap-8">
             {NAV_LINKS.map((link) => (
               <li key={link.href}>
-                <button
-                  onClick={() => handleNavClick(link.href)}
+                <a
+                  href={link.href}
+                  onClick={(e) => handleNavClick(e, link.href)}
                   className={`text-sm font-medium transition-colors cursor-pointer whitespace-nowrap ${textColor}`}
                 >
                   {link.label}
-                </button>
+                </a>
               </li>
             ))}
             {/* 줄눈 정보 Dropdown */}
@@ -236,12 +244,13 @@ export default function Navbar() {
               <ul className="space-y-3">
                 {NAV_LINKS.map((link) => (
                   <li key={link.href}>
-                    <button
-                      onClick={() => handleNavClick(link.href)}
-                      className="w-full border-b border-stone-200 pb-4 text-left text-sm font-medium text-stone-600 hover:text-[var(--accent)] cursor-pointer transition-colors"
+                    <a
+                      href={link.href}
+                      onClick={(e) => handleNavClick(e, link.href)}
+                      className="block w-full border-b border-stone-200 pb-4 text-left text-sm font-medium text-stone-600 hover:text-[var(--accent)] cursor-pointer transition-colors"
                     >
                       {link.label}
-                    </button>
+                    </a>
                   </li>
                 ))}
 

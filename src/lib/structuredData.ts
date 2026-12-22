@@ -1,4 +1,5 @@
 // JSON-LD 빌더 — 페이지 단위로 head에 주입할 schema.org 객체를 생성
+import { SITE_NAME, SITE_URL } from './seo';
 
 export function faqJsonLd(items: Array<{ q: string; a: string }>) {
   return {
@@ -43,6 +44,75 @@ export function breadcrumbJsonLd(items: Array<{ name: string; url: string }>) {
       position: i + 1,
       name: item.name,
       item: item.url,
+    })),
+  };
+}
+
+/** 목록 페이지(CollectionPage) — ItemList · BreadcrumbList와 @id로 연결 */
+export function collectionPageJsonLd(opts: {
+  url: string;
+  name: string;
+  description: string;
+  itemListId?: string;
+  breadcrumbId?: string;
+}) {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'CollectionPage',
+    '@id': `${opts.url}#webpage`,
+    url: opts.url,
+    name: opts.name,
+    description: opts.description,
+    inLanguage: 'ko-KR',
+    isPartOf: { '@type': 'WebSite', name: SITE_NAME, url: SITE_URL },
+    ...(opts.breadcrumbId ? { breadcrumb: { '@id': opts.breadcrumbId } } : {}),
+    ...(opts.itemListId ? { mainEntity: { '@id': opts.itemListId } } : {}),
+  };
+}
+
+export type ItemListEntry = {
+  name: string;
+  url?: string;
+  image?: string;
+  region?: string;
+  district?: string;
+  material?: string;
+  description?: string;
+};
+
+/** 사례 목록(ItemList) — 상세 페이지 URL이 있는 항목만 url을 포함 */
+export function itemListJsonLd(opts: {
+  id?: string;
+  name: string;
+  url: string;
+  items: ItemListEntry[];
+}) {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'ItemList',
+    ...(opts.id ? { '@id': opts.id } : {}),
+    name: opts.name,
+    url: opts.url,
+    numberOfItems: opts.items.length,
+    itemListElement: opts.items.map((it, i) => ({
+      '@type': 'ListItem',
+      position: i + 1,
+      item: {
+        '@type': 'CreativeWork',
+        name: it.name,
+        ...(it.url ? { url: it.url } : {}),
+        ...(it.image ? { image: it.image } : {}),
+        ...(it.region || it.district
+          ? {
+              contentLocation: {
+                '@type': 'Place',
+                name: [it.region, it.district].filter(Boolean).join(' '),
+              },
+            }
+          : {}),
+        ...(it.material ? { material: it.material } : {}),
+        ...(it.description ? { description: it.description } : {}),
+      },
     })),
   };
 }

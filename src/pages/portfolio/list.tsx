@@ -4,8 +4,17 @@ import Navbar from '../../components/feature/Navbar';
 import Footer from '../../components/feature/Footer';
 import FloatingCTA from '../../components/feature/FloatingCTA';
 import { useSeo } from '../../lib/useSeo';
+import { PAGE_META, SITE_URL } from '../../lib/seo';
+import {
+  breadcrumbJsonLd,
+  collectionPageJsonLd,
+  itemListJsonLd,
+  injectJsonLd,
+} from '../../lib/structuredData';
 import {
   filterPortfolio,
+  getCardImages,
+  PORTFOLIO_ITEMS,
   SPACES,
   REGIONS,
   MATERIALS,
@@ -15,8 +24,9 @@ import {
 } from '../../data/portfolio';
 import PortfolioCard from './PortfolioCard';
 
-// 상세 6건 + 단컷 갤러리 18건이 첫 화면에서 바로 보이도록 24건 단위로 페이징
-const PAGE_SIZE = 24;
+// 초기 렌더링에 전체 사례(44건)를 노출해 prerendered HTML·크롤러가 모두 읽게 한다.
+// (이미지는 카드에서 loading="lazy" 유지)
+const INITIAL_VISIBLE_COUNT = PORTFOLIO_ITEMS.length;
 
 export default function PortfolioListPage() {
   useSeo();
@@ -28,7 +38,7 @@ export default function PortfolioListPage() {
   const [spaces, setSpaces] = useState<Space[]>([]);
   const [regions, setRegions] = useState<Region[]>([]);
   const [materials, setMaterials] = useState<Material[]>([]);
-  const [visibleCount, setVisibleCount] = useState(PAGE_SIZE);
+  const [visibleCount, setVisibleCount] = useState(INITIAL_VISIBLE_COUNT);
 
   const filtered = useMemo(
     () => filterPortfolio({ spaces, regions, materials }),
@@ -36,8 +46,63 @@ export default function PortfolioListPage() {
   );
 
   useEffect(() => {
-    setVisibleCount(PAGE_SIZE);
+    setVisibleCount(INITIAL_VISIBLE_COUNT);
   }, [spaces, regions, materials]);
+
+  // /portfolio 전용 구조화 데이터: CollectionPage + BreadcrumbList + ItemList(전체 44건)
+  useEffect(() => {
+    const url = `${SITE_URL}/portfolio`;
+    const meta = PAGE_META['/portfolio'];
+    const itemListId = `${url}#itemlist`;
+    const breadcrumbId = `${url}#breadcrumb`;
+
+    const cleanupCollection = injectJsonLd(
+      'portfolio-collection-jsonld',
+      collectionPageJsonLd({
+        url,
+        name: meta.title,
+        description: meta.description,
+        itemListId,
+        breadcrumbId,
+      })
+    );
+
+    const cleanupCrumb = injectJsonLd('portfolio-list-breadcrumb-jsonld', {
+      '@id': breadcrumbId,
+      ...breadcrumbJsonLd([
+        { name: '홈', url: `${SITE_URL}/` },
+        { name: '시공사례', url },
+      ]),
+    });
+
+    const cleanupList = injectJsonLd(
+      'portfolio-itemlist-jsonld',
+      itemListJsonLd({
+        id: itemListId,
+        name: '디테일라인 줄눈시공 사례',
+        url,
+        items: filterPortfolio({}).map((item) => {
+          const { main } = getCardImages(item);
+          const hasDetail = item.hasDetail !== false;
+          return {
+            name: `${item.apartment}${item.area > 0 ? ` ${item.area}평` : ''} ${item.space} ${item.material} 줄눈시공`,
+            url: hasDetail ? `${url}/${item.slug}` : undefined,
+            image: main ? `${SITE_URL}${main.src}` : undefined,
+            region: item.region,
+            district: item.district || undefined,
+            material: `${item.material}${item.materialDetail ? ` ${item.materialDetail}` : ''}`,
+            description: 'description' in item ? item.description : undefined,
+          };
+        }),
+      })
+    );
+
+    return () => {
+      cleanupCollection();
+      cleanupCrumb();
+      cleanupList();
+    };
+  }, []);
 
   const visibleItems = filtered.slice(0, visibleCount);
   const hasMore = visibleCount < filtered.length;
@@ -130,7 +195,7 @@ export default function PortfolioListPage() {
               {hasMore && (
                 <div className="text-center mt-14">
                   <button
-                    onClick={() => setVisibleCount((c) => c + PAGE_SIZE)}
+                    onClick={() => setVisibleCount((c) => c + INITIAL_VISIBLE_COUNT)}
                     className="inline-flex items-center gap-2.5 px-7 py-3.5 border border-[var(--line-strong)] rounded-[2px] text-sm font-medium text-[var(--ink)] hover:bg-[var(--ink)] hover:text-[var(--paper)] hover:border-[var(--ink)] transition-colors cursor-pointer"
                   >
                     더보기
