@@ -62,7 +62,7 @@ export type PortfolioItemBase = {
   // 기본 비움. 한 사례에서 화장실+거실 등 여러 공간 시공 시 push.
   extraSpaces?: SpaceMaterial[];
   asPeriod: string;        // '5년' (케라폭시) | '1년' (폴리우레아) | '케라폭시 5년 · 폴리우레아 1년' (혼합)
-  // false = 전·후 상세 세트가 없는 단컷 갤러리(카드 클릭 불가, 상세 페이지 없음). 생략 시 true.
+  // false = 전·후 상세 세트가 없는 단컷 사례(대표 사진 1장 + 메타데이터, 개별 사례 페이지 제공). 생략 시 true.
   hasDetail?: boolean;
 
   // ── 사진 ──
@@ -89,7 +89,7 @@ export type PortfolioDetailItem = PortfolioItemBase & {
   story?: StorySection[];
 };
 
-// 단컷 갤러리 — After 대표 사진 1장만 있는 카드. 상세 페이지/라우트 없음(hasDetail: false)
+// 단컷 갤러리 — After 대표 사진 1장만 있는 사례(hasDetail: false). 개별 단지 페이지(/portfolio/:slug)에서 사례 뷰로 렌더
 export type PortfolioGalleryItem = PortfolioItemBase & {
   hasDetail: false;
   date?: string;           // 정렬용 시공일자 (미상이면 생략 → 목록 뒤쪽 배치)
@@ -324,7 +324,7 @@ export const PORTFOLIO_ITEMS: PortfolioItem[] = [
     ],
     createdAt: "2026-06-19T00:00:00.000Z",
   },
-  // ─── 단컷 갤러리 (S급 시공 후 사진 · Before/After 상세 세트 없음 → 상세 페이지 없는 단컷 갤러리) ───
+  // ─── 단컷 갤러리 (S급 시공 후 사진 · Before/After 상세 세트 없음 → 개별 사례 페이지로 승격) ───
   // area: 0은 평형 미상(카드에서 평수 표시 생략). alt에는 지역·단지·공간·자재·색상번호를 모두 넣는다.
   {
     slug: 'seoul-seocho-banpo-xi-bathroom',
@@ -1019,6 +1019,31 @@ export function filterPortfolio(filters: {
 /** 상세 페이지가 있는 사례인지 (단컷 갤러리 hasDetail: false 제외) */
 export function hasDetailPage(p: PortfolioItem): p is PortfolioDetailItem {
   return p.hasDetail !== false;
+}
+
+/** 단지 사례 페이지용 관련 사례 — 같은 지역·자재 우선(상세·단컷 전체) + 최신 등록순, 최대 count개 */
+export function getRelatedPortfolioItems(current: PortfolioItem, count = 6): PortfolioItem[] {
+  const sameMaterialCount = (p: PortfolioItem) =>
+    (p.material === current.material ? 1 : 0) +
+    (p.extraSpaces ?? []).filter((e) => e.material === current.material).length;
+
+  return PORTFOLIO_ITEMS
+    .filter((p) => p.slug !== current.slug && (p.region === current.region || p.material === current.material))
+    .map((p) => ({
+      item: p,
+      score:
+        (p.region === current.region ? 4 : 0) +
+        (p.material === current.material ? 4 : 0) +
+        (p.district === current.district ? 2 : 0) +
+        (p.space === current.space ? 1 : 0) +
+        sameMaterialCount(p),
+    }))
+    .sort((a, b) => {
+      if (a.score !== b.score) return b.score - a.score;
+      return (b.item.createdAt ?? '').localeCompare(a.item.createdAt ?? '');
+    })
+    .slice(0, count)
+    .map(({ item }) => item);
 }
 
 /** 관련 사례 — 지역(4) > 공간(2) > 자재(1) 가중 + 최신순 (상세 페이지가 있는 사례만) */

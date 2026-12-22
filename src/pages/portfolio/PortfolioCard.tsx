@@ -10,9 +10,7 @@ export default function PortfolioCard({ item }: { item: PortfolioItem }) {
   const [beforeErrored, setBeforeErrored] = useState(false);
   const isTouchRef = useRef(false);
 
-  // 단컷 갤러리(hasDetail === false)는 상세 페이지가 없으므로 클릭 불가 카드로 렌더
-  const clickable = item.hasDetail !== false;
-
+  // 상세 6건·단컷 38건 모두 개별 사례 페이지(/portfolio/:slug)로 이동
   useEffect(() => {
     isTouchRef.current = window.matchMedia('(hover: none)').matches;
   }, []);
@@ -93,9 +91,7 @@ export default function PortfolioCard({ item }: { item: PortfolioItem }) {
           {getRegionLabel(item)}
         </span>
         <h2
-          className={`text-[17px] text-[var(--ink)] leading-[1.35] tracking-[-0.005em] break-keep ${
-            clickable ? 'group-hover:text-[var(--accent)] transition-colors' : ''
-          }`}
+          className="text-[17px] text-[var(--ink)] leading-[1.35] tracking-[-0.005em] break-keep group-hover:text-[var(--accent)] transition-colors"
           style={{ fontFamily: "'Noto Serif KR', serif", fontWeight: 500 }}
         >
           {item.apartment}{item.area > 0 ? ` ${item.area}평` : ''}
@@ -108,11 +104,7 @@ export default function PortfolioCard({ item }: { item: PortfolioItem }) {
     </>
   );
 
-  // 단컷 갤러리 — 상세 페이지 없음, 클릭/이동 없음 (커서·호버 리프트 없음)
-  if (!clickable) {
-    return <div className="block">{cardBody}</div>;
-  }
-
+  // 단컷(hasDetail: false)은 Before 사진이 없어 호버 Before 전환이 없고, 그대로 After만 보여주고 상세로 이동한다.
   return (
     <Link
       to={`/portfolio/${item.slug}`}

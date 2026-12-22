@@ -30,12 +30,8 @@ function collectRoutes() {
   ];
   const dataTs = readFileSync(join(ROOT, 'src/data/portfolio.ts'), 'utf8');
   const matches = [...dataTs.matchAll(/slug:\s*["']([a-z0-9-]+)["']/g)];
-  matches.forEach((m, i) => {
-    const start = m.index ?? 0;
-    const end = i + 1 < matches.length ? (matches[i + 1].index ?? dataTs.length) : dataTs.length;
-    const block = dataTs.slice(start, end);
-    // 단컷 갤러리(hasDetail: false)는 상세 페이지가 없으므로 프리렌더 대상에서 제외
-    if (/hasDetail\s*:\s*false/.test(block)) return;
+  matches.forEach((m) => {
+    // 상세 6건 + 단컷 38건 모두 개별 /portfolio/:slug 페이지로 프리렌더
     routes.push(`/portfolio/${m[1]}`);
   });
   return [...new Set(routes)];
@@ -62,7 +58,11 @@ function startServer(template) {
 async function launchBrowser() {
   const { chromium } = await import('playwright-core');
   if (process.env.PRERENDER_CHROMIUM) {
-    return chromium.launch({ executablePath: process.env.PRERENDER_CHROMIUM });
+    // 로컬 검증용 실행 파일 — 샌드박스 없는 컨테이너에서도 뜨도록 인자 지정
+    return chromium.launch({
+      executablePath: process.env.PRERENDER_CHROMIUM,
+      args: ['--no-sandbox', '--disable-dev-shm-usage', '--disable-gpu'],
+    });
   }
   // Vercel(Amazon Linux) 빌드 환경: 서버리스용 크로미움 사용 (시스템 라이브러리 내장)
   const sparticuz = (await import('@sparticuz/chromium')).default;
@@ -83,18 +83,37 @@ async function main() {
 
   const server = await startServer(template);
   const browser = await launchBrowser();
-  const page = await browser.newPage({ viewport: { width: 1280, height: 900 } });
 
   let ok = 0;
+  const failed = [];
   for (const route of routes) {
+    // 라우트마다 새 페이지 — 한 페이지의 렌더러 크래시가 나머지 라우트를 막지 않게
+    const page = await browser.newPage({ viewport: { width: 1280, height: 900 } });
     try {
-      await page.goto(`http://127.0.0.1:${PORT}${route}`, { waitUntil: 'networkidle', timeout: 30000 });
-      await page.waitForTimeout(700); // 늦게 붙는 JSON-LD·메타 대기
+      await page.goto(`http://127.0.0.1:${PORT}${route}`, { waitUntil: 'domcontentloaded', timeout: 30000 });
+      // 53개 라우트 빌드 타임아웃 방지 — 고정 대기 대신 본문·JSON-LD가 붙는 즉시 스냅샷
+      await page.waitForFunction(
+        () => (document.getElementById('root')?.innerText || '').trim().length > 50,
+        null,
+        { timeout: 8000 }
+      ).catch(() => {});
+      if (route.startsWith('/portfolio')) {
+        await page.waitForFunction(
+          () => document.querySelectorAll('script[type="application/ld+json"]').length > 0,
+          null,
+          { timeout: 3000 }
+        ).catch(() => {});
+      }
       const rootHasContent = await page.evaluate(
         () => (document.getElementById('root')?.innerText || '').trim().length > 50);
       if (!rootHasContent) {
         console.warn(`[prerender] 건너뜀(본문 없음): ${route}`);
         continue;
+      }
+      const jsonLdCount = await page.evaluate(
+        () => document.querySelectorAll('script[type="application/ld+json"]').length);
+      if (jsonLdCount === 0) {
+        console.warn(`[prerender] JSON-LD 없음: ${route}`);
       }
       let html = await page.content();
       if (!html.toLowerCase().startsWith('<!doctype')) html = '<!DOCTYPE html>\n' + html;
@@ -103,15 +122,19 @@ async function main() {
       mkdirSync(dirname(dest), { recursive: true });
       writeFileSync(dest, html);
       ok += 1;
-      console.log(`[prerender] OK ${route}`);
+      console.log(`[prerender] OK ${route} (jsonld ${jsonLdCount})`);
     } catch (e) {
+      failed.push(route);
       console.warn(`[prerender] 실패(계속 진행): ${route} — ${e.message}`);
+    } finally {
+      await page.close().catch(() => {});
     }
   }
 
   await browser.close();
   server.close();
   console.log(`[prerender] 완료: ${ok}/${routes.length}`);
+  if (failed.length) console.warn(`[prerender] 실패 라우트(${failed.length}): ${failed.join(', ')}`);
   if (ok === 0) throw new Error('스냅샷 0개 — 프리렌더 미적용 상태로 배포');
 }
 
