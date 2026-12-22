@@ -17,17 +17,19 @@ interface Row {
   polyurea: React.ReactNode;
 }
 
-const Stars = ({ n, best }: { n: number; best?: boolean }) => (
-  <>
-    <span className="cp-stars">
-      {'★'.repeat(n)}
-      <span className="off">{'★'.repeat(5 - n)}</span>
-    </span>
-    <span className={`cp-rating ${best ? 'best' : ''}`}>
-      {best ? '탁월' : n >= 4 ? '우수' : n >= 3 ? '보통' : '낮음'}
-    </span>
-  </>
-);
+const Stars = ({ n, best }: { n: number; best?: boolean }) => {
+  const filled = Math.max(0, Math.min(5, n));
+  return (
+    <>
+      <span className="cp-stars" role="img" aria-label={`별점 5점 만점에 ${filled}점`}>
+        {'★'.repeat(filled)}{'☆'.repeat(5 - filled)}
+      </span>
+      <span className={`cp-rating ${best ? 'best' : ''}`}>
+        {best ? '탁월' : n >= 4 ? '우수' : n >= 3 ? '보통' : '낮음'}
+      </span>
+    </>
+  );
+};
 
 const ROWS: Row[] = [
   {
@@ -168,7 +170,7 @@ interface RelatedItem {
 
 const RELATED: RelatedItem[] = [
   {
-    idx: 'No. 01 · Kerafoxy',
+    idx: 'No. 01 · Kerapoxy',
     href: '/info/kerafoxy',
     title: '케라폭시 줄눈이란?',
     desc: '에폭시 계열 고성능 줄눈 소재 케라폭시의 5가지 핵심 장점.',
@@ -727,7 +729,6 @@ const CP_CSS = `
   margin-right: 8px;
   line-height: 1;
 }
-.cp-stars .off { color: rgba(28,25,22,.18); }
 .cp-rating {
   font-family: 'Pretendard Variable', sans-serif;
   font-size: 13px;

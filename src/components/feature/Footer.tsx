@@ -1,25 +1,45 @@
-import { Link, useNavigate } from 'react-router-dom';
+import { useState } from 'react';
+import { Link, useNavigate, useLocation } from 'react-router-dom';
 import logoDark from '../../assets/logo_d.png';
 import { Events } from '../../lib/analytics';
 const NAV_LINKS = [
   { label: '포트폴리오', href: '/portfolio' },
-  { label: '시공범위', href: '#scope' },
-  { label: 'FAQ', href: '#faq' },
-  { label: '견적문의', href: '#quote' },
+  { label: '시공범위', href: '/#scope' },
+  { label: 'FAQ', href: '/#faq' },
+  { label: '견적문의', href: '/#quote' },
 ];
 
 const SERVICES = ['화장실 줄눈', '주방 줄눈', '베란다 줄눈', '현관 줄눈', '수영장 줄눈', '목욕탕 줄눈'];
 
 export default function Footer() {
   const navigate = useNavigate();
+  const location = useLocation();
+  const isHome = location.pathname === '/';
   const [regionsOpen, setRegionsOpen] = useState(false);
-  const handleNavClick = (href: string) => {
-    if (href.startsWith('/')) {
-      navigate(href);
+  const handleNavClick = (e: React.MouseEvent<HTMLAnchorElement>, href: string) => {
+    // 새 탭·수정 키 클릭은 브라우저 기본 동작(새 탭 열기 등)을 그대로 둔다.
+    if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
+    e.preventDefault();
+
+    const hashIndex = href.indexOf('#');
+    const hash = hashIndex >= 0 ? href.slice(hashIndex) : null;
+    const path = hashIndex >= 0 ? href.slice(0, hashIndex) || '/' : href;
+
+    if (!hash) {
+      navigate(path);
       return;
     }
-    const el = document.querySelector(href);
-    if (el) el.scrollIntoView({ behavior: 'smooth' });
+
+    if (isHome && path === '/') {
+      const el = document.querySelector(hash);
+      if (el) el.scrollIntoView({ behavior: 'smooth' });
+    } else {
+      navigate(path);
+      setTimeout(() => {
+        const el = document.querySelector(hash);
+        if (el) el.scrollIntoView({ behavior: 'smooth' });
+      }, 300);
+    }
   };
 
   return (
@@ -60,12 +80,13 @@ export default function Footer() {
             <ul className="space-y-3">
               {NAV_LINKS.map((link) => (
                 <li key={link.href}>
-                  <button
-                    onClick={() => handleNavClick(link.href)}
+                  <a
+                    href={link.href}
+                    onClick={(e) => handleNavClick(e, link.href)}
                     className="text-stone-400 text-sm hover:text-white transition-colors cursor-pointer"
                   >
                     {link.label}
-                  </button>
+                  </a>
                 </li>
               ))}
             </ul>

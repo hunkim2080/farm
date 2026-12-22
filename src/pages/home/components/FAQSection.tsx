@@ -1,11 +1,9 @@
-import { useEffect, useState } from 'react';
+import { useEffect } from 'react';
 import { faqItems } from '../../../mocks/faqData';
 import { Events } from '../../../lib/analytics';
 import { faqJsonLd, injectJsonLd } from '../../../lib/structuredData';
 
 export default function FAQSection() {
-  const [openId, setOpenId] = useState<number | null>(null);
-
   useEffect(() => {
     const cleanup = injectJsonLd(
       'faq-jsonld',
@@ -13,10 +11,6 @@ export default function FAQSection() {
     );
     return cleanup;
   }, []);
-
-  const toggle = (id: number) => {
-    setOpenId((prev) => (prev === id ? null : id));
-  };
 
   return (
     <section id="faq" className="py-20 px-6 md:px-12 lg:px-20 bg-[var(--bg-2)]">
@@ -33,41 +27,28 @@ export default function FAQSection() {
           <p className="text-[var(--muted)] mt-3 text-base">궁금하신 점을 확인하세요</p>
         </div>
 
-        {/* Accordion */}
+        {/* Accordion — 크롤러가 답변 본문을 초기 DOM에서 읽을 수 있도록 <details>/<summary> 사용 */}
         <div className="space-y-0">
           {faqItems.map((item, index) => (
-            <div
+            <details
               key={item.id}
-              className={`border-b ${index === 0 ? 'border-t' : ''} border-[var(--line)]`}
+              className={`group border-b ${index === 0 ? 'border-t' : ''} border-[var(--line)]`}
             >
-              <button
-                onClick={() => toggle(item.id)}
-                className="w-full flex items-start justify-between gap-4 py-5 text-left cursor-pointer group"
-              >
-                <span
-                  className={`text-base font-medium leading-snug transition-colors ${
-                    openId === item.id ? 'text-[var(--ink)]' : 'text-[var(--muted)] group-hover:text-[var(--ink-2)]'
-                  }`}
-                >
+              <summary className="w-full flex items-start justify-between gap-4 py-5 text-left cursor-pointer list-none [&::-webkit-details-marker]:hidden">
+                <span className="text-base font-medium leading-snug transition-colors text-[var(--muted)] group-hover:text-[var(--ink-2)] group-open:text-[var(--ink)]">
                   {item.question}
                 </span>
-                <div
-                  className={`w-7 h-7 flex-shrink-0 flex items-center justify-center rounded-full transition-all ${
-                    openId === item.id
-                      ? 'bg-[var(--ink)] text-[var(--paper)] rotate-45'
-                      : 'bg-[var(--paper)] text-[var(--muted)] border border-[var(--line)]'
-                  }`}
+                <span
+                  className="w-7 h-7 flex-shrink-0 flex items-center justify-center rounded-full transition-all bg-[var(--paper)] text-[var(--muted)] border border-[var(--line)] group-open:bg-[var(--ink)] group-open:text-[var(--paper)] group-open:border-[var(--ink)] group-open:rotate-45"
                 >
                   <i className="ri-add-line text-sm"></i>
-                </div>
-              </button>
+                </span>
+              </summary>
 
-              {openId === item.id && (
-                <div className="pb-10 bg-[var(--paper)]">
-                  <p className="px-5 pt-3 text-[var(--ink-2)] text-sm leading-relaxed">{item.answer}</p>
-                </div>
-              )}
-            </div>
+              <div className="pb-10 bg-[var(--paper)]">
+                <p className="px-5 pt-3 text-[var(--ink-2)] text-sm leading-relaxed">{item.answer}</p>
+              </div>
+            </details>
           ))}
         </div>
 

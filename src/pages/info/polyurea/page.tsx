@@ -173,7 +173,7 @@ const RELATED: RelatedItem[] = [
     desc: '폴리우레아·케라폭시 평형별 표준 시공비.',
   },
   {
-    idx: 'No. 03 · Kerafoxy',
+    idx: 'No. 03 · Kerapoxy',
     href: '/info/kerafoxy',
     title: '케라폭시 줄눈이란?',
     desc: '실내 화장실에 권장되는 자재.',
