@@ -83,54 +83,72 @@ async function main() {
 
   const server = await startServer(template);
   const browser = await launchBrowser();
+  // Vercel(@sparticuz/chromium)은 --single-process로 뜨므로 페이지 1장을 재사용한다.
+  // (페이지를 여러 장 열면 두 번째 페이지부터 이전 라우트 DOM이 그대로 나오는 문제가 있었음)
+  const makePage = () => browser.newPage({ viewport: { width: 1280, height: 900 } });
+  let page = await makePage();
 
   let ok = 0;
   const failed = [];
   for (const route of routes) {
-    // 라우트마다 새 페이지 — 한 페이지의 렌더러 크래시가 나머지 라우트를 막지 않게
-    const page = await browser.newPage({ viewport: { width: 1280, height: 900 } });
-    try {
-      await page.goto(`http://127.0.0.1:${PORT}${route}`, { waitUntil: 'domcontentloaded', timeout: 30000 });
-      // 53개 라우트 빌드 타임아웃 방지 — 고정 대기 대신 본문·JSON-LD가 붙는 즉시 스냅샷
-      await page.waitForFunction(
-        () => (document.getElementById('root')?.innerText || '').trim().length > 50,
-        null,
-        { timeout: 8000 }
-      ).catch(() => {});
-      if (route.startsWith('/portfolio')) {
+    let settled = false;
+    let failReason = '알 수 없음';
+    for (let attempt = 1; attempt <= 2 && !settled; attempt += 1) {
+      try {
+        await page.goto(`http://127.0.0.1:${PORT}${route}`, { waitUntil: 'domcontentloaded', timeout: 30000 });
+        // 53개 라우트 빌드 타임아웃 방지 — 고정 대기 대신 본문·JSON-LD가 붙는 즉시 스냅샷
         await page.waitForFunction(
-          () => document.querySelectorAll('script[type="application/ld+json"]').length > 0,
+          () => (document.getElementById('root')?.innerText || '').trim().length > 50,
           null,
-          { timeout: 3000 }
+          { timeout: 8000 }
         ).catch(() => {});
+        if (route.startsWith('/portfolio')) {
+          await page.waitForFunction(
+            () => document.querySelectorAll('script[type="application/ld+json"]').length > 0,
+            null,
+            { timeout: 3000 }
+          ).catch(() => {});
+        }
+        const state = await page.evaluate(() => ({
+          pathname: location.pathname,
+          hasContent: (document.getElementById('root')?.innerText || '').trim().length > 50,
+          jsonLd: document.querySelectorAll('script[type="application/ld+json"]').length,
+        }));
+        // 다른 라우트의 스냅샷이 잘못 저장되지 않도록 현재 경로를 반드시 확인
+        if (state.pathname !== route) {
+          failReason = `경로 불일치 — 실제 ${state.pathname}`;
+          break;
+        }
+        if (!state.hasContent) {
+          failReason = '본문 없음';
+          break;
+        }
+        if (state.jsonLd === 0) {
+          console.warn(`[prerender] JSON-LD 없음: ${route}`);
+        }
+        let html = await page.content();
+        if (!html.toLowerCase().startsWith('<!doctype')) html = '<!DOCTYPE html>\n' + html;
+        html = html.replace('<html', '<!-- prerendered --><html');
+        const dest = route === '/' ? templatePath : join(OUT, route.slice(1), 'index.html');
+        mkdirSync(dirname(dest), { recursive: true });
+        writeFileSync(dest, html);
+        ok += 1;
+        settled = true;
+        console.log(`[prerender] OK ${route} (jsonld ${state.jsonLd})`);
+      } catch (e) {
+        // 렌더러 크래시 등으로 페이지가 죽었으면 하나 새로 열고 한 번 더 시도
+        failReason = e.message;
+        await page.close().catch(() => {});
+        try { page = await makePage(); } catch { /* 브라우저 자체 종료 시 다음 루프에서 실패 처리 */ }
       }
-      const rootHasContent = await page.evaluate(
-        () => (document.getElementById('root')?.innerText || '').trim().length > 50);
-      if (!rootHasContent) {
-        console.warn(`[prerender] 건너뜀(본문 없음): ${route}`);
-        continue;
-      }
-      const jsonLdCount = await page.evaluate(
-        () => document.querySelectorAll('script[type="application/ld+json"]').length);
-      if (jsonLdCount === 0) {
-        console.warn(`[prerender] JSON-LD 없음: ${route}`);
-      }
-      let html = await page.content();
-      if (!html.toLowerCase().startsWith('<!doctype')) html = '<!DOCTYPE html>\n' + html;
-      html = html.replace('<html', '<!-- prerendered --><html');
-      const dest = route === '/' ? templatePath : join(OUT, route.slice(1), 'index.html');
-      mkdirSync(dirname(dest), { recursive: true });
-      writeFileSync(dest, html);
-      ok += 1;
-      console.log(`[prerender] OK ${route} (jsonld ${jsonLdCount})`);
-    } catch (e) {
+    }
+    if (!settled) {
       failed.push(route);
-      console.warn(`[prerender] 실패(계속 진행): ${route} — ${e.message}`);
-    } finally {
-      await page.close().catch(() => {});
+      console.warn(`[prerender] 실패(계속 진행): ${route} — ${failReason}`);
     }
   }
 
+  await page.close().catch(() => {});
   await browser.close();
   server.close();
   console.log(`[prerender] 완료: ${ok}/${routes.length}`);
