@@ -92,14 +92,14 @@ export default function PortfolioCard({ item }: { item: PortfolioItem }) {
         <span className="text-[11px] font-medium tracking-[0.14em] text-[var(--muted-2)] uppercase">
           {getRegionLabel(item)}
         </span>
-        <h3
+        <h2
           className={`text-[17px] text-[var(--ink)] leading-[1.35] tracking-[-0.005em] break-keep ${
             clickable ? 'group-hover:text-[var(--accent)] transition-colors' : ''
           }`}
           style={{ fontFamily: "'Noto Serif KR', serif", fontWeight: 500 }}
         >
           {item.apartment}{item.area > 0 ? ` ${item.area}평` : ''}
-        </h3>
+        </h2>
         <p className="text-[13px] text-[var(--muted)] mt-3">
           {item.space}{item.spaceDetail ? ` ${item.spaceDetail}` : ''} · {item.material}
           {item.materialDetail ? ` ${item.materialDetail}` : ''}
