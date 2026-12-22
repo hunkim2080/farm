@@ -18,6 +18,7 @@ const INFO_LINKS = [
   { label: '케라폭시 가격 안내', href: '/info/kerafoxy-price' },
   { label: '케라폭시 제품 소개', href: '/info/kerafoxy-product' },
   { label: '폴리우레아 vs 케라폭시 비교', href: '/info/comparison' },
+  { label: '줄눈 색상번호 도감', href: '/colors' },
 ];
 
 export default function Navbar() {

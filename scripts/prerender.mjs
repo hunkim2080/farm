@@ -24,7 +24,7 @@ const MIME = {
 
 function collectRoutes() {
   const routes = [
-    '/', '/portfolio', '/privacy',
+    '/', '/portfolio', '/colors', '/privacy',
     '/info/kerafoxy', '/info/kerafoxy-price', '/info/kerafoxy-product',
     '/info/comparison', '/info/why-grout', '/info/polyurea',
   ];
@@ -102,7 +102,7 @@ async function main() {
           null,
           { timeout: 8000 }
         ).catch(() => {});
-        if (route.startsWith('/portfolio')) {
+        if (route.startsWith('/portfolio') || route === '/colors') {
           await page.waitForFunction(
             () => document.querySelectorAll('script[type="application/ld+json"]').length > 0,
             null,

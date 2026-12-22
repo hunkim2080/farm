@@ -145,6 +145,17 @@ export default function PortfolioListPage() {
       </nav>
 
       <main className="pt-6 md:pt-6 pb-24">
+        {/* 색상번호 실사 도감 내부 링크 */}
+        <div className="px-6 md:px-12 lg:px-20 max-w-[1360px] mx-auto pb-5">
+          <Link
+            to="/colors"
+            className="inline-flex flex-wrap items-center gap-x-2.5 gap-y-1 text-[13.5px] text-[var(--ink-2)] hover:text-[var(--accent)] transition-colors"
+          >
+            <span className="text-[11px] font-medium tracking-[0.16em] uppercase text-[var(--accent)]">Color Catalog</span>
+            <span>케라폭시 색상번호별로 시공 사례 찾기 — 색상번호 실사 도감 <span aria-hidden="true">→</span></span>
+          </Link>
+        </div>
+
         {/* Filter Bar */}
         <div className="px-6 md:px-12 lg:px-20 max-w-[1360px] mx-auto mb-8 pb-6 border-b border-[var(--line)]">
           <div className="flex flex-wrap gap-2 items-center">
