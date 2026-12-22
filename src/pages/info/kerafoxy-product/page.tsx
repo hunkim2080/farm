@@ -18,7 +18,7 @@ import heroBgMobile from '../../../assets/images/info/kerafoxy-product/bg_m.webp
 // ─────────────────────────────────────────────────────────────────────────────
 
 const HERO_META = [
-  { k: '라인업', v: '4종', small: '에폭시 계열' },
+  { k: '라인업', v: '7종', small: '케라폭시 계열' },
   { k: '컬러', v: '20+', small: '표준 색상' },
   { k: '친환경', v: 'EC1+', small: 'GEV 인증' },
   { k: 'A/S', v: '5년', small: '무상' },
@@ -105,7 +105,7 @@ const PRODUCTS: Product[] = [
   },
   {
     id: 'strikeevo',
-    name: '스트라이크 에보',
+    name: '스타라이크 에보',
     badge: { label: '프리미엄', variant: 'premium' },
     desc: '3세대 에폭시 줄눈재로 무광·유광 선택이 가능하며, 균일한 컬러와 변색 저항성이 뛰어납니다. 프리미엄 인테리어에 자주 채택됩니다.',
     specs: [
@@ -310,7 +310,7 @@ export default function EpoxyProductsPage() {
             <br />에폭시 계열 <em>한 가지</em>.
           </h1>
           <p className="hero-lede">
-            디테일라인이 직접 시공하는 4종의 에폭시 계열 줄눈재와<br />
+            디테일라인이 직접 시공하는 케라폭시 계열 줄눈재와<br />
             줄눈 색상을 미리 확인할 수 있는 라이브 시뮬레이터를 제공합니다.
           </p>
           <ul className="hero-meta">
@@ -350,7 +350,7 @@ export default function EpoxyProductsPage() {
                 <em>맞춤 선택</em>이 가능합니다.
               </>
             }
-            lede="공간 · 표면 질감 · 색상 선호에 따라 4종의 제품 중 가장 적합한 것을 안내해 드립니다."
+            lede="공간 · 표면 질감 · 색상 선호에 따라 케라폭시 계열 제품 중 가장 적합한 것을 안내해 드립니다."
           />
 
           <div className="ep-prod-tabs" role="tablist" aria-label="제품 선택">
@@ -390,6 +390,9 @@ export default function EpoxyProductsPage() {
               </dl>
             </div>
           </div>
+          <p className="ep-prod-note">
+            디테일라인 취급 라인업: 케라폭시 · 케라폭시 이지디자인 · 스타라이크 에보 · 아스팍톤 · 푸가리테 · 빅라이언 · 벤퍼
+          </p>
         </div>
       </section>
 
@@ -722,6 +725,13 @@ const EP_CSS = `
   font-weight: 400;
   color: var(--ink);
   letter-spacing: -0.005em;
+}
+.ep-prod-note {
+  margin: 20px 0 0;
+  font-size: 13px;
+  line-height: 1.7;
+  color: var(--muted);
+  word-break: keep-all;
 }
 
 /* ===== Color Simulator ===== */
