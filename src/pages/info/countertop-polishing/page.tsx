@@ -12,6 +12,12 @@ import {
 } from '../../../lib/structuredData';
 import { SITE_URL, PAGE_META, SITE_PHONE, KAKAO_URL } from '../../../lib/seo';
 import { Events } from '../../../lib/analytics';
+import { getService, getServiceItems, getPriceRange, getOffers } from '../../../data/services';
+
+const SERVICE = getService('countertop-polishing')!;
+const PRICES = getServiceItems('countertop-polishing');
+const PRICE_RANGE = getPriceRange('countertop-polishing');
+const OFFERS = getOffers('countertop-polishing');
 
 // ─────────────────────────────────────────────────────────────────────────────
 // Data
@@ -142,6 +148,10 @@ interface Faq {
 
 const FAQS: Faq[] = [
   {
+    q: '인조대리석 연마 비용은 얼마인가요?',
+    a: '시장 참고 기준가(인조대리석 기준)는 다음과 같습니다. 일자형 주방 연마·광택 18만 원, ㄱ자형 25만 원, ㄷ자형·아일랜드 35만 원, 연마+UV 코팅 28만 원부터, 크랙 보수 추가 개소당 18만 원 선입니다. 상판 길이·형태·연마 깊이·동반 공정(실리콘 등)·출장비·부가세에 따라 변동하며, 정확한 금액은 현장 사진 확인 후 확정 안내해 드립니다.',
+  },
+  {
     q: '상판에 깊은 크랙(관통 균열)이 있어도 연마로 복원되나요?',
     a: '관통 크랙·열변형이 깊은 경우에는 연마만으로 복원이 어렵고, 상판 교체 방향이 안전합니다. 이 영역은 주방 리모델링 업체에서 다루는 작업으로, 디테일라인은 연마 복원이 가능한 범위를 판단해 사진 상담 시 안내해 드립니다.',
   },
@@ -266,12 +276,14 @@ export default function CountertopPolishingPage() {
     const cleanupService = injectJsonLd(
       'service-jsonld',
       serviceJsonLd({
-        name: '인조대리석 연마·상판 복원',
+        name: SERVICE.name,
         description:
-          '주방 싱크대·세면대 등 인조대리석 상판의 생활 스크래치·광택 저하·얼룩·국소 변색 연마 복원. 디테일라인 대표 직접 시공, 서울·경기·인천 수도권 전역.',
+          '주방 싱크대·세면대 등 인조대리석 상판의 생활 스크래치·광택 저하·얼룩·국소 변색 연마 복원. 디테일라인 대표 직접 시공, 서울·경기·인천 수도권 전역. 시장 참고 기준가(인조대리석 기준) 포함 — 현장 사진 확인 후 확정 안내.',
         url,
         serviceType: '인조대리석 연마 · 상판 복원',
         areaServed: SERVICE_AREAS,
+        priceRange: PRICE_RANGE,
+        offers: OFFERS,
       })
     );
 
@@ -456,11 +468,63 @@ export default function CountertopPolishingPage() {
         </div>
       </section>
 
-      {/* ===== 04 Bundles ===== */}
-      <section className="section" data-screen-label="04 Bundles">
+      {/* ===== 04 Prices ===== */}
+      <section className="section" data-screen-label="04 Prices">
         <div className="container">
           <SecHead
             num="04"
+            ko="인조대리석 연마 참고 가격표"
+            en="Reference Pricing"
+            title={
+              <>
+                주방 형태별,<br />
+                <em>시장 참고 기준가</em>입니다.
+              </>
+            }
+            lede={SERVICE.note}
+          />
+
+          <div className="ct-price-wrap">
+            <table className="ct-price-table">
+              <thead>
+                <tr>
+                  <th scope="col">항목</th>
+                  <th scope="col" className="ct-price-th-num">기준가</th>
+                  <th scope="col">단위</th>
+                </tr>
+              </thead>
+              <tbody>
+                {PRICES.map((p) => (
+                  <tr key={p.k}>
+                    <th scope="row" className="ct-price-item">{p.k}</th>
+                    <td className="ct-price-value">{p.priceLabel}</td>
+                    <td className="ct-price-note">{p.unit ?? ''}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+            <ul className="ct-price-cards" aria-hidden="true">
+              {PRICES.map((p) => (
+                <li key={p.k} className="ct-price-card">
+                  <h3 className="ct-price-name">{p.k}</h3>
+                  <p className="ct-price-value">{p.priceLabel}</p>
+                  {p.unit && <p className="ct-price-note">단위 · {p.unit}</p>}
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          <p className="ct-price-caveat">
+            시장 참고 기준가(인조대리석 기준)이며, 상판 길이·형태·연마 깊이·동반 공정·출장비·부가세에 따라 변동됩니다. 정확한 금액은 현장 사진 확인 후 확정 안내해 드립니다.
+          </p>
+        </div>
+      </section>
+
+      {/* ===== 05 Bundles ===== */}
+      <section className="section bg-paper" data-screen-label="05 Bundles">
+        <div className="container">
+          <SecHead
+            num="05"
             ko="함께 하면 좋은 공정"
             en="Bundling"
             title={
@@ -495,11 +559,11 @@ export default function CountertopPolishingPage() {
         </div>
       </section>
 
-      {/* ===== 05 Service Area ===== */}
-      <section className="section bg-paper" data-screen-label="05 Service Area">
+      {/* ===== 06 Service Area ===== */}
+      <section className="section" data-screen-label="06 Service Area">
         <div className="container">
           <SecHead
-            num="05"
+            num="06"
             ko="시공 가능 지역"
             en="Service Area"
             title={
@@ -537,11 +601,11 @@ export default function CountertopPolishingPage() {
         </div>
       </section>
 
-      {/* ===== 06 FAQ ===== */}
-      <section className="section" data-screen-label="06 FAQ">
+      {/* ===== 07 FAQ ===== */}
+      <section className="section bg-paper" data-screen-label="07 FAQ">
         <div className="container">
           <SecHead
-            num="06"
+            num="07"
             ko="자주 묻는 질문"
             en="FAQ"
             title={
@@ -550,7 +614,7 @@ export default function CountertopPolishingPage() {
                 <em>자주 받는 질문</em>입니다.
               </>
             }
-            lede="가격·보장 범위는 현장 사진 확인 후 안내해 드립니다."
+            lede="참고 가격·연마 vs 교체·동반 공정 등 상담 전 자주 받는 질문입니다."
           />
 
           <dl className="ct-faq">
@@ -570,11 +634,11 @@ export default function CountertopPolishingPage() {
         </div>
       </section>
 
-      {/* ===== 07 Related ===== */}
-      <section className="section bg-paper" data-screen-label="07 Related">
+      {/* ===== 08 Related ===== */}
+      <section className="section" data-screen-label="08 Related">
         <div className="container">
           <SecHead
-            num="07"
+            num="08"
             ko="관련 정보 더 보기"
             en="Related"
             title={
@@ -702,4 +766,26 @@ const CT_CSS = `
 .ct-faq-a { display: grid; grid-template-columns: 24px 1fr; gap: 10px; align-items: start; margin: 0; font-size: 14.5px; line-height: 1.75; color: var(--muted); word-break: keep-all; }
 .ct-faq-mark { font-family: 'Noto Serif KR', serif; font-style: italic; font-weight: 500; font-size: 15px; color: var(--accent); line-height: 1.45; }
 .ct-faq-mark-a { color: var(--muted-2); }
+
+/* Price table */
+.ct-price-wrap { border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); background: var(--paper); }
+.ct-price-table { width: 100%; border-collapse: collapse; font-size: 14.5px; color: var(--ink); }
+.ct-price-table thead th { text-align: left; font-size: 10.5px; font-weight: 500; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted-2); padding: 14px 16px; border-bottom: 1px solid var(--line); background: var(--bg); }
+.ct-price-th-num { text-align: right; }
+.ct-price-table tbody tr { border-bottom: 1px solid var(--line); }
+.ct-price-table tbody tr:last-child { border-bottom: 0; }
+.ct-price-table th[scope="row"] { font-weight: 500; text-align: left; padding: 18px 16px; vertical-align: middle; width: 55%; font-family: 'Noto Serif KR', serif; font-size: 16px; letter-spacing: -0.005em; color: var(--ink); line-height: 1.4; word-break: keep-all; }
+.ct-price-table td { padding: 18px 16px; vertical-align: middle; }
+.ct-price-value { text-align: right; font-family: 'Noto Serif KR', serif; font-size: 18px; font-weight: 500; color: var(--accent-deep); letter-spacing: -0.01em; white-space: nowrap; }
+.ct-price-note { color: var(--muted); font-size: 13px; line-height: 1.6; word-break: keep-all; }
+.ct-price-cards { display: none; list-style: none; margin: 0; padding: 0; }
+@media (max-width: 720px) {
+  .ct-price-table { display: none; }
+  .ct-price-cards { display: flex; flex-direction: column; }
+  .ct-price-card { padding: 20px; border-bottom: 1px solid var(--line); display: flex; flex-direction: column; gap: 6px; }
+  .ct-price-card:last-child { border-bottom: 0; }
+  .ct-price-name { font-family: 'Noto Serif KR', serif; font-size: 16px; font-weight: 500; margin: 0; color: var(--ink); line-height: 1.4; word-break: keep-all; }
+  .ct-price-card .ct-price-value { text-align: left; font-size: 20px; }
+}
+.ct-price-caveat { margin: 24px 0 0; font-size: 13.5px; line-height: 1.7; color: var(--muted); word-break: keep-all; }
 `;

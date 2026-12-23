@@ -1,0 +1,133 @@
+{
+  "updated_at": "2026-12-23",
+  "currency": "KRW",
+  "service_area": ["서울특별시", "경기도", "인천광역시"],
+  "lineup_grouting": [
+    "케라폭시",
+    "케라폭시 이지디자인",
+    "스타라이크 에보",
+    "아스팍톤",
+    "푸가리테",
+    "빅라이언",
+    "벤퍼"
+  ],
+  "services": [
+    {
+      "slug": "kerafoxy-price",
+      "name": "줄눈시공",
+      "shortName": "줄눈",
+      "url": "/info/kerafoxy-price",
+      "responsible": "디테일라인 직영팀",
+      "priceSource": "fixed",
+      "unitHint": "건",
+      "note": "신축/구축·케라폭시/폴리우레아 구분. VAT 별도. 자세한 평형별·공간별 단가는 /info/kerafoxy-price 참조.",
+      "items": [
+        { "k": "화장실 욕조형 · 바닥만 · 신축 · 케라폭시", "priceLabel": "40만 원", "price": 400000, "unit": "건" },
+        { "k": "화장실 욕조형 · 바닥만 · 신축 · 폴리우레아", "priceLabel": "30만 원", "price": 300000, "unit": "건" },
+        { "k": "화장실 욕조형 · 전체(바닥+벽) · 신축 · 케라폭시", "priceLabel": "110만 원", "price": 1100000, "unit": "건" },
+        { "k": "화장실 샤워부스형 · 바닥만 · 신축 · 케라폭시", "priceLabel": "45만 원", "price": 450000, "unit": "건" },
+        { "k": "화장실 샤워부스형 · 전체(바닥+벽) · 신축 · 케라폭시", "priceLabel": "115만 원", "price": 1150000, "unit": "건" },
+        { "k": "현관 바닥 · 신축 · 케라폭시", "priceLabel": "15만 원", "price": 150000, "unit": "건" },
+        { "k": "베란다 바닥 · 신축 · 케라폭시", "priceLabel": "20만 원", "price": 200000, "unit": "건" },
+        { "k": "외부 화장실 바닥 · 신축 · 케라폭시", "priceLabel": "30만 원", "price": 300000, "unit": "건" },
+        { "k": "거실 바닥 · 20평대 · 신축/구축 공통", "priceLabel": "150만 원", "price": 1500000, "unit": "건" },
+        { "k": "세트 1 (기본): 화장실 바닥 ×2 + 현관 · 신축", "priceLabel": "80만 원", "price": 800000, "unit": "세트" },
+        { "k": "세트 2 (표준): 세트1 + 욕조벽/샤워벽 3면 ×1곳 · 신축", "priceLabel": "150만 원", "price": 1500000, "unit": "세트" },
+        { "k": "세트 3 (완성): 화장실 바닥 ×2 + 전체벽 ×2 + 현관 · 신축", "priceLabel": "220만 원", "price": 2200000, "unit": "세트" },
+        { "k": "세트 4 (확장): 세트2 + 세탁실 · 신축", "priceLabel": "165만 원", "price": 1650000, "unit": "세트" }
+      ]
+    },
+    {
+      "slug": "silicone",
+      "name": "실리콘 코킹 시공",
+      "shortName": "실리콘",
+      "url": "/info/silicone",
+      "responsible": "대표 직접 시공",
+      "priceSource": "fixed",
+      "unitHint": "건",
+      "note": "기존 실리콘 완전 제거·표면 정리·대표 직접 시공 기준. 현장 상태·길이·난이도·출장비 변동. 부가세·장비비 별도 여부 상담 안내.",
+      "items": [
+        { "k": "욕조 테두리 교체시공", "priceLabel": "15만 원", "price": 150000, "unit": "건", "note": "기존 제거·재시공 기준" },
+        { "k": "샤워부스 테두리", "priceLabel": "7만 원", "price": 70000, "unit": "건" },
+        { "k": "주방 싱크대 상판", "priceLabel": "15만 원", "price": 150000, "unit": "건", "note": "상판 길이·형태에 따라 상담" },
+        { "k": "욕실 전체 1개소", "priceLabel": "20만 원", "price": 200000, "unit": "개소" },
+        { "k": "욕실 전체 2개소", "priceLabel": "35만 원", "price": 350000, "unit": "건" },
+        { "k": "실내 창틀", "priceLabel": "3만 원 ~", "price": 30000, "unit": "창", "openEnded": true, "note": "창문별·현장 확인" },
+        { "k": "걸레받이 재시공", "priceLabel": "평당 1.2 ~ 1.5만 원", "price": 12000, "priceMax": 15000, "unit": "평", "note": "길이·마감 상태에 따라 상담" },
+        { "k": "외부 창틀 누수 코킹", "priceLabel": "25만 원 ~", "price": 250000, "unit": "건", "openEnded": true, "note": "장비 별도" }
+      ]
+    },
+    {
+      "slug": "tile-repair",
+      "name": "타일 부분 보수",
+      "shortName": "타일 보수",
+      "url": "/info/tile-repair",
+      "responsible": "대표 직접 시공",
+      "priceSource": "reference",
+      "unitHint": "건",
+      "note": "시장 참고 기준가. 자재비 별도 / 출장·기본 공임 기준. 현장 상태·자재·출장비·부가세·작업 난이도에 따라 변동. 정확한 금액은 현장 사진 확인 후 확정 안내.",
+      "items": [
+        { "k": "타일 부분 교체 (1~2장)", "priceLabel": "20만 원", "price": 200000, "unit": "건" },
+        { "k": "타일 부분 교체 (3~5장)", "priceLabel": "32만 원", "price": 320000, "unit": "건" },
+        { "k": "들뜸 에폭시 주입 보수", "priceLabel": "25만 원", "price": 250000, "unit": "건" },
+        { "k": "벽 한 면 재시공", "priceLabel": "70만 원", "price": 700000, "unit": "면" }
+      ]
+    },
+    {
+      "slug": "insect-screen",
+      "name": "미세방충망 교체",
+      "shortName": "방충망",
+      "url": "/info/insect-screen",
+      "responsible": "대표 직접 시공",
+      "priceSource": "reference",
+      "unitHint": "창",
+      "note": "시장 참고 기준가. 현장 상태·창 크기·출장비·부가세에 따라 변동. 정확한 금액은 현장 사진 확인 후 확정 안내.",
+      "items": [
+        { "k": "소형 창 (욕실·주방)", "priceLabel": "3만 원", "price": 30000, "unit": "창" },
+        { "k": "일반 방 창", "priceLabel": "4.5만 원", "price": 45000, "unit": "창" },
+        { "k": "대형 창 (거실·베란다)", "priceLabel": "7.5만 원", "price": 75000, "unit": "창" },
+        { "k": "30평대 전체 (7~8짝)", "priceLabel": "42만 원", "price": 420000, "unit": "건" }
+      ]
+    },
+    {
+      "slug": "countertop-polishing",
+      "name": "인조대리석 연마·상판 복원",
+      "shortName": "상판 연마",
+      "url": "/info/countertop-polishing",
+      "responsible": "대표 직접 시공",
+      "priceSource": "reference",
+      "unitHint": "건",
+      "note": "시장 참고 기준가 (인조대리석 기준). 상판 길이·형태·연마 깊이·부가세에 따라 변동. 정확한 금액은 현장 사진 확인 후 확정 안내.",
+      "items": [
+        { "k": "일자형 주방 연마·광택", "priceLabel": "18만 원", "price": 180000, "unit": "건" },
+        { "k": "ㄱ자형 주방 연마·광택", "priceLabel": "25만 원", "price": 250000, "unit": "건" },
+        { "k": "ㄷ자형·아일랜드", "priceLabel": "35만 원", "price": 350000, "unit": "건" },
+        { "k": "연마 + UV 코팅", "priceLabel": "28만 원 ~", "price": 280000, "unit": "건", "openEnded": true },
+        { "k": "크랙 보수 추가 (개소당)", "priceLabel": "18만 원", "price": 180000, "unit": "개소" }
+      ]
+    },
+    {
+      "slug": "move-in-order",
+      "name": "신축 입주 시공 순서 가이드",
+      "shortName": "입주 순서",
+      "url": "/info/move-in-order",
+      "responsible": "가이드 페이지"
+    },
+    {
+      "slug": "why-grout",
+      "name": "줄눈시공 안내",
+      "shortName": "줄눈 안내",
+      "url": "/info/why-grout",
+      "responsible": "가이드 페이지"
+    },
+    {
+      "slug": "coating",
+      "name": "코팅·탄성코트 시공",
+      "shortName": "코팅·탄성코트",
+      "url": "/info/move-in-order",
+      "responsible": "디테일라인 직영팀 방문 시공",
+      "priceSource": "contact",
+      "note": "제품·두께·현장 조건별 편차가 커 현장 확인 후 별도 안내."
+    }
+  ]
+}
