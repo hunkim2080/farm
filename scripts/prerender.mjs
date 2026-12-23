@@ -27,7 +27,7 @@ function collectRoutes() {
     '/', '/portfolio', '/colors', '/privacy',
     '/info/kerafoxy', '/info/kerafoxy-price', '/info/kerafoxy-product',
     '/info/comparison', '/info/why-grout', '/info/polyurea',
-    '/info/move-in-order',
+    '/info/move-in-order', '/info/silicone',
   ];
   const dataTs = readFileSync(join(ROOT, 'src/data/portfolio.ts'), 'utf8');
   const matches = [...dataTs.matchAll(/slug:\s*["']([a-z0-9-]+)["']/g)];

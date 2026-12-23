@@ -35,6 +35,63 @@ export function articleJsonLd(opts: {
   };
 }
 
+/** 서비스(Service) JSON-LD — 특정 시공 영역을 schema.org/Service 로 노출
+ *
+ * priceRange: schema.org가 명시된 포맷을 요구하지 않는 자유 텍스트 (예: "₩30,000-₩350,000").
+ * offers: schema.org/Offer 배열. 각 Offer는 name·price·priceCurrency·description 등을 가진다.
+ *   가격이 정확한 단일 값이 아닌 "15만 원", "3만 원~" 같은 범위·기준가인 경우에도,
+ *   price는 숫자(원 단위)로 쓰고 description에 조건을 서술한다.
+ */
+export function serviceJsonLd(opts: {
+  name: string;
+  description: string;
+  url: string;
+  serviceType: string;
+  areaServed?: string[];
+  priceRange?: string;
+  priceCurrency?: string;
+  offers?: Array<{
+    name: string;
+    price: number;
+    description?: string;
+  }>;
+}) {
+  const currency = opts.priceCurrency ?? 'KRW';
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'Service',
+    name: opts.name,
+    description: opts.description,
+    url: opts.url,
+    serviceType: opts.serviceType,
+    provider: {
+      '@type': 'Organization',
+      name: SITE_NAME,
+      url: SITE_URL,
+    },
+    ...(opts.areaServed
+      ? {
+          areaServed: opts.areaServed.map((a) => ({
+            '@type': 'AdministrativeArea',
+            name: a,
+          })),
+        }
+      : {}),
+    ...(opts.priceRange ? { priceRange: opts.priceRange } : {}),
+    ...(opts.offers && opts.offers.length > 0
+      ? {
+          offers: opts.offers.map((o) => ({
+            '@type': 'Offer',
+            name: o.name,
+            price: o.price,
+            priceCurrency: currency,
+            ...(o.description ? { description: o.description } : {}),
+          })),
+        }
+      : {}),
+  };
+}
+
 export function breadcrumbJsonLd(items: Array<{ name: string; url: string }>) {
   return {
     '@context': 'https://schema.org',
