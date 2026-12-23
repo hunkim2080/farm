@@ -111,12 +111,96 @@ const FLOW: Flow[] = [
   },
 ];
 
+interface PriceRow {
+  k: string;
+  item: string;
+  price: string;
+  note?: string;
+  // 구조화 데이터(Offer)에 쓰는 대표 가격(원 단위, 정수).
+  // "~" / "평당" 같은 변동 요소는 note로 구분한다.
+  offerPrice: number;
+  offerDescription: string;
+}
+
+// 상훈님 지정 기준가. 기존 실리콘 완전 제거·표면 정리·대표 직접 시공 포함.
+// 현장 상태·길이·난이도·출장비에 따라 변동. 부가세·장비비 별도 여부는 상담 시 안내.
+// 임의로 숫자를 바꾸지 말 것.
+const PRICES: PriceRow[] = [
+  {
+    k: 'PR · 01',
+    item: '욕조 테두리 교체시공',
+    price: '15만 원',
+    note: '기존 제거·재시공 기준',
+    offerPrice: 150000,
+    offerDescription: '욕조 테두리 교체시공 — 기존 제거·재시공 기준',
+  },
+  {
+    k: 'PR · 02',
+    item: '샤워부스 테두리',
+    price: '7만 원',
+    offerPrice: 70000,
+    offerDescription: '샤워부스 테두리 실리콘 코킹',
+  },
+  {
+    k: 'PR · 03',
+    item: '주방 싱크대 상판',
+    price: '15만 원',
+    note: '상판 길이·형태에 따라 상담',
+    offerPrice: 150000,
+    offerDescription: '주방 싱크대 상판 실리콘 — 길이·형태에 따라 상담',
+  },
+  {
+    k: 'PR · 04',
+    item: '욕실 전체 1개소',
+    price: '20만 원',
+    offerPrice: 200000,
+    offerDescription: '욕실 전체 1개소 실리콘 재시공',
+  },
+  {
+    k: 'PR · 05',
+    item: '욕실 전체 2개소',
+    price: '35만 원',
+    offerPrice: 350000,
+    offerDescription: '욕실 전체 2개소 실리콘 재시공',
+  },
+  {
+    k: 'PR · 06',
+    item: '실내 창틀',
+    price: '3만 원 ~',
+    note: '창문별·현장 확인',
+    offerPrice: 30000,
+    offerDescription: '실내 창틀 실리콘 — 창문별·현장 확인 후 산정',
+  },
+  {
+    k: 'PR · 07',
+    item: '걸레받이 재시공',
+    price: '평당 1.2 ~ 1.5만 원',
+    note: '길이·마감 상태에 따라 상담',
+    offerPrice: 12000,
+    offerDescription: '걸레받이 재시공 — 평당 12,000 ~ 15,000원',
+  },
+  {
+    k: 'PR · 08',
+    item: '외부 창틀 누수 코킹',
+    price: '25만 원 ~',
+    note: '장비 별도',
+    offerPrice: 250000,
+    offerDescription: '외부 창틀 누수 코킹 — 장비 별도',
+  },
+];
+
+const PRICE_RANGE = '₩30,000 ~ ₩350,000';
+
 interface Faq {
   q: string;
   a: string;
 }
 
 const FAQS: Faq[] = [
+  {
+    q: '실리콘 시공 비용은 얼마인가요?',
+    a: '대표 참고 기준가는 다음과 같습니다. 욕조 테두리 교체시공 15만 원, 샤워부스 테두리 7만 원, 주방 싱크대 상판 15만 원(길이·형태에 따라 상담), 욕실 전체 1개소 20만 원 / 2개소 35만 원, 실내 창틀 3만 원부터, 걸레받이 재시공 평당 1.2~1.5만 원, 외부 창틀 누수 코킹 25만 원부터(장비 별도) 선입니다. 모두 기존 실리콘 완전 제거 · 표면 정리 · 대표 직접 시공을 포함한 금액이며, 현장 상태·길이·난이도·출장비에 따라 변동할 수 있습니다. 부가세·장비비 별도 여부는 상담 시 알려드리며, 현장 사진 한두 장이면 정확한 산정이 가능합니다.',
+  },
   {
     q: '기존 실리콘 위에 그냥 덧방해도 되나요?',
     a: '권장하지 않습니다. 기존 실리콘은 자외선·수축으로 접착력이 약해져 있어, 그 위에 새 실리콘을 올리면 수일~수개월 내에 다시 벌어지거나 곰팡이가 번지는 경우가 많습니다. 디테일라인은 기존 실리콘을 완전히 제거하고 표면을 정리한 뒤 재시공하는 것을 원칙으로 합니다.',
@@ -258,10 +342,16 @@ export default function SiliconePage() {
       serviceJsonLd({
         name: '실리콘 코킹 시공',
         description:
-          '걸레받이·방 테두리·문틀·창틀·욕실·주방 실리콘 코킹 재시공과 균열·들뜸 보수. 디테일라인 대표 직접 시공, 서울·경기·인천 수도권 전역.',
+          '걸레받이·방 테두리·문틀·창틀·욕실·주방 실리콘 코킹 재시공과 균열·들뜸 보수. 디테일라인 대표 직접 시공, 서울·경기·인천 수도권 전역. 기존 실리콘 완전 제거·표면 정리·재시공 기준 참고 가격 범위 안내.',
         url,
         serviceType: '실리콘 코킹 · 재시공',
         areaServed: SERVICE_AREAS,
+        priceRange: PRICE_RANGE,
+        offers: PRICES.map((p) => ({
+          name: p.item,
+          price: p.offerPrice,
+          description: p.offerDescription,
+        })),
       })
     );
 
@@ -432,11 +522,68 @@ export default function SiliconePage() {
         </div>
       </section>
 
-      {/* ===== 03 Service Area ===== */}
-      <section className="section bg-paper" data-screen-label="03 Service Area">
+      {/* ===== 03 Prices ===== */}
+      <section className="section bg-paper" data-screen-label="03 Prices">
         <div className="container">
           <SecHead
             num="03"
+            ko="실리콘 시공 참고 가격표"
+            en="Reference Pricing"
+            title={
+              <>
+                덧방 최저가가 아닌,<br />
+                <em>제거·정리·재시공</em> 기준입니다.
+              </>
+            }
+            lede="기존 실리콘 완전 제거 · 표면 정리 · 대표 직접 시공 포함 기준가입니다. 현장 상태·길이·난이도·출장비에 따라 변동할 수 있으며, 부가세·장비비 별도 여부는 상담 시 안내해 드립니다."
+          />
+
+          <div className="sc-price-wrap">
+            <table className="sc-price-table">
+              <thead>
+                <tr>
+                  <th scope="col">항목</th>
+                  <th scope="col" className="sc-price-th-num">기준가</th>
+                  <th scope="col">비고</th>
+                </tr>
+              </thead>
+              <tbody>
+                {PRICES.map((p) => (
+                  <tr key={p.k}>
+                    <th scope="row" className="sc-price-item">
+                      <span className="sc-price-k">{p.k}</span>
+                      <span className="sc-price-name">{p.item}</span>
+                    </th>
+                    <td className="sc-price-value">{p.price}</td>
+                    <td className="sc-price-note">{p.note ?? ''}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+
+            <ul className="sc-price-cards" aria-hidden="true">
+              {PRICES.map((p) => (
+                <li key={p.k} className="sc-price-card">
+                  <span className="sc-price-k">{p.k}</span>
+                  <h3 className="sc-price-name">{p.item}</h3>
+                  <p className="sc-price-value">{p.price}</p>
+                  {p.note && <p className="sc-price-note">{p.note}</p>}
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          <p className="sc-price-caveat">
+            위 금액은 최소 출장·완전 제거를 포함한 재시공 기준이며, 단순 덧방 최저가와는 작업 범위가 다릅니다. 현장 사진 한두 장이면 정확한 산정이 가능합니다.
+          </p>
+        </div>
+      </section>
+
+      {/* ===== 04 Service Area ===== */}
+      <section className="section" data-screen-label="04 Service Area">
+        <div className="container">
+          <SecHead
+            num="04"
             ko="시공 가능 지역"
             en="Service Area"
             title={
@@ -474,11 +621,11 @@ export default function SiliconePage() {
         </div>
       </section>
 
-      {/* ===== 04 FAQ ===== */}
-      <section className="section" data-screen-label="04 FAQ">
+      {/* ===== 05 FAQ ===== */}
+      <section className="section bg-paper" data-screen-label="05 FAQ">
         <div className="container">
           <SecHead
-            num="04"
+            num="05"
             ko="자주 묻는 질문"
             en="FAQ"
             title={
@@ -487,7 +634,7 @@ export default function SiliconePage() {
                 <em>자주 받는 질문</em>입니다.
               </>
             }
-            lede="가격·보장 기간은 현장 확인 후 안내되기 때문에 FAQ에는 포함하지 않았습니다. 상담 때 함께 알려드립니다."
+            lede="참고 가격·덧방 금지 원칙·곰팡이 재시공·사용 가능 시점 등 상담 전에 자주 받는 질문입니다."
           />
 
           <dl className="sc-faq">
@@ -507,11 +654,11 @@ export default function SiliconePage() {
         </div>
       </section>
 
-      {/* ===== 05 Related ===== */}
-      <section className="section bg-paper" data-screen-label="05 Related">
+      {/* ===== 06 Related ===== */}
+      <section className="section" data-screen-label="06 Related">
         <div className="container">
           <SecHead
-            num="05"
+            num="06"
             ko="관련 정보 더 보기"
             en="Related"
             title={
@@ -744,6 +891,108 @@ const SC_CSS = `
 }
 .sc-flow-note {
   margin: 28px 0 0;
+  font-size: 13.5px;
+  line-height: 1.7;
+  color: var(--muted);
+  word-break: keep-all;
+}
+
+/* ===== Price table ===== */
+.sc-price-wrap {
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  background: var(--paper);
+}
+.sc-price-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14.5px;
+  color: var(--ink);
+}
+.sc-price-table thead th {
+  text-align: left;
+  font-size: 10.5px;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--muted-2);
+  padding: 14px 16px;
+  border-bottom: 1px solid var(--line);
+  background: var(--bg);
+}
+.sc-price-th-num { text-align: right; }
+.sc-price-table tbody tr {
+  border-bottom: 1px solid var(--line);
+}
+.sc-price-table tbody tr:last-child { border-bottom: 0; }
+.sc-price-table th[scope="row"] {
+  font-weight: 500;
+  text-align: left;
+  padding: 18px 16px;
+  vertical-align: middle;
+  width: 44%;
+}
+.sc-price-table td { padding: 18px 16px; vertical-align: middle; }
+.sc-price-item { display: flex; flex-direction: column; gap: 4px; }
+.sc-price-k {
+  font-size: 10.5px;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+.sc-price-name {
+  font-family: 'Noto Serif KR', serif;
+  font-size: 16px;
+  font-weight: 500;
+  letter-spacing: -0.005em;
+  color: var(--ink);
+  line-height: 1.4;
+  word-break: keep-all;
+}
+.sc-price-value {
+  text-align: right;
+  font-family: 'Noto Serif KR', serif;
+  font-size: 18px;
+  font-weight: 500;
+  color: var(--accent-deep);
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+}
+.sc-price-note {
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.6;
+  word-break: keep-all;
+}
+/* 모바일: 테이블 숨기고 카드 리스트로 */
+.sc-price-cards {
+  display: none;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+@media (max-width: 720px) {
+  .sc-price-table { display: none; }
+  .sc-price-cards {
+    display: flex;
+    flex-direction: column;
+  }
+  .sc-price-card {
+    padding: 20px 20px;
+    border-bottom: 1px solid var(--line);
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .sc-price-card:last-child { border-bottom: 0; }
+  .sc-price-card .sc-price-value {
+    text-align: left;
+    font-size: 20px;
+  }
+}
+.sc-price-caveat {
+  margin: 24px 0 0;
   font-size: 13.5px;
   line-height: 1.7;
   color: var(--muted);

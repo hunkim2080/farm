@@ -148,13 +148,13 @@ const RELATED: RelatedItem[] = [
     desc: '두 소재의 차이점과, 어떤 공간에 어떤 소재가 적합한지.',
   },
   {
-    idx: 'No. 06 · Move-in',
+    idx: 'No. 05 · Move-in',
     href: '/info/move-in-order',
     title: '신축 입주 시공 순서',
     desc: '입주 청소·줄눈·실리콘·코팅·탄성코트·가전 반입의 표준 순서와 자재별 양생 시간.',
   },
   {
-    idx: 'No. 07 · Silicone',
+    idx: 'No. 06 · Silicone',
     href: '/info/silicone',
     title: '실리콘 코킹 시공',
     desc: '걸레받이·방 테두리·욕실·주방 실리콘 재시공 — 대표 직접 시공, 수도권 전역.',
