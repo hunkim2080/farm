@@ -11,7 +11,20 @@ const NAV_LINKS = [
   { label: '견적문의', href: '/#quote' },
 ];
 
-const SERVICES = ['화장실 줄눈', '주방 줄눈', '베란다 줄눈', '현관 줄눈', '수영장 줄눈', '목욕탕 줄눈'];
+type ServiceLink = { label: string; href?: string };
+const SERVICES: ServiceLink[] = [
+  { label: '화장실 줄눈' },
+  { label: '주방 줄눈' },
+  { label: '베란다 줄눈' },
+  { label: '현관 줄눈' },
+  { label: '수영장 줄눈' },
+  { label: '목욕탕 줄눈' },
+  { label: '실리콘 코킹', href: '/info/silicone' },
+  { label: '타일 부분 보수', href: '/info/tile-repair' },
+  { label: '미세방충망 교체', href: '/info/insect-screen' },
+  { label: '인조대리석 연마', href: '/info/countertop-polishing' },
+  { label: '탄성코트·입주 순서', href: '/info/move-in-order' },
+];
 
 export default function Footer() {
   const navigate = useNavigate();
@@ -99,8 +112,17 @@ export default function Footer() {
             <h4 className="text-white font-bold text-sm mb-5">시공 서비스</h4>
             <ul className="space-y-3">
               {SERVICES.map((s) => (
-                <li key={s}>
-                  <span className="text-stone-400 text-sm">{s}</span>
+                <li key={s.label}>
+                  {s.href ? (
+                    <Link
+                      to={s.href}
+                      className="text-stone-400 text-sm hover:text-white transition-colors cursor-pointer"
+                    >
+                      {s.label}
+                    </Link>
+                  ) : (
+                    <span className="text-stone-400 text-sm">{s.label}</span>
+                  )}
                 </li>
               ))}
             </ul>
