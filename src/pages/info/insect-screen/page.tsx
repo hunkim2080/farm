@@ -12,6 +12,12 @@ import {
 } from '../../../lib/structuredData';
 import { SITE_URL, PAGE_META, SITE_PHONE, KAKAO_URL } from '../../../lib/seo';
 import { Events } from '../../../lib/analytics';
+import { getService, getServiceItems, getPriceRange, getOffers } from '../../../data/services';
+
+const SERVICE = getService('insect-screen')!;
+const PRICES = getServiceItems('insect-screen');
+const PRICE_RANGE = getPriceRange('insect-screen');
+const OFFERS = getOffers('insect-screen');
 
 // ─────────────────────────────────────────────────────────────────────────────
 // Data
@@ -117,6 +123,10 @@ interface Faq {
 }
 
 const FAQS: Faq[] = [
+  {
+    q: '미세방충망 교체 비용은 얼마인가요?',
+    a: '시장 참고 기준가는 다음과 같습니다. 소형 창(욕실·주방) 3만 원, 일반 방 창 4만 5천 원, 대형 창(거실·베란다) 7만 5천 원, 30평대 전체 7~8짝 42만 원 선입니다. 창틀 수·크기·기존 상태·출장비·부가세에 따라 변동할 수 있으며, 정확한 금액은 현장 사진 확인 후 확정 안내해 드립니다.',
+  },
   {
     q: '미세방충망과 일반 방충망의 차이가 큰가요?',
     a: '미세방충망은 일반 방충망보다 촘촘한 구조로, 모기·날파리 같은 큰 벌레뿐 아니라 꽃가루·미세먼지의 유입을 줄이는 효과가 있습니다. 환기창이 많은 아파트·베란다·미세먼지에 민감한 가족에게 체감 차이가 큽니다.',
@@ -242,12 +252,14 @@ export default function InsectScreenPage() {
     const cleanupService = injectJsonLd(
       'service-jsonld',
       serviceJsonLd({
-        name: '미세방충망 교체',
+        name: SERVICE.name,
         description:
-          '아파트 베란다·거실·방 미세방충망 교체와 시공. 디테일라인 대표 직접 시공, 서울·경기·인천 수도권 전역. 창틀 실리콘 재시공·베란다 탄성코트·입주 공정과 묶어 진행 가능.',
+          '아파트 베란다·거실·방 미세방충망 교체와 시공. 디테일라인 대표 직접 시공, 서울·경기·인천 수도권 전역. 창틀 실리콘 재시공·베란다 탄성코트·입주 공정과 묶어 진행 가능. 시장 참고 기준가 포함 — 현장 사진 확인 후 확정 안내.',
         url,
         serviceType: '미세방충망 교체 · 시공',
         areaServed: SERVICE_AREAS,
+        priceRange: PRICE_RANGE,
+        offers: OFFERS,
       })
     );
 
@@ -441,11 +453,63 @@ export default function InsectScreenPage() {
         </div>
       </section>
 
-      {/* ===== 04 Service Area ===== */}
-      <section className="section" data-screen-label="04 Service Area">
+      {/* ===== 04 Prices ===== */}
+      <section className="section" data-screen-label="04 Prices">
         <div className="container">
           <SecHead
             num="04"
+            ko="미세방충망 참고 가격표"
+            en="Reference Pricing"
+            title={
+              <>
+                창 크기·수에 따른,<br />
+                <em>시장 참고 기준가</em>입니다.
+              </>
+            }
+            lede={SERVICE.note}
+          />
+
+          <div className="is-price-wrap">
+            <table className="is-price-table">
+              <thead>
+                <tr>
+                  <th scope="col">항목</th>
+                  <th scope="col" className="is-price-th-num">기준가</th>
+                  <th scope="col">단위</th>
+                </tr>
+              </thead>
+              <tbody>
+                {PRICES.map((p) => (
+                  <tr key={p.k}>
+                    <th scope="row" className="is-price-item">{p.k}</th>
+                    <td className="is-price-value">{p.priceLabel}</td>
+                    <td className="is-price-note">{p.unit ?? ''}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+            <ul className="is-price-cards" aria-hidden="true">
+              {PRICES.map((p) => (
+                <li key={p.k} className="is-price-card">
+                  <h3 className="is-price-name">{p.k}</h3>
+                  <p className="is-price-value">{p.priceLabel}</p>
+                  {p.unit && <p className="is-price-note">단위 · {p.unit}</p>}
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          <p className="is-price-caveat">
+            시장 참고 기준가이며, 창틀 수·크기·기존 상태·출장비·부가세에 따라 변동됩니다. 정확한 금액은 현장 사진 확인 후 확정 안내해 드립니다.
+          </p>
+        </div>
+      </section>
+
+      {/* ===== 05 Service Area ===== */}
+      <section className="section bg-paper" data-screen-label="05 Service Area">
+        <div className="container">
+          <SecHead
+            num="05"
             ko="시공 가능 지역"
             en="Service Area"
             title={
@@ -483,11 +547,11 @@ export default function InsectScreenPage() {
         </div>
       </section>
 
-      {/* ===== 05 FAQ ===== */}
-      <section className="section bg-paper" data-screen-label="05 FAQ">
+      {/* ===== 06 FAQ ===== */}
+      <section className="section" data-screen-label="06 FAQ">
         <div className="container">
           <SecHead
-            num="05"
+            num="06"
             ko="자주 묻는 질문"
             en="FAQ"
             title={
@@ -496,7 +560,7 @@ export default function InsectScreenPage() {
                 <em>자주 받는 질문</em>입니다.
               </>
             }
-            lede="가격·보장 범위는 현장 사진 확인 후 안내해 드립니다."
+            lede="참고 가격·창틀 교체 여부·사용 가능 시점 등 상담 전 자주 받는 질문입니다."
           />
 
           <dl className="is-faq">
@@ -516,11 +580,11 @@ export default function InsectScreenPage() {
         </div>
       </section>
 
-      {/* ===== 06 Related ===== */}
-      <section className="section" data-screen-label="06 Related">
+      {/* ===== 07 Related ===== */}
+      <section className="section bg-paper" data-screen-label="07 Related">
         <div className="container">
           <SecHead
-            num="06"
+            num="07"
             ko="관련 정보 더 보기"
             en="Related"
             title={
@@ -639,4 +703,26 @@ const IS_CSS = `
 .is-faq-a { display: grid; grid-template-columns: 24px 1fr; gap: 10px; align-items: start; margin: 0; font-size: 14.5px; line-height: 1.75; color: var(--muted); word-break: keep-all; }
 .is-faq-mark { font-family: 'Noto Serif KR', serif; font-style: italic; font-weight: 500; font-size: 15px; color: var(--accent); line-height: 1.45; }
 .is-faq-mark-a { color: var(--muted-2); }
+
+/* Price table */
+.is-price-wrap { border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); background: var(--paper); }
+.is-price-table { width: 100%; border-collapse: collapse; font-size: 14.5px; color: var(--ink); }
+.is-price-table thead th { text-align: left; font-size: 10.5px; font-weight: 500; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted-2); padding: 14px 16px; border-bottom: 1px solid var(--line); background: var(--bg); }
+.is-price-th-num { text-align: right; }
+.is-price-table tbody tr { border-bottom: 1px solid var(--line); }
+.is-price-table tbody tr:last-child { border-bottom: 0; }
+.is-price-table th[scope="row"] { font-weight: 500; text-align: left; padding: 18px 16px; vertical-align: middle; width: 55%; font-family: 'Noto Serif KR', serif; font-size: 16px; letter-spacing: -0.005em; color: var(--ink); line-height: 1.4; word-break: keep-all; }
+.is-price-table td { padding: 18px 16px; vertical-align: middle; }
+.is-price-value { text-align: right; font-family: 'Noto Serif KR', serif; font-size: 18px; font-weight: 500; color: var(--accent-deep); letter-spacing: -0.01em; white-space: nowrap; }
+.is-price-note { color: var(--muted); font-size: 13px; line-height: 1.6; word-break: keep-all; }
+.is-price-cards { display: none; list-style: none; margin: 0; padding: 0; }
+@media (max-width: 720px) {
+  .is-price-table { display: none; }
+  .is-price-cards { display: flex; flex-direction: column; }
+  .is-price-card { padding: 20px; border-bottom: 1px solid var(--line); display: flex; flex-direction: column; gap: 6px; }
+  .is-price-card:last-child { border-bottom: 0; }
+  .is-price-name { font-family: 'Noto Serif KR', serif; font-size: 16px; font-weight: 500; margin: 0; color: var(--ink); line-height: 1.4; word-break: keep-all; }
+  .is-price-card .is-price-value { text-align: left; font-size: 20px; }
+}
+.is-price-caveat { margin: 24px 0 0; font-size: 13.5px; line-height: 1.7; color: var(--muted); word-break: keep-all; }
 `;

@@ -12,6 +12,13 @@ import {
 } from '../../../lib/structuredData';
 import { SITE_URL, PAGE_META, SITE_PHONE, KAKAO_URL } from '../../../lib/seo';
 import { Events } from '../../../lib/analytics';
+import { getService, getServiceItems, getPriceRange, getOffers } from '../../../data/services';
+
+// 가격·담당은 services.data.json(SSOT)에서 가져옵니다. 숫자 변경은 그 파일에서만.
+const SERVICE = getService('tile-repair')!;
+const PRICES = getServiceItems('tile-repair');
+const PRICE_RANGE = getPriceRange('tile-repair');
+const OFFERS = getOffers('tile-repair');
 
 // ─────────────────────────────────────────────────────────────────────────────
 // Data
@@ -117,6 +124,10 @@ interface Faq {
 }
 
 const FAQS: Faq[] = [
+  {
+    q: '타일 부분 보수 비용은 얼마인가요?',
+    a: '시장 참고 기준가(자재비 별도 / 출장·기본 공임 기준)는 다음과 같습니다. 타일 부분 교체 1~2장 20만 원, 3~5장 32만 원, 들뜸 에폭시 주입 보수 25만 원, 벽 한 면 재시공 70만 원 선입니다. 현장 상태·자재·출장비·부가세·작업 난이도에 따라 변동할 수 있으며, 정확한 금액은 현장 사진 확인 후 확정 안내해 드립니다.',
+  },
   {
     q: '타일 한두 장만 깨졌는데 전체 리모델링이 꼭 필요한가요?',
     a: '대부분 그렇지 않습니다. 주변 타일·바탕·방수층에 이상이 없고 같은 규격을 확보할 수 있다면, 해당 장만 부분 교체하는 것이 비용과 생활 불편 모두 유리합니다. 다만 들뜸이 넓게 보이거나 누수가 의심되면 전면 보수를 검토하도록 안내해 드립니다.',
@@ -248,12 +259,14 @@ export default function TileRepairPage() {
     const cleanupService = injectJsonLd(
       'service-jsonld',
       serviceJsonLd({
-        name: '타일 부분 보수',
+        name: SERVICE.name,
         description:
-          '욕실·화장실·베란다·현관 깨짐·크랙·들뜸 타일 부분 교체·보수와 주변 줄눈 재시공. 디테일라인 대표 직접 시공, 서울·경기·인천 수도권 전역.',
+          '욕실·화장실·베란다·현관 깨짐·크랙·들뜸 타일 부분 교체·보수와 주변 줄눈 재시공. 디테일라인 대표 직접 시공, 서울·경기·인천 수도권 전역. 시장 참고 기준가 포함 — 자재비 별도, 현장 사진 확인 후 확정 안내.',
         url,
         serviceType: '타일 부분 보수 · 교체',
         areaServed: SERVICE_AREAS,
+        priceRange: PRICE_RANGE,
+        offers: OFFERS,
       })
     );
 
@@ -456,11 +469,63 @@ export default function TileRepairPage() {
         </div>
       </section>
 
-      {/* ===== 04 Service Area ===== */}
-      <section className="section" data-screen-label="04 Service Area">
+      {/* ===== 04 Prices ===== */}
+      <section className="section" data-screen-label="04 Prices">
         <div className="container">
           <SecHead
             num="04"
+            ko="타일 부분 보수 참고 가격표"
+            en="Reference Pricing"
+            title={
+              <>
+                자재비 별도,<br />
+                <em>출장·기본 공임</em> 기준가입니다.
+              </>
+            }
+            lede={SERVICE.note}
+          />
+
+          <div className="tr-price-wrap">
+            <table className="tr-price-table">
+              <thead>
+                <tr>
+                  <th scope="col">항목</th>
+                  <th scope="col" className="tr-price-th-num">기준가</th>
+                  <th scope="col">단위</th>
+                </tr>
+              </thead>
+              <tbody>
+                {PRICES.map((p) => (
+                  <tr key={p.k}>
+                    <th scope="row" className="tr-price-item">{p.k}</th>
+                    <td className="tr-price-value">{p.priceLabel}</td>
+                    <td className="tr-price-note">{p.unit ?? ''}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+            <ul className="tr-price-cards" aria-hidden="true">
+              {PRICES.map((p) => (
+                <li key={p.k} className="tr-price-card">
+                  <h3 className="tr-price-name">{p.k}</h3>
+                  <p className="tr-price-value">{p.priceLabel}</p>
+                  {p.unit && <p className="tr-price-note">단위 · {p.unit}</p>}
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          <p className="tr-price-caveat">
+            시장 참고 기준가이며, 현장 상태·자재·출장비·부가세·작업 난이도에 따라 변동됩니다. 정확한 금액은 현장 사진 확인 후 확정 안내해 드립니다.
+          </p>
+        </div>
+      </section>
+
+      {/* ===== 05 Service Area ===== */}
+      <section className="section bg-paper" data-screen-label="05 Service Area">
+        <div className="container">
+          <SecHead
+            num="05"
             ko="시공 가능 지역"
             en="Service Area"
             title={
@@ -498,11 +563,11 @@ export default function TileRepairPage() {
         </div>
       </section>
 
-      {/* ===== 05 FAQ ===== */}
-      <section className="section bg-paper" data-screen-label="05 FAQ">
+      {/* ===== 06 FAQ ===== */}
+      <section className="section" data-screen-label="06 FAQ">
         <div className="container">
           <SecHead
-            num="05"
+            num="06"
             ko="자주 묻는 질문"
             en="FAQ"
             title={
@@ -511,7 +576,7 @@ export default function TileRepairPage() {
                 <em>자주 받는 질문</em>입니다.
               </>
             }
-            lede="가격·보장 범위는 현장 사진 확인 후 안내해 드립니다."
+            lede="참고 가격·부분 보수 범위·동반 공정 등 상담 전 자주 받는 질문입니다."
           />
 
           <dl className="tr-faq">
@@ -531,11 +596,11 @@ export default function TileRepairPage() {
         </div>
       </section>
 
-      {/* ===== 06 Related ===== */}
-      <section className="section" data-screen-label="06 Related">
+      {/* ===== 07 Related ===== */}
+      <section className="section bg-paper" data-screen-label="07 Related">
         <div className="container">
           <SecHead
-            num="06"
+            num="07"
             ko="관련 정보 더 보기"
             en="Related"
             title={
@@ -866,4 +931,27 @@ const TR_CSS = `
   line-height: 1.45;
 }
 .tr-faq-mark-a { color: var(--muted-2); }
+
+/* ===== Price table ===== */
+.tr-price-wrap { border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); background: var(--paper); }
+.tr-price-table { width: 100%; border-collapse: collapse; font-size: 14.5px; color: var(--ink); }
+.tr-price-table thead th { text-align: left; font-size: 10.5px; font-weight: 500; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted-2); padding: 14px 16px; border-bottom: 1px solid var(--line); background: var(--bg); }
+.tr-price-th-num { text-align: right; }
+.tr-price-table tbody tr { border-bottom: 1px solid var(--line); }
+.tr-price-table tbody tr:last-child { border-bottom: 0; }
+.tr-price-table th[scope="row"] { font-weight: 500; text-align: left; padding: 18px 16px; vertical-align: middle; width: 55%; font-family: 'Noto Serif KR', serif; font-size: 16px; letter-spacing: -0.005em; color: var(--ink); line-height: 1.4; word-break: keep-all; }
+.tr-price-table td { padding: 18px 16px; vertical-align: middle; }
+.tr-price-item { font-family: 'Noto Serif KR', serif; font-size: 16px; }
+.tr-price-value { text-align: right; font-family: 'Noto Serif KR', serif; font-size: 18px; font-weight: 500; color: var(--accent-deep); letter-spacing: -0.01em; white-space: nowrap; }
+.tr-price-note { color: var(--muted); font-size: 13px; line-height: 1.6; word-break: keep-all; }
+.tr-price-cards { display: none; list-style: none; margin: 0; padding: 0; }
+@media (max-width: 720px) {
+  .tr-price-table { display: none; }
+  .tr-price-cards { display: flex; flex-direction: column; }
+  .tr-price-card { padding: 20px; border-bottom: 1px solid var(--line); display: flex; flex-direction: column; gap: 6px; }
+  .tr-price-card:last-child { border-bottom: 0; }
+  .tr-price-name { font-family: 'Noto Serif KR', serif; font-size: 16px; font-weight: 500; margin: 0; color: var(--ink); line-height: 1.4; word-break: keep-all; }
+  .tr-price-card .tr-price-value { text-align: left; font-size: 20px; }
+}
+.tr-price-caveat { margin: 24px 0 0; font-size: 13.5px; line-height: 1.7; color: var(--muted); word-break: keep-all; }
 `;
