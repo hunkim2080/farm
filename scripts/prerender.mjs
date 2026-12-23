@@ -28,6 +28,7 @@ function collectRoutes() {
     '/info/kerafoxy', '/info/kerafoxy-price', '/info/kerafoxy-product',
     '/info/comparison', '/info/why-grout', '/info/polyurea',
     '/info/move-in-order', '/info/silicone',
+    '/info/tile-repair', '/info/insect-screen', '/info/countertop-polishing',
   ];
   const dataTs = readFileSync(join(ROOT, 'src/data/portfolio.ts'), 'utf8');
   const matches = [...dataTs.matchAll(/slug:\s*["']([a-z0-9-]+)["']/g)];

@@ -11,16 +11,29 @@ const NAV_LINKS = [
   { label: '견적문의', href: '/#quote' },
 ];
 
-const INFO_LINKS = [
-  { label: '줄눈시공 하는 이유', href: '/info/why-grout' },
-  { label: '케라폭시 줄눈이란?', href: '/info/kerafoxy' },
-  { label: '폴리우레아 줄눈이란?', href: '/info/polyurea' },
-  { label: '실리콘 코킹 시공', href: '/info/silicone' },
-  { label: '케라폭시 가격 안내', href: '/info/kerafoxy-price' },
-  { label: '케라폭시 제품 소개', href: '/info/kerafoxy-product' },
-  { label: '폴리우레아 vs 케라폭시 비교', href: '/info/comparison' },
-  { label: '신축 입주 시공 순서', href: '/info/move-in-order' },
-  { label: '줄눈 색상번호 도감', href: '/colors' },
+const INFO_GROUPS = [
+  {
+    title: '줄눈 안내',
+    links: [
+      { label: '줄눈시공 하는 이유', href: '/info/why-grout' },
+      { label: '케라폭시 줄눈이란?', href: '/info/kerafoxy' },
+      { label: '폴리우레아 줄눈이란?', href: '/info/polyurea' },
+      { label: '케라폭시 제품 소개', href: '/info/kerafoxy-product' },
+      { label: '폴리우레아 vs 케라폭시 비교', href: '/info/comparison' },
+      { label: '케라폭시 가격 안내', href: '/info/kerafoxy-price' },
+      { label: '줄눈 색상번호 도감', href: '/colors' },
+    ],
+  },
+  {
+    title: '생활 보수·입주',
+    links: [
+      { label: '실리콘 코킹 시공', href: '/info/silicone' },
+      { label: '타일 부분 보수', href: '/info/tile-repair' },
+      { label: '인조대리석 연마·상판 복원', href: '/info/countertop-polishing' },
+      { label: '미세방충망 교체', href: '/info/insect-screen' },
+      { label: '신축 입주 시공 순서', href: '/info/move-in-order' },
+    ],
+  },
 ];
 
 export default function Navbar() {
@@ -171,20 +184,29 @@ export default function Navbar() {
                 <i className={`ri-arrow-down-s-line text-lg transition-transform ${infoOpen ? 'rotate-180' : ''}`}></i>
               </button>
               {infoOpen && (
-                <div className="absolute top-full left-1/2 -translate-x-1/2 mt-3 bg-white rounded-2xl overflow-hidden w-56" style={{ boxShadow: '0 4px 24px 0 rgba(0,0,0,0.10)' }}>
-                  <ul className="py-2">
-                    {INFO_LINKS.map((link) => (
-                      <li key={link.href}>
-                        <Link
-                          to={link.href}
-                          onClick={() => setInfoOpen(false)}
-                          className="block px-5 py-3 text-sm text-stone-500 hover:bg-stone-100 hover:text-stone-900 transition-colors cursor-pointer"
-                        >
-                          {link.label}
-                        </Link>
-                      </li>
+                <div className="absolute top-full left-1/2 -translate-x-1/2 mt-3 bg-white rounded-2xl overflow-hidden w-64" style={{ boxShadow: '0 4px 24px 0 rgba(0,0,0,0.10)' }}>
+                  <div className="py-2">
+                    {INFO_GROUPS.map((group, gi) => (
+                      <div key={group.title} className={gi > 0 ? 'border-t border-stone-100 mt-1 pt-1' : ''}>
+                        <div className="px-5 pt-2 pb-1 text-[11px] font-semibold tracking-wider uppercase text-stone-400">
+                          {group.title}
+                        </div>
+                        <ul>
+                          {group.links.map((link) => (
+                            <li key={link.href}>
+                              <Link
+                                to={link.href}
+                                onClick={() => setInfoOpen(false)}
+                                className="block px-5 py-2.5 text-sm text-stone-500 hover:bg-stone-100 hover:text-stone-900 transition-colors cursor-pointer"
+                              >
+                                {link.label}
+                              </Link>
+                            </li>
+                          ))}
+                        </ul>
+                      </div>
                     ))}
-                  </ul>
+                  </div>
                 </div>
               )}
             </li>
@@ -263,22 +285,31 @@ export default function Navbar() {
                     줄눈 정보
                     <i className="ri-arrow-down-s-line text-xl"></i>
                   </div>
-                  <ul className="space-y-4 pl-3 border-stone-100">
-                    {INFO_LINKS.map((link) => (
-                      <li key={link.href}>
-                        <Link
-                          to={link.href}
-                          onClick={() => {
-                            skipScrollRestoreRef.current = true;
-                            setMenuOpen(false);
-                          }}
-                          className="text-sm font-medium text-stone-400 hover:text-[var(--accent)] cursor-pointer transition-colors block"
-                        >
-                          {link.label}
-                        </Link>
-                      </li>
+                  <div className="pl-3 border-stone-100 space-y-5">
+                    {INFO_GROUPS.map((group) => (
+                      <div key={group.title}>
+                        <div className="mb-2 text-[11px] font-semibold tracking-wider uppercase text-stone-400">
+                          {group.title}
+                        </div>
+                        <ul className="space-y-4">
+                          {group.links.map((link) => (
+                            <li key={link.href}>
+                              <Link
+                                to={link.href}
+                                onClick={() => {
+                                  skipScrollRestoreRef.current = true;
+                                  setMenuOpen(false);
+                                }}
+                                className="text-sm font-medium text-stone-400 hover:text-[var(--accent)] cursor-pointer transition-colors block"
+                              >
+                                {link.label}
+                              </Link>
+                            </li>
+                          ))}
+                        </ul>
+                      </div>
                     ))}
-                  </ul>
+                  </div>
                 </li>
               </ul>
 

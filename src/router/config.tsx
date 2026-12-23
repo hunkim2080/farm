@@ -9,6 +9,9 @@ import WhyGroutPage from "../pages/info/why-grout/page";
 import PolyureaPage from "../pages/info/polyurea/page";
 import MoveInOrderPage from "../pages/info/move-in-order/page";
 import SiliconePage from "../pages/info/silicone/page";
+import TileRepairPage from "../pages/info/tile-repair/page";
+import InsectScreenPage from "../pages/info/insect-screen/page";
+import CountertopPolishingPage from "../pages/info/countertop-polishing/page";
 import PortfolioListPage from "../pages/portfolio/list";
 import PortfolioDetailPage from "../pages/portfolio/detail";
 import ColorsPage from "../pages/colors/page";
@@ -54,6 +57,18 @@ const routes: RouteObject[] = [
   {
     path: "/info/silicone",
     element: <SiliconePage />,
+  },
+  {
+    path: "/info/tile-repair",
+    element: <TileRepairPage />,
+  },
+  {
+    path: "/info/insect-screen",
+    element: <InsectScreenPage />,
+  },
+  {
+    path: "/info/countertop-polishing",
+    element: <CountertopPolishingPage />,
   },
   {
     path: "/portfolio",
