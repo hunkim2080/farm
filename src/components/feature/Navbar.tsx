@@ -172,7 +172,7 @@ export default function Navbar() {
                 </a>
               </li>
             ))}
-            {/* 줄눈 정보 Dropdown */}
+            {/* 시공 안내 Dropdown */}
             <li ref={infoRef} className="relative">
               <button
                 onClick={() => setInfoOpen(!infoOpen)}
@@ -180,7 +180,7 @@ export default function Navbar() {
                   location.pathname.startsWith('/info') ? activeTextColor : textColor
                 }`}
               >
-                줄눈 정보
+                시공 안내
                 <i className={`ri-arrow-down-s-line text-lg transition-transform ${infoOpen ? 'rotate-180' : ''}`}></i>
               </button>
               {infoOpen && (
@@ -279,10 +279,10 @@ export default function Navbar() {
                   </li>
                 ))}
 
-                {/* 줄눈 정보 - Always Expanded */}
+                {/* 시공 안내 - Always Expanded */}
                 <li>
                   <div className="flex flex-row w-full text-sm font-medium text-stone-600 mb-4 items-center justify-between">
-                    줄눈 정보
+                    시공 안내
                     <i className="ri-arrow-down-s-line text-xl"></i>
                   </div>
                   <div className="pl-3 border-stone-100 space-y-5">
