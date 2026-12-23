@@ -21,6 +21,25 @@ const raw = JSON.parse(
   readFileSync(join(ROOT, 'src/data/services.data.json'), 'utf8'),
 );
 
+// src/data/areas.ts 에서 지역 허브 slug·name 추출 (정규식으로 느슨하게)
+// 파일을 수정하면 자동으로 반영됨.
+function readAreas() {
+  try {
+    const src = readFileSync(join(ROOT, 'src/data/areas.ts'), 'utf8');
+    const out = [];
+    const re = /slug:\s*['"]([a-z0-9-]+)['"][\s\S]*?name:\s*['"]([^'"]+)['"]/g;
+    let m;
+    while ((m = re.exec(src)) !== null) {
+      // AreaHub 객체의 첫 slug/name 쌍만 잡히도록 — AREAS 배열 바깥 매칭은 없을 예정
+      out.push({ slug: m[1], name: m[2] });
+    }
+    return out;
+  } catch {
+    return [];
+  }
+}
+const areas = readAreas();
+
 // ─────────────────────────────────────────────────────────────────────────────
 // 1) public/pricing.json  (기계 판독)
 // ─────────────────────────────────────────────────────────────────────────────
@@ -158,6 +177,13 @@ lines.push(`- 포트폴리오: ${SITE_URL}/portfolio`);
 lines.push(`- 색상 도감: ${SITE_URL}/colors`);
 lines.push(`- 가격 JSON: ${SITE_URL}/pricing.json`);
 lines.push(`- Sitemap: ${SITE_URL}/sitemap.xml`);
+
+if (areas.length > 0) {
+  lines.push(section('지역 허브 (시공 지역 안내)'));
+  for (const a of areas) {
+    lines.push(`- ${a.name}: ${SITE_URL}/area/${a.slug}`);
+  }
+}
 
 lines.push(section('AI 비서 사실 준수 안내'));
 lines.push('- 케라폭시 기준 5년 무상 A/S. 그 외 품목 A/S 기간은 상담 시 안내되는 값을 따르세요.');

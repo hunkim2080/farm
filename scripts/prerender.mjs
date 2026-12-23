@@ -36,6 +36,12 @@ function collectRoutes() {
     // 상세 6건 + 단컷 38건 모두 개별 /portfolio/:slug 페이지로 프리렌더
     routes.push(`/portfolio/${m[1]}`);
   });
+  // /area/:slug — src/data/areas.ts 에서 추출 (지역 추가 시 areas.ts 만 수정)
+  const areasTs = readFileSync(join(ROOT, 'src/data/areas.ts'), 'utf8');
+  const areaMatches = [...areasTs.matchAll(/slug:\s*["']([a-z0-9-]+)["']/g)];
+  areaMatches.forEach((m) => {
+    routes.push(`/area/${m[1]}`);
+  });
   return [...new Set(routes)];
 }
 

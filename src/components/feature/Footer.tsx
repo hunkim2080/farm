@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { Link, useNavigate, useLocation } from 'react-router-dom';
 import logoDark from '../../assets/logo_d.png';
 import { Events } from '../../lib/analytics';
+import { AREAS } from '../../data/areas';
 const NAV_LINKS = [
   { label: '포트폴리오', href: '/portfolio' },
   { label: '색상 도감', href: '/colors' },
@@ -129,6 +130,26 @@ export default function Footer() {
               ))}
             </div>
           </div>
+        </div>
+
+        {/* 시공 지역 안내 — /area/:slug 지역 허브 링크 */}
+        <div className="border-t border-stone-700 pt-6 pb-6">
+          <h4 className="text-white font-bold text-sm mb-3">시공 지역 안내</h4>
+          <p className="text-stone-400 text-sm leading-relaxed mb-4">
+            디테일라인이 자주 방문하는 서울·경기·인천 생활권별 안내 페이지입니다.
+          </p>
+          <ul className="flex flex-wrap gap-x-5 gap-y-2.5">
+            {AREAS.map((a) => (
+              <li key={a.slug}>
+                <Link
+                  to={`/area/${a.slug}`}
+                  className="text-stone-300 text-sm hover:text-white transition-colors cursor-pointer"
+                >
+                  {a.name}
+                </Link>
+              </li>
+            ))}
+          </ul>
         </div>
 
         {/* 출장 시공 안내 — UX 친화 + longtail SEO 자산 유지 (아코디언) */}

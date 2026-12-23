@@ -12,6 +12,7 @@ import SiliconePage from "../pages/info/silicone/page";
 import TileRepairPage from "../pages/info/tile-repair/page";
 import InsectScreenPage from "../pages/info/insect-screen/page";
 import CountertopPolishingPage from "../pages/info/countertop-polishing/page";
+import AreaHubPage from "../pages/area/page";
 import PortfolioListPage from "../pages/portfolio/list";
 import PortfolioDetailPage from "../pages/portfolio/detail";
 import ColorsPage from "../pages/colors/page";
@@ -81,6 +82,10 @@ const routes: RouteObject[] = [
   {
     path: "/colors",
     element: <ColorsPage />,
+  },
+  {
+    path: "/area/:slug",
+    element: <AreaHubPage />,
   },
   {
     path: "*",
