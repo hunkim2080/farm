@@ -9,7 +9,6 @@ import { SITE_URL, PAGE_META } from '../../../lib/seo';
 import kerafoxyImage from '../../../assets/images/info/kerafoxy-product/kerafoxy.jpg';
 import strikeevoImage from '../../../assets/images/info/kerafoxy-product/strikeevo.jpg';
 import aspactoneImage from '../../../assets/images/info/kerafoxy-product/aspactone.jpg';
-import polyureaImage from '../../../assets/images/info/kerafoxy-product/Polyurea.jpg';
 import heroBgDesktop from '../../../assets/images/info/kerafoxy-product/bg.webp';
 import heroBgMobile from '../../../assets/images/info/kerafoxy-product/bg_m.webp';
 
@@ -79,7 +78,7 @@ interface ProductSpec {
 }
 
 interface Product {
-  id: 'kerafoxy' | 'strikeevo' | 'aspactone' | 'polyurea';
+  id: 'kerafoxy' | 'strikeevo' | 'aspactone';
   name: string;
   badge: { label: string; variant: 'premium' | 'standard' | 'hybrid' };
   desc: string;
@@ -132,21 +131,6 @@ const PRODUCTS: Product[] = [
       { k: '수명', v: '10년+' },
     ],
     image: aspactoneImage,
-  },
-  {
-    id: 'polyurea',
-    name: '폴리우레아',
-    badge: { label: '하이브리드', variant: 'hybrid' },
-    desc: '시멘트 + 에폭시 하이브리드 줄눈재. 매트한 질감으로 내추럴 인테리어에 잘 맞고, 가격대가 합리적이라 비수계 공간에 추천됩니다.',
-    specs: [
-      { k: '베이스', v: '시멘트 + 에폭시' },
-      { k: '경화 시간', v: '48 ~ 96시간' },
-      { k: '표면', v: '매트' },
-      { k: '추천 공간', v: '현관 · 베란다 · 거실 일부' },
-      { k: '컬러', v: '16+ 색상' },
-      { k: '수명', v: '5년+' },
-    ],
-    image: polyureaImage,
   },
 ];
 
@@ -392,6 +376,16 @@ export default function EpoxyProductsPage() {
           </div>
           <p className="ep-prod-note">
             디테일라인 취급 라인업: 케라폭시 · 케라폭시 이지디자인 · 스타라이크 에보 · 아스팍톤 · 푸가리테 · 빅라이언 · 벤퍼
+          </p>
+          <p className="ep-prod-note">
+            에폭시 계열이 아닌 폴리우레아(베란다·외부 공간 가성비 자재)는{' '}
+            <Link
+              to="/info/polyurea"
+              className="text-[var(--ink)] underline decoration-[var(--line-strong)] underline-offset-4 hover:text-[var(--accent)] transition-colors"
+            >
+              폴리우레아 안내 페이지 →
+            </Link>
+            에서 확인하실 수 있습니다.
           </p>
         </div>
       </section>
