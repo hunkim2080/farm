@@ -147,6 +147,63 @@ const RELATED: RelatedItem[] = [
     title: '폴리우레아 vs 케라폭시',
     desc: '두 소재의 차이점과, 어떤 공간에 어떤 소재가 적합한지.',
   },
+  {
+    idx: 'No. 06 · Move-in',
+    href: '/info/move-in-order',
+    title: '신축 입주 시공 순서',
+    desc: '입주 청소·줄눈·실리콘·코팅·가전 반입의 표준 순서와 자재별 양생 시간.',
+  },
+];
+
+interface ChecklistItem {
+  k: string;
+  title: string;
+  body: string;
+}
+
+// 노후 아파트·신축 입주 전에 눈으로 확인 가능한 항목만.
+// 수분·방수 상태 등 전문 장비가 필요한 진단은 포함하지 않는다.
+const CHECKLIST: ChecklistItem[] = [
+  {
+    k: 'CK · 01',
+    title: '줄눈 색이 어두워졌는지',
+    body: '시멘트 줄눈은 시간이 지나면 흡습·곰팡이·때로 거뭇하게 변합니다. 전체적으로 색이 가라앉아 보이면 교체 시점입니다.',
+  },
+  {
+    k: 'CK · 02',
+    title: '곰팡이·흑점이 보이는지',
+    body: '코너와 바닥 쪽을 집중적으로 확인하세요. 점 모양으로 흑변이 시작됐다면 이미 균에 침투된 상태입니다.',
+  },
+  {
+    k: 'CK · 03',
+    title: '줄눈 균열·조각 떨어짐',
+    body: '손톱으로 눌러 가루가 나오거나 조각이 떨어진다면 방수층이 위협받고 있는 신호입니다.',
+  },
+  {
+    k: 'CK · 04',
+    title: '타일 들뜸·소리',
+    body: '타일을 가볍게 두드려 공명음이 다른 부분이 있다면 접착이 약해졌을 가능성이 있습니다.',
+  },
+  {
+    k: 'CK · 05',
+    title: '수전·배수구 코너 실리콘',
+    body: '수전·세면대·욕조 주변 실리콘이 변색·갈라짐·곰팡이 중 하나라도 보이면 재코킹을 함께 고려합니다.',
+  },
+  {
+    k: 'CK · 06',
+    title: '욕실 악취',
+    body: '청소 직후에도 냄새가 남는다면 줄눈·실리콘 내부 곰팡이나 배수구 트랩 문제일 수 있습니다.',
+  },
+  {
+    k: 'CK · 07',
+    title: '신축 — 사전 점검 하자 목록',
+    body: '시공사 사전 점검일에 타일 깨짐·수전 유격 등을 미리 적어 두면, 보수 완료 후 줄눈·실리콘 일정이 안정적으로 잡힙니다.',
+  },
+  {
+    k: 'CK · 08',
+    title: '매매·임대 계획',
+    body: '집을 내놓을 예정이라면 줄눈·실리콘만 다시 해도 매수자 체감이 크게 달라집니다. 매매 일정 역산으로 양생 시간을 확보하세요.',
+  },
 ];
 
 // ─────────────────────────────────────────────────────────────────────────────
@@ -392,19 +449,56 @@ export default function WhyGroutPage() {
         </div>
       </section>
 
-      {/* ===== 04 Related ===== */}
-      <section className="section bg-paper" data-screen-label="04 Related">
+      {/* ===== 04 Checklist ===== */}
+      <section className="section" data-screen-label="04 Checklist">
         <div className="container">
           <SecHead
             num="04"
+            ko="노후 아파트 · 신축 입주 전 사전 점검 체크리스트"
+            en="Pre-Inspection Checklist"
+            title={
+              <>
+                눈으로 확인할 수 있는,<br />
+                <em>여덟 가지 체크</em>.
+              </>
+            }
+            lede="전문 장비 없이 집에서 바로 확인할 수 있는 항목만 모았습니다. 하나라도 해당되면 줄눈 상태 점검을 권장합니다."
+          />
+          <div className="wg-check-grid">
+            {CHECKLIST.map((c) => (
+              <article key={c.k} className="wg-check-card">
+                <span className="wg-check-k">{c.k}</span>
+                <h3 className="wg-check-title">{c.title}</h3>
+                <p className="wg-check-body">{c.body}</p>
+              </article>
+            ))}
+          </div>
+          <p className="wg-check-note">
+            신축 아파트 입주 전에는{' '}
+            <Link
+              to="/info/move-in-order"
+              className="text-[var(--ink)] underline decoration-[var(--line-strong)] underline-offset-4 hover:text-[var(--accent)] transition-colors"
+            >
+              신축 입주 시공 순서 가이드 →
+            </Link>
+            도 함께 확인해 보세요.
+          </p>
+        </div>
+      </section>
+
+      {/* ===== 05 Related ===== */}
+      <section className="section bg-paper" data-screen-label="05 Related">
+        <div className="container">
+          <SecHead
+            num="05"
             ko="관련 정보 더 보기"
             en="Related"
             title={
               <>
-                줄눈에 대해 알아야 할, 다른 <em>네 가지</em>.
+                줄눈에 대해 알아야 할, 다른 <em>다섯 가지</em>.
               </>
             }
-            lede="자재 · 가격 · 제품 · 비교 — 네 가지 관점으로 줄눈을 더 깊이 살펴보세요."
+            lede="자재 · 가격 · 제품 · 비교 · 입주 순서 — 다섯 가지 관점으로 줄눈을 더 깊이 살펴보세요."
           />
           <div className="related-grid">
             {RELATED.map((r) => (
@@ -675,6 +769,63 @@ const WG_CSS = `
   line-height: 1.75;
   color: var(--muted);
   margin: 0;
+  word-break: keep-all;
+}
+
+/* ===== Checklist ===== */
+.wg-check-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+}
+@media (max-width: 1000px) {
+  .wg-check-grid { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 560px) {
+  .wg-check-grid { grid-template-columns: 1fr; }
+}
+.wg-check-card {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  padding: 22px 20px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  transition: all .25s ease;
+}
+.wg-check-card:hover {
+  border-color: var(--line-strong);
+  transform: translateY(-2px);
+}
+.wg-check-k {
+  font-size: 10.5px;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+.wg-check-title {
+  font-family: 'Noto Serif KR', serif;
+  font-size: 16.5px;
+  font-weight: 500;
+  letter-spacing: -0.005em;
+  color: var(--ink);
+  margin: 0;
+  line-height: 1.35;
+  word-break: keep-all;
+}
+.wg-check-body {
+  font-size: 13.5px;
+  line-height: 1.7;
+  color: var(--muted);
+  margin: 0;
+  word-break: keep-all;
+}
+.wg-check-note {
+  margin: 28px 0 0;
+  font-size: 13.5px;
+  line-height: 1.7;
+  color: var(--muted);
   word-break: keep-all;
 }
 
