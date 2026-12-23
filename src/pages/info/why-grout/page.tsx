@@ -153,6 +153,12 @@ const RELATED: RelatedItem[] = [
     title: '신축 입주 시공 순서',
     desc: '입주 청소·줄눈·실리콘·코팅·탄성코트·가전 반입의 표준 순서와 자재별 양생 시간.',
   },
+  {
+    idx: 'No. 07 · Silicone',
+    href: '/info/silicone',
+    title: '실리콘 코킹 시공',
+    desc: '걸레받이·방 테두리·욕실·주방 실리콘 재시공 — 대표 직접 시공, 수도권 전역.',
+  },
 ];
 
 interface ChecklistItem {
@@ -495,10 +501,10 @@ export default function WhyGroutPage() {
             en="Related"
             title={
               <>
-                줄눈에 대해 알아야 할, 다른 <em>다섯 가지</em>.
+                줄눈에 대해 알아야 할, 다른 <em>여섯 가지</em>.
               </>
             }
-            lede="자재 · 가격 · 제품 · 비교 · 입주 순서 — 다섯 가지 관점으로 줄눈을 더 깊이 살펴보세요."
+            lede="자재 · 가격 · 제품 · 비교 · 입주 순서 · 실리콘 — 여섯 가지 관점으로 줄눈을 더 깊이 살펴보세요."
           />
           <div className="related-grid">
             {RELATED.map((r) => (

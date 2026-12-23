@@ -35,6 +35,37 @@ export function articleJsonLd(opts: {
   };
 }
 
+/** 서비스(Service) JSON-LD — 특정 시공 영역을 schema.org/Service 로 노출 */
+export function serviceJsonLd(opts: {
+  name: string;
+  description: string;
+  url: string;
+  serviceType: string;
+  areaServed?: string[];
+}) {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'Service',
+    name: opts.name,
+    description: opts.description,
+    url: opts.url,
+    serviceType: opts.serviceType,
+    provider: {
+      '@type': 'Organization',
+      name: SITE_NAME,
+      url: SITE_URL,
+    },
+    ...(opts.areaServed
+      ? {
+          areaServed: opts.areaServed.map((a) => ({
+            '@type': 'AdministrativeArea',
+            name: a,
+          })),
+        }
+      : {}),
+  };
+}
+
 export function breadcrumbJsonLd(items: Array<{ name: string; url: string }>) {
   return {
     '@context': 'https://schema.org',

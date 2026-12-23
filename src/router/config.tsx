@@ -8,6 +8,7 @@ import ComparisonPage from "../pages/info/comparison/page";
 import WhyGroutPage from "../pages/info/why-grout/page";
 import PolyureaPage from "../pages/info/polyurea/page";
 import MoveInOrderPage from "../pages/info/move-in-order/page";
+import SiliconePage from "../pages/info/silicone/page";
 import PortfolioListPage from "../pages/portfolio/list";
 import PortfolioDetailPage from "../pages/portfolio/detail";
 import ColorsPage from "../pages/colors/page";
@@ -49,6 +50,10 @@ const routes: RouteObject[] = [
   {
     path: "/info/move-in-order",
     element: <MoveInOrderPage />,
+  },
+  {
+    path: "/info/silicone",
+    element: <SiliconePage />,
   },
   {
     path: "/portfolio",
