@@ -2,7 +2,7 @@ import { useState, useEffect } from 'react';
 import { PRICE_DATA, SPACES, HOUSE_TYPES, SET_CARDS } from './priceData';
 import type { HouseType } from './priceData';
 
-const INCLUDES = ['자재비 포함', '인건비 포함', '출장비 포함', '5년 무상 A/S'];
+const INCLUDES = ['자재비 포함', '인건비 포함', '출장비 포함', '케라폭시 5년 · 폴리우레아 1년 A/S'];
 
 export default function PriceCalculator() {
   const [space, setSpace] = useState('');

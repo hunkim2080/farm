@@ -113,7 +113,7 @@ export default function Footer() {
               {[
                 { icon: 'ri-instagram-line', label: 'Instagram', href: 'https://www.instagram.com' },
                 // { icon: 'ri-youtube-line', label: 'YouTube', href: 'https://www.youtube.com' },
-                { icon: 'ri-kakao-talk-fill', label: 'KakaoTalk', href: 'https://pf.kakao.com' },
+                { icon: 'ri-kakao-talk-fill', label: 'KakaoTalk', href: 'https://pf.kakao.com/_TsIAE' },
               ].map((social) => (
                 <a
                   key={social.label}
