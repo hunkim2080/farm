@@ -151,7 +151,7 @@ const RELATED: RelatedItem[] = [
     idx: 'No. 05 · Move-in',
     href: '/info/move-in-order',
     title: '신축 입주 시공 순서',
-    desc: '입주 청소·줄눈·실리콘·코팅·탄성코트·가전 반입의 표준 순서와 자재별 양생 시간.',
+    desc: '줄눈·탄성코트(청소 전) → 입주 청소 → 실리콘·코팅(청소 후) → 가전의 표준 순서와 자재별 양생 시간.',
   },
   {
     idx: 'No. 06 · Silicone',

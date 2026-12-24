@@ -4,7 +4,7 @@ import Navbar from '../../../components/feature/Navbar';
 import Footer from '../../../components/feature/Footer';
 import { Events } from '../../../lib/analytics';
 import { useSeo } from '../../../lib/useSeo';
-import { articleJsonLd, breadcrumbJsonLd, injectJsonLd } from '../../../lib/structuredData';
+import { articleJsonLd, breadcrumbJsonLd, faqJsonLd, injectJsonLd } from '../../../lib/structuredData';
 import { SITE_URL, PAGE_META } from '../../../lib/seo';
 import beforeImage from '../../../assets/images/info/kerafoxy/before.jpg';
 import afterImage from '../../../assets/images/info/kerafoxy/after.jpg';
@@ -172,6 +172,47 @@ const BA_STATS = [
   { k: 'A/S', v: '5년 (무상)' },
 ];
 
+interface Faq {
+  q: string;
+  a: string;
+}
+
+// 케라폭시 Q&A — 디테일라인 GEO Q&A v1(2026-12-24) 반영. "출처/검증", "[검증 필요]" 메타는 화면·JSON-LD에 노출하지 않음.
+const FAQS: Faq[] = [
+  {
+    q: '케라폭시 줄눈과 일반 폴리우레아 줄눈의 가장 큰 차이는 무엇인가요?',
+    a: '케라폭시는 에폭시 수지 기반으로 강도와 내화학성·방수성이 뛰어나며, 폴리우레아는 유연성과 빠른 경화 속도가 강점인 자재입니다. 케라폭시는 경화 후 단단하게 굳어 오염 침투가 적고 락스 등 세제 저항성이 높아 욕실 벽·바닥 및 현관에 적합합니다. 폴리우레아는 시공성이 좋고 색상이 다양하지만 에폭시 계열 대비 경도가 낮고 수축·변색 가능성이 상대적으로 높습니다. 디테일라인은 줄눈 시공 시 직영팀이 방문 시공하며, A/S는 케라폭시 5년, 폴리우레아 1년을 기준으로 적용합니다. 기존 백시멘트 상태가 불량하거나 타일 배면에 물기가 차 있는 경우 건조·철거 공정이 추가될 수 있습니다.',
+  },
+  {
+    q: '케라폭시 줄눈 시공 후 언제부터 화장실 사용이 가능한가요?',
+    a: '시공 완료 후 경보행은 24시간 뒤, 물 사용을 포함한 정상 사용은 4일 뒤부터 권장합니다. 에폭시 수지가 완전히 화학 반응을 마치고 경화되려면 충분한 양생 시간이 필요합니다. 양생 기간 중 뜨거운 물이나 세제가 닿으면 표면 백화나 강도 저하가 발생할 수 있으며, 환기를 충분히 유지하면 냄새 제거와 안정적인 양생에 도움이 됩니다. 겨울철 저온 환경이나 습도가 매우 높은 반지하·환기 불량 욕실은 양생 시간이 더 길어질 수 있습니다.',
+  },
+  {
+    q: '화장실 벽면과 바닥 중 어디에 케라폭시를 시공하는 게 효과적인가요?',
+    a: '물과 샴푸·비누 찌꺼기가 자주 닿는 바닥 전체와 샤워 부스 벽면, 세면대 주변에 우선 적용하는 것이 효과적입니다. 바닥은 배수 불량과 오염 누적이 가장 심해 내구성이 높은 케라폭시 시공 효과가 큽니다. 벽면은 백시멘트 탈락·곰팡이가 잦은 물 접촉 구역 위주로 시공하면 유지관리 효율이 높아지고, 현관 바닥 역시 외부 흙먼지와 습기 유입이 많아 선호도가 높습니다. 타일 간격(줄눈 폭)이 지나치게 좁은(1mm 이하) 무줄눈 시공 타일은 충분한 깊이 확보가 어려울 수 있습니다.',
+  },
+  {
+    q: '케라폭시 줄눈은 곰팡이가 절대 생기지 않나요?',
+    a: '줄눈 자재 자체는 비다공성 구조라 곰팡이 뿌리가 내리지 않지만, 표면에 쌓인 물때·피지 위에 표면 곰팡이는 생길 수 있습니다. 기존 백시멘트는 미세 기공이 많아 곰팡이가 깊숙이 침투해 지워지지 않지만, 케라폭시는 수분 흡수율이 매우 낮아 오염물이 표면까지만 머물기 때문에 가벼운 솔질로 쉽게 제거됩니다. 정기적인 환기와 물기 제거를 병행하면 깔끔한 상태를 오래 유지할 수 있습니다. 줄눈이 아닌 실리콘 테두리나 배수구 트랩 주변에서 번진 오염은 별도 관리가 필요합니다.',
+  },
+  {
+    q: '케라폭시 시공 시 기존 백시멘트를 얼마나 깊이 파내야 하나요?',
+    a: '일반적으로 최소 2~3mm 이상 균일한 깊이로 기존 백시멘트를 제거해야 자재가 안정적으로 안착합니다. 얕게 파내어 얇게 덮으면 시간이 지나면서 줄눈이 들뜨거나 탈락할 위험이 큽니다. 타일 모서리가 깨지지 않도록 전용 커터와 집진 장비를 병행해 작업하며, 제거 후에는 내부 분진과 습기를 완전히 제거한 뒤 자재를 충진합니다. 구축 아파트 등 타일 접착제(본드)가 줄눈 틈까지 튀어나온 경우 깊이 확보에 한계가 있을 수 있습니다.',
+  },
+  {
+    q: '케라폭시 색상은 어떻게 고르는 것이 좋은가요?',
+    a: '타일 바탕색과 유사한 톤온톤(동일 계열) 색상을 선택하면 공간이 넓어 보이고 오염도 덜 도드라집니다. 그레이·아이보리·화이트 등 무채색 계열이 가장 무난하며 유행을 타지 않습니다. 펄이 과하게 들어간 색상은 시간이 지나면 이질감이 생길 수 있어 매트한 질감을 선호하는 추세이며, 욕실 조명(주광색/전구색)에 따라 색감이 달라 보일 수 있으므로 현장 샘플 비교가 유리합니다. 타일 재질(유광/무광, 포세린/폴리싱)에 따라 색상 대비감이 달라질 수 있습니다.',
+  },
+  {
+    q: '케라폭시 줄눈 A/S 기간과 범위는 어떻게 되나요?',
+    a: '디테일라인의 케라폭시 줄눈 A/S 기간은 5년입니다. 정상적인 사용 환경에서 발생한 줄눈 탈락, 크랙 등 시공 하자 여부를 확인해 조치하며, 폴리우레아 줄눈(1년)과 A/S 기준 기간이 다르므로 계약 시 선택한 자재를 기준으로 적용됩니다. 디테일라인 직영팀이 직접 시공하므로 시공 이력 확인 및 사후 대응이 일관되게 진행됩니다. 타일 자체의 파손·들뜸, 누수, 강한 물리적 충격으로 인한 손상은 무상 A/S 대상에서 제외됩니다.',
+  },
+  {
+    q: '구축 아파트도 케라폭시 줄눈 시공이 가능한가요?',
+    a: '타일이 단단히 붙어 있다면 가능하지만, 타일 들뜸이나 배면 습기 유무를 먼저 점검해야 합니다. 오래된 욕실은 백시멘트 탈락 부위로 물이 스며들어 타일 내부에 습기가 차 있는 경우가 많으며, 기존 줄눈 제거 과정에서 들뜬 타일이 떨어질 수 있어 선행 보수가 필요할 수 있습니다. 디테일라인은 타일 부분 보수도 대표가 직접 시공하므로 연계 점검이 가능합니다. 방수층 손상으로 인한 누수가 진행 중인 욕실은 방수 공사 후 줄눈을 시공해야 합니다.',
+  },
+];
+
 interface RelatedItem {
   idx: string;
   href: string;
@@ -278,9 +319,15 @@ export default function KerafoxyPage() {
       ])
     );
 
+    const cleanupFaq = injectJsonLd(
+      'faq-jsonld',
+      faqJsonLd(FAQS.map((f) => ({ q: f.q, a: f.a })))
+    );
+
     return () => {
       cleanupArticle();
       cleanupCrumb();
+      cleanupFaq();
     };
   }, []);
 
@@ -527,12 +574,45 @@ export default function KerafoxyPage() {
         </div>
       </section>
 
+      {/* ===== 05 FAQ ===== */}
+      <section className="section" data-screen-label="05 FAQ">
+        <div className="container">
+          <SecHead
+            num="05"
+            ko="자주 묻는 질문"
+            en="FAQ"
+            title={
+              <>
+                케라폭시에 대해<br />
+                <em>자주 받는 질문</em>입니다.
+              </>
+            }
+            lede="자재 차이·양생 시간·시공 범위·A/S·색상 — 상담 전 자주 받는 질문입니다."
+          />
+
+          <dl className="kf-faq">
+            {FAQS.map((f, i) => (
+              <div key={i} className="kf-faq-row">
+                <dt className="kf-faq-q">
+                  <span className="kf-faq-mark">Q</span>
+                  {f.q}
+                </dt>
+                <dd className="kf-faq-a">
+                  <span className="kf-faq-mark kf-faq-mark-a">A</span>
+                  <span>{f.a}</span>
+                </dd>
+              </div>
+            ))}
+          </dl>
+        </div>
+      </section>
+
       {/* ===== 06 Related ===== */}
       {(
         <section className="section bg-paper" data-screen-label="06 Related">
           <div className="container">
             <SecHead
-              num="05"
+              num="06"
               ko="관련 정보 더 보기"
               en="Related"
               title={
@@ -1129,6 +1209,14 @@ const KF_CSS = `
 @media (max-width: 820px) {
   .kf-ba-bot-v { font-size: 16px; }
 }
+
+/* ===== FAQ ===== */
+.kf-faq { margin: 0; padding: 0; display: flex; flex-direction: column; border-top: 1px solid var(--line); }
+.kf-faq-row { border-bottom: 1px solid var(--line); padding: 22px 4px; display: flex; flex-direction: column; gap: 12px; }
+.kf-faq-q { display: grid; grid-template-columns: 24px 1fr; gap: 10px; align-items: start; font-family: 'Noto Serif KR', serif; font-size: 16.5px; font-weight: 500; color: var(--ink); letter-spacing: -0.005em; line-height: 1.45; word-break: keep-all; }
+.kf-faq-a { display: grid; grid-template-columns: 24px 1fr; gap: 10px; align-items: start; margin: 0; font-size: 14.5px; line-height: 1.75; color: var(--muted); word-break: keep-all; }
+.kf-faq-mark { font-family: 'Noto Serif KR', serif; font-style: italic; font-weight: 500; font-size: 15px; color: var(--accent); line-height: 1.45; }
+.kf-faq-mark-a { color: var(--muted-2); }
 
 /* related/cta-band/btn은 글로벌(src/index.css) 처리 */
 `;

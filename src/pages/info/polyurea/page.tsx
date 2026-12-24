@@ -4,7 +4,7 @@ import Navbar from '../../../components/feature/Navbar';
 import Footer from '../../../components/feature/Footer';
 import { Events } from '../../../lib/analytics';
 import { useSeo } from '../../../lib/useSeo';
-import { articleJsonLd, breadcrumbJsonLd, injectJsonLd } from '../../../lib/structuredData';
+import { articleJsonLd, breadcrumbJsonLd, faqJsonLd, injectJsonLd } from '../../../lib/structuredData';
 import { SITE_URL, PAGE_META } from '../../../lib/seo';
 // TODO: 폴리우레아 전용 이미지 자산 보강 시 교체 (현재는 케라폭시 페이지 이미지 재사용)
 import beforeImage from '../../../assets/images/info/kerafoxy/before.jpg';
@@ -152,6 +152,47 @@ const BA_STATS = [
   { k: 'A/S', v: '1년 (무상)' },
 ];
 
+interface Faq {
+  q: string;
+  a: string;
+}
+
+// 폴리우레아 Q&A — 디테일라인 GEO Q&A v1(2026-12-24) 반영. "출처/검증", "[검증 필요]" 메타는 화면·JSON-LD에 노출하지 않음.
+const FAQS: Faq[] = [
+  {
+    q: '폴리우레아 줄눈은 어떤 공간에 주로 시공하나요?',
+    a: '상대적으로 물 사용이 적은 현관, 베란다, 다용도실, 또는 합리적인 비용을 원하는 욕실 바닥에 주로 시공합니다. 에폭시 계열(케라폭시) 대비 자재비와 시공 부담이 낮아 가성비를 중시할 때 선택되며, 경화가 빠르고 탄성이 있어 미세한 진동이나 열팽창에 유연하게 대응합니다. 디테일라인 직영팀이 방문하여 기존 백시멘트 제거부터 충진까지 진행합니다. 고온의 물이나 독한 화학 세제를 자주 사용하는 욕실 샤워 구역은 케라폭시가 더 적합합니다.',
+  },
+  {
+    q: '폴리우레아 줄눈의 A/S 기간은 얼마인가요?',
+    a: '디테일라인의 폴리우레아 줄눈 A/S 기간은 1년입니다. 자재 특성상 케라폭시(5년)와 내구성 차이가 있어 A/S 기간을 1년으로 구분해 운영하며, 시공 후 정상 사용 중 발생한 들뜸이나 탈락을 기준으로 점검합니다. 시공 전 자재별 특성과 A/S 기간 차이를 확인한 뒤 선택하는 것이 좋습니다. 외부 충격, 과도한 산성·알칼리성 세제 사용으로 인한 변색·손상은 제외됩니다.',
+  },
+  {
+    q: '폴리우레아 줄눈 시공 후 양생 기간은 얼마나 걸리나요?',
+    a: '줄눈 공통 양생 기준으로 경보행 24시간, 정상 사용 4일 후부터 물 사용을 권장합니다. 표면이 먼저 굳더라도 내부까지 완전히 경화되는 시간이 필요하며, 양생 중 물기가 닿으면 줄눈 가장자리 접착력이 떨어질 수 있습니다. 시공 당일과 다음 날은 욕실 사용을 피하고 환기를 유지해 주세요. 현장 온·습도에 따라 실제 체감 경화 속도는 달라질 수 있습니다.',
+  },
+  {
+    q: '폴리우레아 줄눈에 펄(반짝이) 안료를 넣는 게 좋은가요?',
+    a: '최근에는 인테리어 톤과 자연스럽게 어우러지는 무펄(솔리드) 색상을 선호하는 경우가 많습니다. 펄 안료는 조명에 따라 화려해 보일 수 있지만, 시간이 지나며 촌스럽게 느껴지거나 청소가 까다롭게 보일 수 있습니다. 무펄 단색은 타일 본연의 질감을 살려주고 깔끔한 호텔식 욕실 분위기를 연출하며, 최종 색상은 타일 샘플과 조명을 확인한 뒤 결정하면 만족도가 높습니다. 취향에 따라 펄 조합이 가능하며, 안료 배합 비율에 따라 광택감이 달라집니다.',
+  },
+  {
+    q: '폴리우레아 줄눈 위에 케라폭시를 덧방할 수 있나요?',
+    a: '기존 폴리우레아 위에 그대로 덧방하면 접착력이 떨어지므로 기존 줄눈을 제거한 뒤 재시공해야 합니다. 이종 자재 간에는 화학적 결합력이 약해 쉽게 박리(들뜸)되며, 기존 폴리우레아를 열풍기나 전용 도구로 걷어내고 백시멘트 면을 확보해야 합니다. 재시공은 철거 공정이 추가되므로 신규 시공보다 작업 난이도와 비용이 높아질 수 있습니다. 기존 폴리우레아가 타일과 지나치게 강하게 붙어 있는 경우 타일 손상 위험을 사전 안내합니다.',
+  },
+  {
+    q: '폴리우레아 줄눈도 락스로 청소해도 되나요?',
+    a: '강한 락스 원액이나 산성 세제를 반복 사용하면 줄눈 변색이나 표면 열화가 생길 수 있어 중성 세제 사용을 권장합니다. 오염 부위는 부드러운 솔과 중성 세제로 가볍게 닦아낸 뒤 물로 충분히 헹구면 되고, 불가피하게 세제를 썼다면 잔여물이 남지 않도록 즉시 씻어내야 합니다. 곰팡이 방지를 위해서는 시공 후 평상시 환기와 물기 건조가 가장 중요합니다. 고농도 염소계·불산계 세제 사용으로 인한 탈색은 A/S 대상이 아닙니다.',
+  },
+  {
+    q: '입주 전 폴리우레아 줄눈 시공은 어느 공정 순서에 넣어야 하나요?',
+    a: '입주 청소 전, 이사(짐 반입) 전에 시공하는 것이 가장 이상적입니다. 디테일라인 권장 입주 시공 순서는 입주 청소 전 = 줄눈·탄성코트(직영팀 방문 시공) → 입주 청소 → 입주 청소 후 = 실리콘(대표 직접 시공)·코팅(직영팀 방문 시공)입니다. 줄눈 시공(기존 백시멘트 제거·충진) 중 발생하는 분진과 잔여물은 뒤이은 입주 청소에서 함께 정리되므로, 입주 청소 전에 줄눈을 마치는 순서가 깔끔합니다. 시공 후 경보행 24시간, 정상 사용 4일 양생이 필요하므로 이사일보다 최소 2~4일 이상 여유를 두는 것이 좋습니다. 실리콘과 코팅은 입주 청소 후에 진행하고, 인테리어 필름 등 먼지가 날리는 공정이 있다면 줄눈·탄성코트보다 먼저 마치세요. 일정이 촉박한 경우 현장 담당자와 공정 조율이 필요합니다.',
+  },
+  {
+    q: '폴리우레아 줄눈 시공 시 냄새가 많이 나나요?',
+    a: '시공 중 약간의 자재 냄새가 날 수 있으며, 환기를 충분히 하면 점차 사라집니다. 무용제 타입 자재를 사용하더라도 경화 과정에서 특유의 냄새가 일시적으로 발생하며, 시공 중 및 직후에는 욕실 환풍기를 켜고 창문을 열어 공기 순환을 유지해 주세요. 양생이 진행될수록 냄새는 빠르게 줄어듭니다. 환기 설비가 약한 공간이나 냄새에 민감한 거주자가 있다면 사전 환기 계획을 세워야 합니다.',
+  },
+];
+
 interface RelatedItem {
   idx: string;
   href: string;
@@ -258,9 +299,15 @@ export default function PolyureaPage() {
       ])
     );
 
+    const cleanupFaq = injectJsonLd(
+      'faq-jsonld',
+      faqJsonLd(FAQS.map((f) => ({ q: f.q, a: f.a })))
+    );
+
     return () => {
       cleanupArticle();
       cleanupCrumb();
+      cleanupFaq();
     };
   }, []);
 
@@ -500,11 +547,44 @@ export default function PolyureaPage() {
         </div>
       </section>
 
+      {/* ===== 05 FAQ ===== */}
+      <section className="section" data-screen-label="05 FAQ">
+        <div className="container">
+          <SecHead
+            num="05"
+            ko="자주 묻는 질문"
+            en="FAQ"
+            title={
+              <>
+                폴리우레아에 대해<br />
+                <em>자주 받는 질문</em>입니다.
+              </>
+            }
+            lede="적용 공간·A/S·양생 시간·관리·입주 순서 — 상담 전 자주 받는 질문입니다."
+          />
+
+          <dl className="pu-faq">
+            {FAQS.map((f, i) => (
+              <div key={i} className="pu-faq-row">
+                <dt className="pu-faq-q">
+                  <span className="pu-faq-mark">Q</span>
+                  {f.q}
+                </dt>
+                <dd className="pu-faq-a">
+                  <span className="pu-faq-mark pu-faq-mark-a">A</span>
+                  <span>{f.a}</span>
+                </dd>
+              </div>
+            ))}
+          </dl>
+        </div>
+      </section>
+
       {/* ===== 06 Related ===== */}
       <section className="section bg-paper" data-screen-label="06 Related">
         <div className="container">
           <SecHead
-            num="05"
+            num="06"
             ko="관련 정보 더 보기"
             en="Related"
             title={
@@ -1008,6 +1088,14 @@ const PU_CSS = `
 @media (max-width: 820px) {
   .pu-ba-bot-v { font-size: 16px; }
 }
+
+/* ===== FAQ ===== */
+.pu-faq { margin: 0; padding: 0; display: flex; flex-direction: column; border-top: 1px solid var(--line); }
+.pu-faq-row { border-bottom: 1px solid var(--line); padding: 22px 4px; display: flex; flex-direction: column; gap: 12px; }
+.pu-faq-q { display: grid; grid-template-columns: 24px 1fr; gap: 10px; align-items: start; font-family: 'Noto Serif KR', serif; font-size: 16.5px; font-weight: 500; color: var(--ink); letter-spacing: -0.005em; line-height: 1.45; word-break: keep-all; }
+.pu-faq-a { display: grid; grid-template-columns: 24px 1fr; gap: 10px; align-items: start; margin: 0; font-size: 14.5px; line-height: 1.75; color: var(--muted); word-break: keep-all; }
+.pu-faq-mark { font-family: 'Noto Serif KR', serif; font-style: italic; font-weight: 500; font-size: 15px; color: var(--accent); line-height: 1.45; }
+.pu-faq-mark-a { color: var(--muted-2); }
 
 /* related/cta-band/btn은 글로벌(src/index.css) 처리 */
 `;
