@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { Link, useNavigate, useLocation } from 'react-router-dom';
 import logoDark from '../../assets/logo_d.png';
 import { Events } from '../../lib/analytics';
+import { KAKAO_URL } from '../../lib/seo';
 import { AREAS } from '../../data/areas';
 const NAV_LINKS = [
   { label: '포트폴리오', href: '/portfolio' },
@@ -135,7 +136,11 @@ export default function Footer() {
               {[
                 { icon: 'ri-instagram-line', label: 'Instagram', href: 'https://www.instagram.com' },
                 // { icon: 'ri-youtube-line', label: 'YouTube', href: 'https://www.youtube.com' },
-                { icon: 'ri-kakao-talk-fill', label: 'KakaoTalk', href: 'https://pf.kakao.com/_TsIAE' },
+                // 카카오톡 — 기존 https://pf.kakao.com/_TsIAE 는 카카오 비즈니스 파트너 센터로 연결되는 잘못된 URL이라 숨김.
+                // seo.ts 의 KAKAO_URL 에 실제 디테일라인 채널 URL 이 들어오면 자동으로 다시 노출된다.
+                ...(KAKAO_URL
+                  ? [{ icon: 'ri-kakao-talk-fill', label: 'KakaoTalk', href: KAKAO_URL }]
+                  : []),
               ].map((social) => (
                 <a
                   key={social.label}

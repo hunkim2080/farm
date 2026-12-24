@@ -169,7 +169,7 @@ export default function PortfolioAndReviews() {
                 실제 현장의 Before / After 사진과 시공 디테일을 곧 보여드리겠습니다.
               </p>
               <p className="text-[var(--muted-2)] text-xs mt-6">
-                시공 사례가 필요하시면 카카오톡·전화로 즉시 안내해 드립니다.
+                시공 사례가 필요하시면 전화로 즉시 안내해 드립니다.
               </p>
             </div>
           )}
