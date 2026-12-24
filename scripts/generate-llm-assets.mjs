@@ -14,7 +14,10 @@ const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const SITE_URL = 'https://www.detailline.kr';
 const SITE_NAME = '디테일라인';
 const SITE_PHONE = '010-8005-6674';
-const KAKAO_URL = 'https://pf.kakao.com/_TsIAE';
+// 카카오톡 채널 URL — 실제 디테일라인 채널 주소가 확인되면 여기에 입력하면 된다.
+// (기존 https://pf.kakao.com/_TsIAE 는 카카오 비즈니스 파트너 센터로 연결되는 잘못된 주소라 비움)
+// 값이 비어 있는 동안에는 pricing.json 의 kakao 필드와 llms.txt 의 카카오톡 채널 줄이 빠진다.
+const KAKAO_URL = '';
 const ADDRESS = '서울 서초구 본마을4길 11 1층 104호';
 
 const raw = JSON.parse(
@@ -48,7 +51,7 @@ const pricing = {
   provider: SITE_NAME,
   url: SITE_URL,
   phone: SITE_PHONE,
-  kakao: KAKAO_URL,
+  ...(KAKAO_URL ? { kakao: KAKAO_URL } : {}),
   address: ADDRESS,
   updated_at: raw.updated_at,
   currency: raw.currency,
@@ -124,7 +127,7 @@ lines.push('## 브랜드·연락처');
 lines.push(`- 상호: ${SITE_NAME}`);
 lines.push(`- 공식 홈페이지: ${SITE_URL}`);
 lines.push(`- 전화: ${SITE_PHONE}`);
-lines.push(`- 카카오톡 채널: ${KAKAO_URL}`);
+if (KAKAO_URL) lines.push(`- 카카오톡 채널: ${KAKAO_URL}`);
 lines.push(`- 주소: ${ADDRESS}`);
 
 lines.push(section('시공 영역·담당 구분'));

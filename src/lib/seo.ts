@@ -2,7 +2,10 @@
 export const SITE_URL = 'https://www.detailline.kr';
 export const SITE_NAME = '디테일라인';
 export const SITE_PHONE = '010-8005-6674';
-export const KAKAO_URL = 'https://pf.kakao.com/_TsIAE';
+// 카카오톡 채널 URL — 실제 디테일라인 채널 주소가 확인되면 여기에 입력하면 된다.
+// (기존 https://pf.kakao.com/_TsIAE 는 카카오 비즈니스 파트너 센터로 연결되는 잘못된 주소라 비움)
+// 값이 비어 있는 동안에는 플로팅 버튼·푸터·CTA 버튼·llms.txt/pricing.json 의 카카오톡 노출이 모두 숨겨진다.
+export const KAKAO_URL: string = '';
 export const OG_IMAGE = `${SITE_URL}/og_banner.jpg`;
 
 export const ADDRESS = {

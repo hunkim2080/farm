@@ -99,9 +99,7 @@
         "opens": "09:00",
         "closes": "18:00"
       }],
-      "sameAs": [
-        "https://pf.kakao.com/_TsIAE"
-      ],
+      "sameAs": [],
       "hasMap": "https://map.naver.com/v5/search/서울+서초구+본마을4길+11",
       "potentialAction": {
         "@type": "ReserveAction",
@@ -109,7 +107,9 @@
         "name": "무료 견적 신청"
       }
     }
-    </script>  </head>
+    </script>
+    <!-- sameAs(카카오톡 채널): 기존 카카오톡 채널 URL 은 실제 디테일라인이 아닌 카카오 비즈니스 파트너 센터로 연결되는 잘못된 주소라 비움. 실제 디테일라인 카카오톡 채널 URL 확보 시 sameAs 배열에 다시 추가할 것. -->
+  </head>
   <body>
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
