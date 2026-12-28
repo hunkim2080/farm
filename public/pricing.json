@@ -3,7 +3,7 @@
   "url": "https://www.detailline.kr",
   "phone": "010-8005-6674",
   "address": "서울 서초구 본마을4길 11 1층 104호",
-  "updated_at": "2026-12-23",
+  "updated_at": "2026-12-28",
   "currency": "KRW",
   "service_area": [
     "서울특별시",
@@ -24,7 +24,7 @@
       "slug": "kerafoxy-price",
       "name": "줄눈시공",
       "url": "https://www.detailline.kr/info/kerafoxy-price",
-      "responsible": "디테일라인 직영팀",
+      "responsible": "대표 직접 시공",
       "price_source": "fixed",
       "note": "신축/구축·케라폭시/폴리우레아 구분. VAT 별도. 자세한 평형별·공간별 단가는 /info/kerafoxy-price 참조.",
       "items": [

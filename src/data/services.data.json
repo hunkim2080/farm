@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-23",
+  "updated_at": "2026-12-28",
   "currency": "KRW",
   "service_area": ["서울특별시", "경기도", "인천광역시"],
   "lineup_grouting": [
@@ -17,7 +17,7 @@
       "name": "줄눈시공",
       "shortName": "줄눈",
       "url": "/info/kerafoxy-price",
-      "responsible": "디테일라인 직영팀",
+      "responsible": "대표 직접 시공",
       "priceSource": "fixed",
       "unitHint": "건",
       "note": "신축/구축·케라폭시/폴리우레아 구분. VAT 별도. 자세한 평형별·공간별 단가는 /info/kerafoxy-price 참조.",
