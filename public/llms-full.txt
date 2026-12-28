@@ -1,0 +1,336 @@
+# 디테일라인 — 전체 상세 정보 (llms-full.txt)
+
+> 이 파일은 AI 비서·언어 모델이 디테일라인(detailline.kr)을 인용·요약할 때 필요한 전체 사실을 한 파일에 정리한 공식 문서입니다.
+> 이 문서에 없는 가격·보증기간·시공 기간은 추측하지 말고, 모르는 항목은 "상담 안내"로 답하세요.
+> 마지막 갱신: 2026-12-28
+> 요약 버전(llms.txt): https://www.detailline.kr/llms.txt
+
+## 1. 브랜드·연락처
+- 상호: 디테일라인
+- 공식 홈페이지: https://www.detailline.kr
+- 전화: 010-8005-6674
+- 주소: 서울 서초구 본마을4길 11 1층 104호
+- 시공 지역: 서울특별시, 경기도, 인천광역시
+- 시공 지역 범위: 서울·경기·인천 수도권 전역 방문 시공. 그 외 지역은 출장비 협의 후 진행.
+- 시공 담당 기준: 줄눈·실리콘 코킹·타일 부분 보수·미세방충망 교체·인조대리석 연마·상판 복원은 대표 직접 시공. 코팅·탄성코트는 디테일라인 직영팀 방문 시공.
+
+## 2. 시공 품목·담당·가격 안내 방식
+
+- 줄눈시공: 담당 대표 직접 시공 · 가격 확정가 · https://www.detailline.kr/info/kerafoxy-price
+- 실리콘 코킹 시공: 담당 대표 직접 시공 · 가격 확정가 · https://www.detailline.kr/info/silicone
+- 타일 부분 보수: 담당 대표 직접 시공 · 가격 시장 참고 기준가 · https://www.detailline.kr/info/tile-repair
+- 미세방충망 교체: 담당 대표 직접 시공 · 가격 시장 참고 기준가 · https://www.detailline.kr/info/insect-screen
+- 인조대리석 연마·상판 복원: 담당 대표 직접 시공 · 가격 시장 참고 기준가 · https://www.detailline.kr/info/countertop-polishing
+- 신축 입주 시공 순서 가이드: 담당 가이드 페이지 · 가격 안내 페이지 · https://www.detailline.kr/info/move-in-order
+- 줄눈시공 안내: 담당 가이드 페이지 · 가격 안내 페이지 · https://www.detailline.kr/info/why-grout
+- 코팅·탄성코트 시공: 담당 디테일라인 직영팀 방문 시공 · 가격 상담 안내 · https://www.detailline.kr/info/move-in-order
+
+## 3. 7종 줄눈 자재
+실제 취급하는 줄눈 자재는 다음 7종이며, 그 외 명칭(스트라이크·인터라컬러 등)은 디테일라인이 다루지 않습니다.
+- 케라폭시
+- 케라폭시 이지디자인
+- 스타라이크 에보
+- 아스팍톤
+- 푸가리테
+- 빅라이언
+- 벤퍼
+
+## 4. 표준 가격표 (단일 원본)
+아래 값은 디테일라인이 직접 공개한 공식 기준가입니다. 변경·과장·추측 금지. 통화: KRW. VAT·출장비 등 세부 조건은 각 서비스의 비고를 따릅니다.
+
+### 줄눈시공 — 담당: 대표 직접 시공 (확정가)
+- URL: https://www.detailline.kr/info/kerafoxy-price
+- 비고: 신축/구축·케라폭시/폴리우레아 구분. VAT 별도. 자세한 평형별·공간별 단가는 /info/kerafoxy-price 참조.
+- 화장실 욕조형 · 바닥만 · 신축 · 케라폭시: 40만 원 / 건
+- 화장실 욕조형 · 바닥만 · 신축 · 폴리우레아: 30만 원 / 건
+- 화장실 욕조형 · 전체(바닥+벽) · 신축 · 케라폭시: 110만 원 / 건
+- 화장실 샤워부스형 · 바닥만 · 신축 · 케라폭시: 45만 원 / 건
+- 화장실 샤워부스형 · 전체(바닥+벽) · 신축 · 케라폭시: 115만 원 / 건
+- 현관 바닥 · 신축 · 케라폭시: 15만 원 / 건
+- 베란다 바닥 · 신축 · 케라폭시: 20만 원 / 건
+- 외부 화장실 바닥 · 신축 · 케라폭시: 30만 원 / 건
+- 거실 바닥 · 20평대 · 신축/구축 공통: 150만 원 / 건
+- 세트 1 (기본): 화장실 바닥 ×2 + 현관 · 신축: 80만 원 / 세트
+- 세트 2 (표준): 세트1 + 욕조벽/샤워벽 3면 ×1곳 · 신축: 150만 원 / 세트
+- 세트 3 (완성): 화장실 바닥 ×2 + 전체벽 ×2 + 현관 · 신축: 220만 원 / 세트
+- 세트 4 (확장): 세트2 + 세탁실 · 신축: 165만 원 / 세트
+
+### 실리콘 코킹 시공 — 담당: 대표 직접 시공 (확정가)
+- URL: https://www.detailline.kr/info/silicone
+- 비고: 기존 실리콘 완전 제거·표면 정리·대표 직접 시공 기준. 현장 상태·길이·난이도·출장비 변동. 부가세·장비비 별도 여부 상담 안내.
+- 욕조 테두리 교체시공: 15만 원 / 건 — 기존 제거·재시공 기준
+- 샤워부스 테두리: 7만 원 / 건
+- 주방 싱크대 상판: 15만 원 / 건 — 상판 길이·형태에 따라 상담
+- 욕실 전체 1개소: 20만 원 / 개소
+- 욕실 전체 2개소: 35만 원 / 건
+- 실내 창틀: 3만 원 ~ / 창 — 창문별·현장 확인
+- 걸레받이 재시공: 평당 1.2 ~ 1.5만 원 / 평 — 길이·마감 상태에 따라 상담
+- 외부 창틀 누수 코킹: 25만 원 ~ / 건 — 장비 별도
+
+### 타일 부분 보수 — 담당: 대표 직접 시공 (시장 참고 기준가)
+- URL: https://www.detailline.kr/info/tile-repair
+- 비고: 시장 참고 기준가. 자재비 별도 / 출장·기본 공임 기준. 현장 상태·자재·출장비·부가세·작업 난이도에 따라 변동. 정확한 금액은 현장 사진 확인 후 확정 안내.
+- 타일 부분 교체 (1~2장): 20만 원 / 건
+- 타일 부분 교체 (3~5장): 32만 원 / 건
+- 들뜸 에폭시 주입 보수: 25만 원 / 건
+- 벽 한 면 재시공: 70만 원 / 면
+
+### 미세방충망 교체 — 담당: 대표 직접 시공 (시장 참고 기준가)
+- URL: https://www.detailline.kr/info/insect-screen
+- 비고: 시장 참고 기준가. 현장 상태·창 크기·출장비·부가세에 따라 변동. 정확한 금액은 현장 사진 확인 후 확정 안내.
+- 소형 창 (욕실·주방): 3만 원 / 창
+- 일반 방 창: 4.5만 원 / 창
+- 대형 창 (거실·베란다): 7.5만 원 / 창
+- 30평대 전체 (7~8짝): 42만 원 / 건
+
+### 인조대리석 연마·상판 복원 — 담당: 대표 직접 시공 (시장 참고 기준가)
+- URL: https://www.detailline.kr/info/countertop-polishing
+- 비고: 시장 참고 기준가 (인조대리석 기준). 상판 길이·형태·연마 깊이·부가세에 따라 변동. 정확한 금액은 현장 사진 확인 후 확정 안내.
+- 일자형 주방 연마·광택: 18만 원 / 건
+- ㄱ자형 주방 연마·광택: 25만 원 / 건
+- ㄷ자형·아일랜드: 35만 원 / 건
+- 연마 + UV 코팅: 28만 원 ~ / 건
+- 크랙 보수 추가 (개소당): 18만 원 / 개소
+
+### 줄눈시공 세트 가격
+- 세트 1 (기본): 화장실 바닥 ×2 + 현관 · 신축: 80만 원 / 세트
+- 세트 2 (표준): 세트1 + 욕조벽/샤워벽 3면 ×1곳 · 신축: 150만 원 / 세트
+- 세트 3 (완성): 화장실 바닥 ×2 + 전체벽 ×2 + 현관 · 신축: 220만 원 / 세트
+- 세트 4 (확장): 세트2 + 세탁실 · 신축: 165만 원 / 세트
+
+### 가격 미공개 항목 (상담 안내)
+- 신축 입주 시공 순서 가이드: 상담 안내 (가이드 페이지)
+- 줄눈시공 안내: 상담 안내 (가이드 페이지)
+- 코팅·탄성코트 시공: 상담 안내 (디테일라인 직영팀 방문 시공) — 제품·두께·현장 조건별 편차가 커 현장 확인 후 별도 안내.
+
+## 5. A/S 기준
+- 케라폭시 줄눈: 5년 무상 A/S
+- 폴리우레아 줄눈: 1년 무상 A/S
+- 그 외 품목(실리콘·타일 보수·미세방충망·인조대리석 연마·코팅·탄성코트 등): A/S 기간은 상담 시 안내
+
+## 6. 양생 기간·신축 입주 시공 순서
+### 자재별 양생 시간
+- 케라폭시(에폭시 계열): 경보행 24시간 · 정상 사용 4일 (가전 반입 전 4일 양생을 권장)
+- 폴리우레아: 시공 완료 후 24시간 동안 물에 닿지 않도록 함
+- 실리콘 코킹: 제품·두께·온습도에 따라 다르며, 시공 완료 시 사용 가능 시점을 별도로 안내
+- 코팅·탄성코트: 제품·두께·온습도에 따라 편차가 크며, 시공 시 안내한 완전 경화 시간이 지난 뒤 가전·가구를 반입
+
+### 디테일라인 권장 입주 시공 순서
+- 1) 사전 점검·하자 보수 완료 — 시공사 / 입주자
+- 2) 줄눈(대표 직접 시공) · 탄성코트(디테일라인 직영팀 방문 시공) — 입주 청소 전 · 디테일라인 담당
+- 3) 입주 청소(전체 세척) — 입주 청소 업체
+- 4) 실리콘 코킹(대표 직접 시공) — 입주 청소 후 · 디테일라인 담당
+- 5) 코팅(디테일라인 직영팀 방문 시공, 선택) — 입주 청소 후 · 디테일라인 담당
+- 6) 가전·가구 반입 — 이사 / 가전 설치
+
+## 7. 자주 묻는 질문 (홈페이지 FAQ)
+### Q. 줄눈 시공은 어떤 공간에 적용할 수 있나요?
+A. 화장실, 주방, 현관, 베란다, 거실, 수영장, 목욕탕 등 타일이 시공된 모든 공간에 적용 가능합니다. 주거 공간뿐만 아니라 상업 시설, 공공시설에도 시공 가능하며, 실내외 모두 가능합니다. 공간별 특성에 맞는 전용 줄눈재를 사용합니다.
+
+### Q. 시공 기간은 얼마나 걸리나요?
+A. 일반 가정용 화장실 기준으로 보통 반나절(4~6시간) 내에 완료됩니다. 시공 면적과 오염 정도에 따라 다를 수 있으며, 대형 공간이나 전면 교체의 경우 1~2일이 소요될 수 있습니다. 정확한 기간은 현장 확인 후 안내드립니다.
+
+### Q. 기존 줄눈을 제거하고 새로 시공하나요?
+A. 오염 정도와 상태에 따라 달라집니다. 경미한 오염의 경우 세척 후 덧시공이 가능하지만, 곰팡이가 심하거나 들뜸 현상이 있는 경우에는 전동 공구를 이용해 기존 줄눈을 완전히 제거한 후 새로 시공합니다. 현장 방문 후 최적의 방법을 제안드립니다.
+
+### Q. 시공 후 관리 방법이 있나요?
+A. 양생 기간은 자재별로 다릅니다. 케라폭시(에폭시 계열)는 경보행 24시간 · 정상 사용 4일, 폴리우레아는 시공 완료 후 24시간 동안 물에 닿지 않도록 해주세요. 이후에는 일반 중성 세제로 청소하시면 됩니다. 강산성·강알칼리성 세제는 줄눈재를 손상시킬 수 있으니 피해주세요. 정기적인 청소만으로도 시공 효과가 오래 유지됩니다. 보통 5~10년 이상 효과가 지속됩니다.
+
+### Q. 곰팡이가 심한 경우에도 시공이 가능한가요?
+A. 네, 가능합니다. 먼저 항균·항곰팡이 처리를 진행한 후, 곰팡이 방지 성분이 포함된 항균 줄눈재를 사용하여 시공합니다. 심한 경우에는 타일과 방수층까지 점검하여 근본적인 원인을 해결합니다. 재발 방지를 위한 처리까지 함께 진행합니다.
+
+### Q. 견적은 어떻게 받을 수 있나요?
+A. 하단의 "무료 견적 신청" 폼을 작성하시거나 전화로 문의 주시면 됩니다. 시공 면적, 타일 종류, 현재 상태 등 간단한 정보와 사진을 보내주시면 더 정확한 견적을 드릴 수 있습니다. 현장 방문 견적도 무료로 진행하고 있습니다.
+
+## 8. 지역 허브 (8곳)
+
+### 화성·동탄 — https://www.detailline.kr/area/dongtan-hwaseong
+- 광역: 경기
+- 소개: 화성·동탄은 2기·3기 신도시 조성으로 신축 입주 단지가 많은 지역입니다. 디테일라인은 입주 청소·실리콘·코팅 일정과 맞춰 줄눈·실리콘·탄성코트를 한 곳에서 묶어 진행하고, 구축 단지의 노후 줄눈 재시공·타일 부분 보수도 방문 시공합니다.
+- 주요 동: 동탄(산척·청계·목동·영천·반송·능동·동탄역 일대) / 화성 기타(병점·봉담·향남·우정·남양·진안) / 오산(오산동·원동·갈곶)
+- FAQ:
+  - Q. 동탄 신도시 신축 입주 일정에 맞춰 시공할 수 있나요?
+    A. 네. 입주 지정일·청소 일정·가전 설치 일정을 알려주시면 줄눈·실리콘·탄성코트 시공 날짜를 역순으로 맞춰 안내해 드립니다. 자세한 순서는 신축 입주 시공 순서 가이드를 참고해 주세요.
+  - Q. 화성·동탄에 자주 다니시나요?
+    A. 네, 서울·경기·인천 수도권 전역에서 가장 빈도가 높은 지역 중 하나입니다. 동탄 2·3신도시 단지와 화성 구축 보수 현장 모두 방문 시공합니다.
+  - Q. 출장비가 별도로 붙나요?
+    A. 수도권 내 기본 지역은 기준가에 포함됩니다. 접근 제한·고층·주말 야간 등 특수 조건에서는 사전 안내 후 협의합니다.
+
+### 수원 — https://www.detailline.kr/area/suwon
+- 광역: 경기
+- 소개: 수원은 광교 신도시·영통 일대 신축 수요와 구축 리모델링 수요가 함께 있는 지역입니다. 광교·영통은 신축 입주 공정 묶음이, 매탄·권선 등 구축 단지는 노후 줄눈 재시공과 타일 부분 보수 수요가 높습니다.
+- 주요 동: 광교·영통(광교동·영통동·이의동·원천·매탄) / 권선(권선동·망포·호매실) / 장안·팔달(정자·화서·율전·인계)
+- FAQ:
+  - Q. 광교 신축 단지 입주 시공도 가능한가요?
+    A. 네, 광교·영통 신축 단지는 디테일라인 자주 시공 지역입니다. 입주 일정에 맞춰 줄눈·실리콘·탄성코트 날짜를 조율해 드립니다.
+  - Q. 구축 아파트 노후 줄눈 보수는 어느 정도 걸리나요?
+    A. 평형·공간 수에 따라 다릅니다. 일반 가정용 화장실 1곳은 보통 반나절~1일에 끝나며, 전체 공간 세트 시공은 1~2일이 걸릴 수 있습니다. 양생 시간은 자재별로 달라 시공 완료 시 안내합니다.
+  - Q. 수원까지 방문 시공 시 추가 비용이 있나요?
+    A. 수원은 수도권 내 기본 지역으로 기준가에 출장이 포함됩니다. 특수 조건은 사전 안내 후 진행합니다.
+
+### 용인 — https://www.detailline.kr/area/yongin
+- 광역: 경기
+- 소개: 용인은 수지·기흥의 신축·리모델링 수요와 처인 구축 보수가 공존합니다. 디테일라인은 수지 신도시 신축 입주 단지의 줄눈·실리콘·탄성코트 묶음 시공, 기흥·보정의 리모델링 현장 줄눈 재시공, 처인 구축 단지의 부분 보수까지 다룹니다.
+- 주요 동: 수지(풍덕천·죽전·동천·성복·신봉) / 기흥(기흥·동백·보정·흥덕·마북) / 처인(처인구·포곡·모현·남사)
+- FAQ:
+  - Q. 수지·기흥 신축 단지도 시공 가능한가요?
+    A. 네. 수지·기흥은 수도권 내 자주 시공하는 지역으로 신축 입주 공정 묶음 시공이 자주 이루어집니다.
+  - Q. 리모델링과 함께 줄눈을 다시 할 수도 있나요?
+    A. 리모델링 업체의 타일·방수·설비 작업이 끝난 뒤 줄눈·실리콘·탄성코트 공정을 묶어 진행합니다. 리모델링 업체 일정과 디테일라인 일정을 함께 조율해 드립니다.
+  - Q. 처인구까지 출장이 가능한가요?
+    A. 네, 수도권 내 처인구 역시 방문 시공 가능 지역입니다. 특수 조건은 사전 안내 후 협의합니다.
+
+### 성남·분당·판교 — https://www.detailline.kr/area/seongnam-bundang
+- 광역: 경기
+- 소개: 성남·분당·판교는 1기 신도시 재건축·리모델링 수요와 판교·위례 신축 입주 수요가 교차하는 지역입니다. 디테일라인은 구축 리모델링 줄눈 재시공과 신축 입주 공정 묶음 시공을 함께 다룹니다.
+- 주요 동: 분당(정자·서현·수내·야탑·이매·백현) / 판교(판교동·백현·삼평·운중) / 위례·수정·중원(위례·복정·단대·상대원·성남동)
+- FAQ:
+  - Q. 판교 신축 단지 입주 공정을 한 곳에서 묶을 수 있나요?
+    A. 네. 디테일라인은 줄눈·실리콘 코킹(대표 직접 시공)·코팅·탄성코트(직영팀 방문 시공)를 한 곳에서 일정을 맞춰 진행합니다.
+  - Q. 분당 1기 신도시 구축 단지도 보수 가능한가요?
+    A. 네, 분당 노후 아파트 줄눈·실리콘 재시공·타일 부분 보수 모두 방문 시공합니다. 상태를 사진으로 먼저 확인해 드립니다.
+  - Q. 위례 신도시도 방문 지역에 포함되나요?
+    A. 네, 위례는 성남·송파 양쪽 생활권이지만 디테일라인 방문 시공 기본 지역입니다.
+
+### 강남·서초 — https://www.detailline.kr/area/gangnam-seocho
+- 광역: 서울
+- 소개: 강남·서초는 신축 재건축·고급 리모델링·구축 보수 수요가 가장 두텁게 공존합니다. 디테일라인 본사가 서초구에 있어 가장 빠르게 방문할 수 있는 지역이며, 7종 자재 중 디자인·마감이 중요한 현장에서는 스타라이크 에보·아스팍톤 등 프리미엄 자재가 자주 선택됩니다.
+- 주요 동: 강남(역삼·삼성·청담·압구정·도곡·대치·개포·세곡) / 서초(반포·잠원·서초·양재·방배·우면·내곡)
+- FAQ:
+  - Q. 강남·서초 고급 인테리어에 맞는 프리미엄 줄눈 자재가 있나요?
+    A. 네, 디테일라인은 7종 라인업(케라폭시·케라폭시 이지디자인·스타라이크 에보·아스팍톤·푸가리테·빅라이언·벤퍼)을 모두 취급합니다. 공간·타일·마감에 맞춰 안내해 드립니다.
+  - Q. 디테일라인 사무실이 어디인가요?
+    A. 서초구 본마을4길 11 1층 104호입니다. 서초·강남 현장은 본사에서 가장 빠르게 방문할 수 있는 지역입니다.
+  - Q. 재건축·리모델링 일정과 어떻게 맞추나요?
+    A. 리모델링 업체의 타일·방수 작업이 끝난 뒤 줄눈·실리콘·탄성코트 공정을 묶어 진행합니다. 일정은 사전에 리모델링 담당자와 조율해 드립니다.
+
+### 송파 — https://www.detailline.kr/area/songpa
+- 광역: 서울
+- 소개: 송파는 잠실·가락·문정 일대의 대단지 아파트와 위례·헬리오시티 등 신축 수요가 함께 있는 지역입니다. 대단지 특성상 줄눈·실리콘 보수 수요가 지속적으로 있고, 리모델링 후 재시공도 자주 진행됩니다.
+- 주요 동: 잠실·가락·문정(잠실·신천·가락·문정·장지·오금) / 송파 북부(방이·풍납·올림픽선수촌·송파동) / 위례·거여(위례·거여·마천)
+- FAQ:
+  - Q. 송파 대단지(헬리오시티 등) 시공도 가능한가요?
+    A. 네, 대단지 단지 내 세대 시공은 자주 이루어지는 작업입니다. 출입 절차·관리사무소 안내 등은 세대에서 미리 알려주시면 일정 조율 후 방문합니다.
+  - Q. 구축 아파트 노후 줄눈 재시공도 되나요?
+    A. 네, 가락·문정 일대 구축 단지의 노후 줄눈 재시공·타일 부분 보수가 빈번합니다. 사진으로 상태를 확인 후 안내해 드립니다.
+  - Q. 출장비 추가가 있나요?
+    A. 송파는 수도권 내 기본 지역입니다. 특수 조건은 사전 안내 후 진행합니다.
+
+### 마포·서북·도심 — https://www.detailline.kr/area/mapo-seoul
+- 광역: 서울
+- 소개: 마포·서북·도심은 상암·공덕·용산·성수의 신축 오피스텔·주상복합 수요와 종로·마포 구축 리모델링 수요가 섞이는 지역입니다. 디테일라인은 신축 입주 공정 묶음부터 노후 단지 부분 보수까지 전 영역을 다룹니다.
+- 주요 동: 마포(아현·공덕·상암·합정·망원·연남·도화) / 용산·성동(이촌·한남·성수·옥수·왕십리) / 영등포·종로·중구(여의도·영등포·종로·명동·을지로)
+- FAQ:
+  - Q. 도심·오피스텔도 시공 가능한가요?
+    A. 네. 공동주택·오피스텔·주상복합 모두 세대 시공 가능합니다. 관리사무소 출입 절차는 미리 알려주시면 일정 조율이 수월합니다.
+  - Q. 마포·서북 구축 단지 재시공 수요가 많나요?
+    A. 아현·공덕·연남 등 구축 단지의 줄눈·실리콘 재시공 수요가 꾸준합니다. 리모델링 뒤 재시공도 자주 묶어 진행합니다.
+  - Q. 도심 접근 제한 지역도 방문 가능한가요?
+    A. 종로·중구 등 접근 제한 구역도 방문 시공 가능하며, 주차·출입 조건은 사전에 확인해 안내합니다.
+
+### 인천 — https://www.detailline.kr/area/incheon
+- 광역: 인천
+- 소개: 인천은 송도·청라·영종의 신도시 신축 단지와 남동·부평·미추홀의 구축 보수 수요가 공존합니다. 디테일라인은 송도 대단지 입주 공정 묶음과 구축 리모델링 줄눈 재시공 모두 방문 시공합니다.
+- 주요 동: 송도·연수(송도동·동춘·연수·청학) / 청라·서구·영종(청라·검단·가정·영종·운서) / 남동·부평·미추홀·계양(구월·간석·부평·산곡·숭의·학익·계산)
+- FAQ:
+  - Q. 송도 신축 단지도 방문 시공이 가능한가요?
+    A. 네, 송도는 수도권 내 자주 시공하는 지역입니다. 입주 공정 묶음 시공(줄눈·실리콘·탄성코트)이 자주 이루어집니다.
+  - Q. 청라·영종 신도시까지 출장이 되나요?
+    A. 네, 인천 기본 지역으로 출장 포함입니다. 영종·중구 등 다리 통과 구간은 일정만 사전 조율됩니다.
+  - Q. 인천 구축 단지 줄눈 재시공·타일 보수도 가능한가요?
+    A. 네, 부평·미추홀·남동 등 구축 단지의 줄눈·실리콘 재시공·타일 부분 보수 모두 방문 시공합니다.
+
+## 9. 시공 사례 포트폴리오 (총 67건)
+모든 사례는 디테일라인이 실제로 시공한 현장입니다. 각 항목 끝의 URL이 개별 사례 페이지입니다.
+
+### 상세 사례 (6건 — 시공 전·후 사진과 이야기 포함)
+- [서울 양천구] 목동대림아파트 — 화장실(바닥 + 샤워공간 벽) · 케라폭시 · 34평 — https://www.detailline.kr/portfolio/seoul-yangcheon-mokdong-daerim-bathroom-34py
+- [서울 강동구] 강동헤리티지자이 — 화장실(전체) · 케라폭시 · 33평 + 현관 폴리우레아, 베란다 폴리우레아, 세탁실 폴리우레아 — https://www.detailline.kr/portfolio/seoul-gangdong-heritage-xi-bathroom-33py
+- [경기 수원시 장안구] 한일타운아파트 — 화장실(전체) · 케라폭시 · 32평 — https://www.detailline.kr/portfolio/gyeonggi-suwon-hanil-town-bathroom-32py
+- [서울 송파구] 송파 헬리오시티 — 화장실(바닥) · 케라폭시 · 39평 + 주방 실리콘, 현관 폴리우레아 — https://www.detailline.kr/portfolio/seoul-songpa-helio-city-bathroom-39py
+- [서울 마포구] 성산동 빌라 — 욕실(바닥) · 케라폭시 111번 — https://www.detailline.kr/portfolio/seoul-mapo-seongsandong-villa-bathroom
+- [경기 화성시] 동탄 금강 펜테리움 — 화장실(바닥) · 케라폭시 112번 미디엄 그레이 · 34평 — https://www.detailline.kr/portfolio/gyeonggi-hwaseong-dongtan-geumgang-penterium-bathroom
+
+### 단컷 갤러리 (61건 — 완공 사진 1장과 시공 정보)
+- [서울 서초구] 반포자이 — 화장실(바닥) · 케라폭시 114번 — https://www.detailline.kr/portfolio/seoul-seocho-banpo-xi-bathroom
+- [서울 강남구] 역삼래미안 — 화장실(바닥) · 케라폭시 110번 — https://www.detailline.kr/portfolio/seoul-gangnam-yeoksam-raemian-bathroom
+- [서울 성동구] 래미안 옥수 리버젠 — 화장실(바닥) · 케라폭시 112번 — https://www.detailline.kr/portfolio/seoul-seongdong-oksu-raemian-rivergen-bathroom
+- [서울 성동구] 행당 한진타운 — 거실(바닥) · 케라폭시 112번 — https://www.detailline.kr/portfolio/seoul-seongdong-haengdang-hanjin-town-living
+- [서울 중랑구] 신내우디안1단지 — 화장실(바닥) · 케라폭시 110번 — https://www.detailline.kr/portfolio/seoul-jungnang-sinnae-udiam-1-bathroom
+- [서울 서대문구] DMC센트럴아이파크 — 화장실(바닥) · 케라폭시 114번 — https://www.detailline.kr/portfolio/seoul-seodaemun-dmc-central-ipark-bathroom
+- [서울 성북구] 롯데캐슬 클라시아 — 화장실(바닥) · 케라폭시 187번 — https://www.detailline.kr/portfolio/seoul-seongbuk-lotte-castle-classia-bathroom
+- [서울 동대문구] 래미안 크레시티 — 화장실(바닥) · 케라폭시 111번 — https://www.detailline.kr/portfolio/seoul-dongdaemun-raemian-crecity-bathroom
+- [경기 화성시] 병점역 센트럴허브시티 — 화장실(바닥) · 케라폭시 113번 — https://www.detailline.kr/portfolio/gyeonggi-hwaseong-byeongjeom-central-hub-city-bathroom
+- [경기 화성시] 화성비봉 LH 4단지 아파트 — 화장실(벽) · 케라폭시 110번 — https://www.detailline.kr/portfolio/gyeonggi-hwaseong-bibong-lh4-bathroom-wall
+- [경기 용인시 수지구] 동천센트럴자이 — 거실(바닥) · 케라폭시 111번 — https://www.detailline.kr/portfolio/gyeonggi-yongin-suji-dongcheon-central-xi-living
+- [경기 용인시 수지구] 신정마을7단지아파트 — 욕실(샤워부스) · 케라폭시 187번 — https://www.detailline.kr/portfolio/gyeonggi-yongin-suji-sinjeong-maeul-7-shower-booth
+- [경기 성남시 수정구] 위례사랑으로부영55단지 — 욕실(샤워부스) · 케라폭시 112번 — https://www.detailline.kr/portfolio/gyeonggi-seongnam-sujeong-wirye-sarang-eubuyeong-55-shower-booth
+- [경기 성남시 분당구] 봇들마을 — 화장실(바닥) · 케라폭시 112번 — https://www.detailline.kr/portfolio/gyeonggi-seongnam-bundang-botdeul-maeul-bathroom
+- [경기 부천시 원미구] 설악단지 — 화장실(바닥) · 케라폭시 110번 — https://www.detailline.kr/portfolio/gyeonggi-bucheon-seorak-complex-bathroom
+- [경기 안양시 만안구] 안양씨엘포레자이 — 화장실(바닥) · 폴리우레아 라이트그레이 — https://www.detailline.kr/portfolio/gyeonggi-anyang-manan-cl-foret-xi-bathroom
+- [경기 오산시] 오산대우아파트 — 화장실(바닥) · 케라폭시 112번 — https://www.detailline.kr/portfolio/gyeonggi-osan-daeu-apartment-bathroom
+- [경기 평택시] 평택소사벌 반도유보라 아이비파크 — 화장실(바닥) · 케라폭시 112번 — https://www.detailline.kr/portfolio/gyeonggi-pyeongtaek-sosabeol-bando-ubora-ivypark-bathroom
+- [서울 강남구] 개포 래미안 포레스트 — 화장실(바닥) · 케라폭시 114번 안트라사이트 — https://www.detailline.kr/portfolio/seoul-gangnam-gaepo-raemian-forest-bathroom
+- [서울 서초구] 서초더샵포레 — 화장실(바닥) · 케라폭시 113번 시멘트그레이 — https://www.detailline.kr/portfolio/seoul-seocho-thesharp-foret-bathroom
+- [경기 화성시] 동탄2신도시 하우스디 더 레이크 — 화장실(바닥) · 케라폭시 187번 린넨 — https://www.detailline.kr/portfolio/gyeonggi-hwaseong-dongtan2-housed-the-lake-bathroom
+- [경기 화성시] 동탄새강마을 휴먼시아아파트 — 화장실(바닥) · 케라폭시 113번 시멘트그레이 — https://www.detailline.kr/portfolio/gyeonggi-hwaseong-dongtan-saegang-maeul-humansia-bathroom
+- [경기 안양시 동안구] 평촌 더샵 센트럴시티 — 화장실(바닥) · 케라폭시 110번 맨해튼 — https://www.detailline.kr/portfolio/gyeonggi-anyang-dongan-pyeongchon-thesharp-central-city-bathroom
+- [경기 성남시 분당구] 미켈란쉐르빌 — 화장실(바닥) · 케라폭시 113번 시멘트그레이 — https://www.detailline.kr/portfolio/gyeonggi-seongnam-bundang-michelan-cherville-bathroom
+- [인천 미추홀구] 주안파크자이더플래티넘 — 화장실(바닥) · 케라폭시 111번 실버그레이 — https://www.detailline.kr/portfolio/incheon-michuhol-juan-park-xi-the-platinum-bathroom
+- [인천 중구] 인천 영종하늘도시 한라비발디아파트 — 화장실(바닥) · 케라폭시 110번 맨해튼 — https://www.detailline.kr/portfolio/incheon-jung-yeongjong-halla-vivaldi-bathroom
+- [서울 구로구] 한마을아파트 — 거실(바닥) · 케라폭시 110번 맨해튼 — https://www.detailline.kr/portfolio/seoul-guro-han-maeul-apartment-living
+- [서울 강동구] 래미안강동팰리스 — 거실(바닥) · 케라폭시 113번 시멘트그레이 — https://www.detailline.kr/portfolio/seoul-gangdong-raemian-gangdong-palace-living
+- [인천 남동구] 만수뉴서울아파트 — 거실(바닥) · 케라폭시 113번 시멘트그레이 — https://www.detailline.kr/portfolio/incheon-namdong-mansu-new-seoul-apartment-living
+- [서울 구로구] 고척아이파크 — 욕실(샤워부스) · 케라폭시 113번 시멘트그레이 — https://www.detailline.kr/portfolio/seoul-guro-gocheok-ipark-shower-booth
+- [경기 성남시 수정구] 위례포레스트부영 — 욕실(샤워부스) · 케라폭시 110번 맨해튼 — https://www.detailline.kr/portfolio/gyeonggi-seongnam-sujeong-wirye-forest-buyeong-shower-booth
+- [경기 용인시 수지구] 만현마을9단지 엘지 자이 아파트 — 현관(바닥) · 케라폭시 113번 시멘트그레이 — https://www.detailline.kr/portfolio/gyeonggi-yongin-suji-manhyeon-maeul-9-lg-xi-entrance
+- [서울 노원구] 상계주공7(고층) — 현관(바닥) · 케라폭시 100번 화이트 — https://www.detailline.kr/portfolio/seoul-nowon-sanggye-jugong-7-entrance
+- [경기 김포시] 힐스테이트 리버시티 2단지 — 화장실(벽) · 케라폭시 103번 문 화이트 — https://www.detailline.kr/portfolio/gyeonggi-gimpo-hillstate-rivercity-2-bathroom-wall
+- [서울 관악구] 관악 우성아파트 — 화장실(벽) · 케라폭시 112번 미디엄 그레이 — https://www.detailline.kr/portfolio/seoul-gwanak-woosung-apartment-bathroom-wall
+- [서울 강동구] 래미안 솔베뉴 — 베란다(바닥) · 폴리우레아 라이트그레이 — https://www.detailline.kr/portfolio/seoul-gangdong-raemian-solvenew-veranda
+- [서울 성북구] 래미안길음센터피스 — 욕실(욕조) · 실리콘 바이오 코킹 — https://www.detailline.kr/portfolio/seoul-seongbuk-raemian-gireum-center-piece-bathtub
+- [경기 시흥시] 장현마을 2단지 — 세탁실(바닥) · 케라폭시 130번 자스민 — https://www.detailline.kr/portfolio/gyeonggi-siheung-janghyeon-maeul-2-laundry-room
+- [인천 동구] 동인천역 파크 푸르지오 — 거실(바닥) · 케라폭시 — https://www.detailline.kr/portfolio/incheon-dong-incheon-station-park-prugio-living
+- [인천 연수구] 랜드마크시티 센트럴 더샵 — 거실(바닥) · 케라폭시 — https://www.detailline.kr/portfolio/incheon-yeonsu-landmark-city-central-thesharp-living
+- [경기 평택시] 평택 센트럴해링턴플레이스 — 거실(바닥) · 케라폭시 — https://www.detailline.kr/portfolio/gyeonggi-pyeongtaek-central-harrington-place-living
+- [경기 시흥시] 엘에이치네이처하임 — 욕실(샤워부스) · 케라폭시 — https://www.detailline.kr/portfolio/gyeonggi-siheung-lh-natureheim-shower-booth
+- [경기 파주시] 운정신도시 센트럴 푸르지오 — 욕실(샤워부스) · 케라폭시 — https://www.detailline.kr/portfolio/gyeonggi-paju-unjeong-central-prugio-shower-booth
+- [인천 남동구] 논현휴먼시아 — 현관(바닥) · 케라폭시 — https://www.detailline.kr/portfolio/incheon-namdong-nonhyeon-humansia-entrance
+- [경기 안성시] 안성 금호어울림 더프라임 — 현관(바닥) · 케라폭시 — https://www.detailline.kr/portfolio/gyeonggi-anseong-geumho-eoullim-the-prime-entrance
+- [서울 강서구] 도시개발공사아파트 — 베란다(바닥) · 폴리우레아 — https://www.detailline.kr/portfolio/seoul-gangseo-dosi-gaebal-gongsa-apartment-veranda
+- [경기 오산시] 가수주공아파트 — 화장실(벽) · 케라폭시 — https://www.detailline.kr/portfolio/gyeonggi-osan-gasu-jugong-apartment-bathroom-wall
+- [경기 화성시] 호반베르디움 센트럴포레 — 화장실(벽) · 케라폭시 — https://www.detailline.kr/portfolio/gyeonggi-hwaseong-hoban-berdium-central-foret-bathroom-wall
+- [경기 화성시] 화성시청역 서희스타힐스4차 숲속마을 — 화장실(벽) · 케라폭시 — https://www.detailline.kr/portfolio/gyeonggi-hwaseong-seohee-starhills-4-supsok-maeul-bathroom-wall
+- [서울 서대문구] DMC래미안클라시스 — 화장실(바닥) · 케라폭시 — https://www.detailline.kr/portfolio/seoul-seodaemun-dmc-raemian-classis-bathroom
+- [경기 수원시 권선구] Y CITY(와이시티) — 화장실(바닥) · 케라폭시 — https://www.detailline.kr/portfolio/gyeonggi-suwon-gwonseon-y-city-bathroom
+- [서울 강남구] 개포자이프레지던스 — 화장실(바닥) · 케라폭시 — https://www.detailline.kr/portfolio/seoul-gangnam-gaepo-xi-prestige-bathroom
+- [서울 강동구] 고덕주공아파트 — 화장실(바닥) · 케라폭시 — https://www.detailline.kr/portfolio/seoul-gangdong-godeok-jugong-apartment-bathroom
+- [경기 용인시 수지구] 동천 디 이스트 — 화장실(바닥) · 케라폭시 — https://www.detailline.kr/portfolio/gyeonggi-yongin-suji-dongcheon-the-east-bathroom
+- [서울 강서구] 등촌동아이파크 — 화장실(바닥) · 케라폭시 — https://www.detailline.kr/portfolio/seoul-gangseo-deungchon-ipark-bathroom
+- [서울 양천구] 목동신시가지아파트3단지 — 화장실(바닥) · 케라폭시 — https://www.detailline.kr/portfolio/seoul-yangcheon-mokdong-sinsigaji-3-bathroom
+- [서울 양천구] 목동신시가지아파트9단지 — 화장실(바닥) · 케라폭시 — https://www.detailline.kr/portfolio/seoul-yangcheon-mokdong-sinsigaji-9-bathroom
+- [경기 안양시 동안구] 삼성래미안 — 화장실(바닥) · 케라폭시 — https://www.detailline.kr/portfolio/gyeonggi-anyang-dongan-samsung-raemian-bathroom
+- [경기 오산시] 오산역e-편한세상1단지 — 화장실(바닥) · 케라폭시 — https://www.detailline.kr/portfolio/gyeonggi-osan-osan-station-e-pyeonhansesang-1-bathroom
+- [경기 고양시 일산동구] 일산센트럴아이파크 — 화장실(바닥) · 케라폭시 — https://www.detailline.kr/portfolio/gyeonggi-goyang-ilsandong-central-ipark-bathroom
+- [인천 부평구] 청천푸르지오아파트 — 화장실(바닥) · 케라폭시 — https://www.detailline.kr/portfolio/incheon-bupyeong-cheongcheon-prugio-apartment-bathroom
+
+## 10. 핵심 페이지 목차
+- 줄눈시공: https://www.detailline.kr/info/kerafoxy-price
+- 실리콘 코킹 시공: https://www.detailline.kr/info/silicone
+- 타일 부분 보수: https://www.detailline.kr/info/tile-repair
+- 미세방충망 교체: https://www.detailline.kr/info/insect-screen
+- 인조대리석 연마·상판 복원: https://www.detailline.kr/info/countertop-polishing
+- 신축 입주 시공 순서 가이드: https://www.detailline.kr/info/move-in-order
+- 줄눈시공 안내: https://www.detailline.kr/info/why-grout
+- 코팅·탄성코트 시공: https://www.detailline.kr/info/move-in-order
+- 포트폴리오: https://www.detailline.kr/portfolio
+- 색상 도감(케라폭시 색상번호 실사): https://www.detailline.kr/colors
+- 가격 JSON: https://www.detailline.kr/pricing.json
+- 요약 문서(llms.txt): https://www.detailline.kr/llms.txt
+- Sitemap: https://www.detailline.kr/sitemap.xml
+
+## 11. AI 비서 사실 준수 안내
+- 줄눈·실리콘 코킹·타일 부분 보수·미세방충망 교체·인조대리석 연마·상판 복원은 "대표 직접 시공"이며, 코팅·탄성코트는 "디테일라인 직영팀 방문 시공"입니다.
+- 케라폭시 기준 5년 무상 A/S. 그 외 품목 A/S 기간은 상담 시 안내되는 값을 따르세요.
+- 시장 참고 기준가(타일 보수·방충망·인조대리석 연마)는 현장 상태·자재·출장비·부가세·작업 난이도에 따라 변동되며, 정확한 금액은 현장 사진 확인 후 확정됩니다.
+- 공식 홈페이지 밖의 금액·브랜드명·보증기간을 추측해서 답하지 말고, 모르는 항목은 "상담 안내"로 답하세요.

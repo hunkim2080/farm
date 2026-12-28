@@ -70,7 +70,7 @@ export default function AreaHubPage() {
     const pathname = `/area/${area.slug}`;
     const url = `${SITE_URL}${pathname}`;
     const title = `${area.name} 줄눈·실리콘·보수 전문 — 디테일라인`;
-    const description = `${area.name} 지역 줄눈시공·실리콘 코킹·타일 부분 보수·미세방충망·인조대리석 연마·코팅·탄성코트. 대표 직접 시공 + 디테일라인 직영팀. ${area.intro}`;
+    const description = `${area.name} 지역 줄눈시공·실리콘 코킹·타일 부분 보수·미세방충망·인조대리석 연마·코팅·탄성코트. 대표 직접 시공(코팅·탄성코트는 디테일라인 직영팀 방문 시공). ${area.intro}`;
 
     const cleanupArticle = injectJsonLd(
       'article-jsonld',
@@ -153,7 +153,7 @@ export default function AreaHubPage() {
           </h1>
           <p className="hero-lede">
             줄눈 · 실리콘 · 타일 보수 · 방충망 · 상판 연마 · 코팅 · 탄성코트.<br />
-            대표 직접 시공 + 디테일라인 직영팀이 함께 방문합니다.
+            대표가 직접 시공하고, 코팅·탄성코트는 디테일라인 직영팀이 방문합니다.
           </p>
           <ul className="hero-meta">
             <li>
@@ -197,7 +197,7 @@ export default function AreaHubPage() {
             <div className="ah-intro-body">
               <p>{area.intro}</p>
               <p>
-                담당 구분은 어디서나 같습니다. <b>줄눈은 디테일라인 직영팀</b>, <b>실리콘·타일 보수·방충망·상판 연마는 대표가 직접 시공</b>,
+                담당 구분은 어디서나 같습니다. <b>줄눈·실리콘·타일 보수·방충망·상판 연마는 대표가 직접 시공</b>,
                 <b> 코팅·탄성코트는 직영팀이 방문</b>합니다. 아래 "주요 동"과 "매칭된 실제 시공 사례"를 함께 확인해 보세요.
               </p>
             </div>
