@@ -155,7 +155,7 @@ const SPACES: SpaceRow[] = [
     code: 'SP · 04',
     ko: '현관 바닥',
     en: 'Entrance Floor',
-    desc: '먼지와 오염이 많은 현관 바닥에서도 오염이 잘 배지 않아 깔끔하게 관리됩니다.',
+    desc: '흙먼지가 많은 현관 바닥에서도 오염이 잘 배지 않아 깔끔하게 관리됩니다.',
   },
   {
     code: 'SP · 05',
